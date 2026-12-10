@@ -1,0 +1,1443 @@
+{
+  "fecha": "2026-10-18",
+  "modelos": [
+    {
+      "modelo": "Nemotron 3 Ultra (550B)",
+      "familia": "nemotron",
+      "vias": [
+        {
+          "via": "openrouter",
+          "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "contexto": 1000000,
+          "tools": "si",
+          "razona": "si",
+          "limites": "20 peticiones/min y 50/día (1000/día si has comprado 10 créditos o más; el tope sube ya desde 9). Los modelos gratis pueden registrar o usar tus prompts (política de datos de OpenRouter no confirmada): no envíes claves ni secretos.",
+          "verificado": "probado-18-10",
+          "usable_ahora": true
+        },
+        {
+          "via": "ollama-cloud",
+          "id": "nemotron-3-ultra",
+          "contexto": 262144,
+          "tools": "si",
+          "razona": "si",
+          "limites": "Plan gratis de Ollama Cloud: cantidad inicial de uso que se reinicia cada mes, 1 petición a la vez, sin cifra publicada. Contexto y herramientas según https://ollama.com/api/show (18-10). Puede registrar tus prompts: no envíes secretos.",
+          "verificado": "probado-18-10",
+          "usable_ahora": true
+        },
+        {
+          "via": "opencode-zen-solo-opencode",
+          "id": "nemotron-3-ultra-free",
+          "contexto": 0,
+          "tools": "desconocido",
+          "razona": "desconocido",
+          "limites": "Solo funciona dentro de la CLI opencode (fuera da 403 'free tier can only be used from within OpenCode'); el router no puede usarlo. Gratis 'por tiempo limitado', sin límites publicados. Uso solo de prueba y registrado por NVIDIA: no envíes datos personales ni confidenciales. No sale en la lista pública /zen/v1/models del 18-10, aunque la prueba del 18-10 lo reconoció (403 de 'solo dentro de OpenCode').",
+          "verificado": "probado-18-10",
+          "usable_ahora": false
+        },
+        {
+          "via": "kilo-gateway",
+          "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "contexto": 1000000,
+          "tools": "si",
+          "razona": "si",
+          "limites": "Anónimo según su doc: 200 peticiones/hora por IP; sin probar con tu cuenta. Todos los gratis de Kilo pueden entrenar con tus prompts. Sin clave de Kilo.",
+          "verificado": "docs",
+          "usable_ahora": false
+        },
+        {
+          "via": "requesty",
+          "id": "nvidia/nemotron-3-ultra-550b-a55b",
+          "contexto": 0,
+          "tools": "desconocido",
+          "razona": "desconocido",
+          "limites": "Gratis hoy: 20 peticiones/min y 200/día compartidas entre todos los gratis de Requesty. No tienes clave de Requesty.",
+          "verificado": "docs",
+          "usable_ahora": false
+        },
+        {
+          "via": "nvidia-nim",
+          "id": "nvidia/nemotron-3-ultra-550b-a55b",
+          "contexto": 1000000,
+          "tools": "si",
+          "razona": "si",
+          "limites": "Reportado (no oficial): ~40 peticiones/min, uso solo de prueba; que sea gratis no está verificado. Pide cuenta NVIDIA y, según foros, teléfono. No tienes clave.",
+          "verificado": "reportado",
+          "usable_ahora": false
+        }
+      ]
+    },
+    {
+      "modelo": "Nemotron 3 Super (120B)",
+      "familia": "nemotron",
+      "vias": [
+        {
+          "via": "openrouter",
+          "id": "nvidia/nemotron-3-super-120b-a12b:free",
+          "contexto": 262144,
+          "tools": "si",
+          "razona": "si",
+          "limites": "20 peticiones/min y 50/día (1000/día si has comprado 10 créditos o más; el tope sube ya desde 9). Los modelos gratis pueden registrar o usar tus prompts (política de datos de OpenRouter no confirmada): no envíes claves ni secretos. Probado: responde bien y hace una llamada a herramienta correcta (tool_use) por el endpoint formato Anthropic.",
+          "verificado": "probado-18-10",
+          "usable_ahora": true
+        },
+        {
+          "via": "ollama-cloud",
+          "id": "nemotron-3-super",
+          "contexto": 262144,
+          "tools": "si",
+          "razona": "si",
+          "limites": "Plan gratis de Ollama Cloud: cantidad inicial de uso que se reinicia cada mes, 1 petición a la vez, sin cifra publicada. Contexto y herramientas según https://ollama.com/api/show (18-10). Puede registrar tus prompts: no envíes secretos.",
+          "verificado": "probado-18-10",
+          "usable_ahora": true
+        },
+        {
+          "via": "kilo-gateway",
+          "id": "nvidia/nemotron-3-super-120b-a12b:free",
+          "contexto": 262144,
+          "tools": "si",
+          "razona": "si",
+          "limites": "Anónimo según su doc: 200 peticiones/hora por IP; sin probar con tu cuenta. Puede entrenar con tus prompts. Sin clave de Kilo.",
+          "verificado": "docs",
+          "usable_ahora": false
+        },
+        {
+          "via": "requesty",
+          "id": "nvidia/nemotron-3-super-120b-a12b",
+          "contexto": 0,
+          "tools": "desconocido",
+          "razona": "desconocido",
+          "limites": "Gratis hoy: 20 peticiones/min y 200/día compartidas. No tienes clave de Requesty.",
+          "verificado": "docs",
+          "usable_ahora": false
+        },
+        {
+          "via": "nvidia-nim",
+          "id": "nvidia/nemotron-3-super-120b-a12b",
+          "contexto": 262144,
+          "tools": "si",
+          "razona": "si",
+          "limites": "Reportado (no oficial): ~40 peticiones/min; gratis no verificado. No tienes clave.",
+          "verificado": "reportado",
+          "usable_ahora": false
+        }
+      ]
+    },
+    {
+      "modelo": "Nemotron 3.5 Super VL",
+      "familia": "nemotron",
+      "vias": [
+        {
+          "via": "openrouter",
+          "id": "nvidia/nemotron-3.5-super-vl:free",
+          "contexto": 1000000,
+          "tools": "si",
+          "razona": "si",
+          "limites": "20 peticiones/min y 50/día (1000/día si has comprado 10 créditos o más; el tope sube ya desde 9). Los modelos gratis pueden registrar o usar tus prompts (política de datos de OpenRouter no confirmada): no envíes claves ni secretos.",
+          "verificado": "probado-18-10",
+          "usable_ahora": true
+        },
+        {
+          "via": "opencode-zen-solo-opencode",
+          "id": "nemotron-3.5-super-vl-free",
+          "contexto": 0,
+          "tools": "desconocido",
+          "razona": "desconocido",
+          "limites": "Solo funciona dentro de la CLI opencode (fuera da 403 'free tier can only be used from within OpenCode'); el router no puede usarlo. Gratis 'por tiempo limitado', sin límites publicados. Nemotron gratis: uso de prueba, registrado por NVIDIA.",
+          "verificado": "probado-18-10",
+          "usable_ahora": false
+        }
+      ]
+    },
+    {
+      "modelo": "Nemotron 3.5 Lightning",
+      "familia": "nemotron",
+      "vias": [
+        {
+          "via": "openrouter",
+          "id": "nvidia/nemotron-3.5-lightning:free",
+          "contexto": 1000000,
+          "tools": "si",
+          "razona": "si",
+          "limites": "20 peticiones/min y 50/día (1000/día si has comprado 10 créditos o más; el tope sube ya desde 9). Los modelos gratis pueden registrar o usar tus prompts (política de datos de OpenRouter no confirmada): no envíes claves ni secretos.",
+          "verificado": "docs",
+          "usable_ahora": true
+        },
+        {
+          "via": "opencode-zen-solo-opencode",
+          "id": "nemotron-3.5-lightning-free",
+          "contexto": 0,
+          "tools": "desconocido",
+          "razona": "desconocido",
+          "limites": "Solo funciona dentro de la CLI opencode (fuera da 403 'free tier can only be used from within OpenCode'); el router no puede usarlo. Gratis 'por tiempo limitado', sin límites publicados. Nemotron gratis: uso de prueba, registrado por NVIDIA.",
+          "verificado": "probado-18-10",
+          "usable_ahora": false
+        },
+        {
+          "via": "requesty",
+          "id": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "contexto": 0,
+          "tools": "desconocido",
+          "razona": "desconocido",
+          "limites": "Gratis hoy: 20 peticiones/min y 200/día compartidas. No tienes clave de Requesty.",
+          "verificado": "docs",
+          "usable_ahora": false
+        }
+      ]
+    },
+    {
+      "modelo": "Nemotron 3 Nano Omni (30B, razonamiento)",
+      "familia": "nemotron",
+      "vias": [
+        {
+          "via": "openrouter",
+          "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+          "contexto": 256000,
+          "tools": "si",
+          "razona": "si",
+          "limites": "20 peticiones/min y 50/día (1000/día si has comprado 10 créditos o más; el tope sube ya desde 9). Los modelos gratis pueden registrar o usar tus prompts (política de datos de OpenRouter no confirmada): no envíes claves ni secretos.",
+          "verificado": "probado-18-10",
+          "usable_ahora": true
+        },
+        {
+          "via": "requesty",
+          "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+          "contexto": 0,
+          "tools": "desconocido",
+          "razona": "desconocido",
+          "limites": "Gratis hoy: 20 peticiones/min y 200/día compartidas. No tienes clave de Requesty.",
+          "verificado": "docs",
+          "usable_ahora": false
+        }
+      ]
+    },
+    {
+      "modelo": "Nemotron 3 Nano (30B)",
+      "familia": "nemotron",
+      "vias": [
+        {
+          "via": "ollama-cloud",
+          "id": "nemotron-3-nano:30b",
+          "contexto": 262144,
+          "tools": "si",
+          "razona": "si",
+          "limites": "Plan gratis de Ollama Cloud: cantidad inicial de uso que se reinicia cada mes, 1 petición a la vez, sin cifra publicada. Contexto y herramientas según https://ollama.com/api/show (18-10). Puede registrar tus prompts: no envíes secretos.",
+          "verificado": "probado-18-10",
+          "usable_ahora": true
+        },
+        {
+          "via": "llm7",
+          "id": "nemotron-3-nano:30b",
+          "contexto": 1000000,
+          "tools": "si",
+          "razona": "si",
+          "limites": "Reportado por directorios (no oficial): 30 peticiones/min sin token. Pasarela de terceros sin política de datos publicada: no usar con código ni claves. No tienes cuenta.",
+          "verificado": "reportado",
+          "usable_ahora": false
+        }
+      ]
+    },
+    {
+      "modelo": "Nemotron 3.5 Content Safety",
+      "familia": "nemotron",
+      "vias": [
+        {
+          "via": "openrouter",
+          "id": "nvidia/nemotron-3.5-content-safety:free",
+          "contexto": 128000,
+          "tools": "no",
+          "razona": "si",
+          "limites": "20 peticiones/min y 50/día (1000/día si has comprado 10 créditos o más; el tope sube ya desde 9). Los modelos gratis pueden registrar o usar tus prompts (política de datos de OpenRouter no confirmada): no envíes claves ni secretos. NO sirve para agentes: no admite herramientas (es un filtro de seguridad).",
+          "verificado": "docs",
+          "usable_ahora": false
+        }
+      ]
+    },
+    {
+      "modelo": "Muse Glimmer (30B)",
+      "familia": "nvidia",
+      "vias": [
+        {
+          "via": "requesty",
+          "id": "nvidia/muse-glimmer-30b",
+          "contexto": 0,
+          "tools": "desconocido",
+          "razona": "desconocido",
+          "limites": "Gratis hoy: 20 peticiones/min y 200/día compartidas. No tienes clave de Requesty.",
+          "verificado": "docs",
+          "usable_ahora": false
+        }
+      ]
+    },
+    {
+      "modelo": "Inkling",
+      "familia": "thinkingmachines",
+      "vias": [
+        {
+          "via": "openrouter",
+          "id": "thinkingmachines/inkling:free",
+          "contexto": 1048576,
+          "tools": "si",
+          "razona": "si",
+          "limites": "20 peticiones/min y 50/día (1000/día si has comprado 10 créditos o más; el tope sube ya desde 9). Los modelos gratis pueden registrar o usar tus prompts (política de datos de OpenRouter no confirmada): no envíes claves ni secretos. La vía gratis de OpenRouter no sirve para el router: OpenRouter solo la deja usar desde apps de su lista (403 «only available on agentic harnesses», medido el 18-10-2026).",
+          "verificado": "probado-18-10",
+          "usable_ahora": false
+        }
+      ]
+    },
+    {
+      "modelo": "Inkling Small",
+      "familia": "thinkingmachines",
+      "vias": [
+        {
+          "via": "openrouter",
+          "id": "thinkingmachines/inkling-small:free",
+          "contexto": 1048576,
+          "tools": "si",
+          "razona": "si",
+          "limites": "20 peticiones/min y 50/día (1000/día si has comprado 10 créditos o más; el tope sube ya desde 9). Los modelos gratis pueden registrar o usar tus prompts (política de datos de OpenRouter no confirmada): no envíes claves ni secretos. El 18-10 a las 19:38, en la prueba C2 del router, OpenRouter devolvió 403 y el router pasó a otro modelo (causa no medida). La vía gratis de OpenRouter no sirve para el router: OpenRouter solo la deja usar desde apps de su lista (403 «only available on agentic harnesses», medido el 18-10-2026).",
+          "verificado": "probado-18-10",
+          "usable_ahora": false
+        },
+        {
+          "via": "kilo-gateway",
+          "id": "thinkingmachines/inkling-small:free",
+          "contexto": 1048576,
+          "tools": "si",
+          "razona": "si",
+          "limites": "Anónimo según su doc: 200 peticiones/hora por IP; puede entrenar con tus prompts. Sin clave de Kilo.",
+          "verificado": "docs",
+          "usable_ahora": false
+        }
+      ]
+    },
+    {
+      "modelo": "Gemma 4 31B",
+      "familia": "gemma",
+      "vias": [
+        {
+          "via": "openrouter",
+          "id": "google/gemma-4-31b-it:free",
+          "contexto": 262144,
+          "tools": "si",
+          "razona": "si",
+          "limites": "20 peticiones/min y 50/día (1000/día si has comprado 10 créditos o más; el tope sube ya desde 9). Los modelos gratis pueden registrar o usar tus prompts (política de datos de OpenRouter no confirmada): no envíes claves ni secretos. Probado: devolvió 429 (límite temporal aguas arriba); suele ser pasajero, prueba otra vez o usa otro.",
+          "verificado": "429-18-10",
+          "usable_ahora": true
+        },
+        {
+          "via": "ollama-cloud",
+          "id": "gemma4:31b",
+          "contexto": 262144,
+          "tools": "si",
+          "razona": "si",
+          "limites": "Plan gratis de Ollama Cloud: cantidad inicial de uso que se reinicia cada mes, 1 petición a la vez, sin cifra publicada. Contexto y herramientas según https://ollama.com/api/show (18-10). Puede registrar tus prompts: no envíes secretos.",
+          "verificado": "probado-18-10",
+          "usable_ahora": true
+        },
+        {
+          "via": "requesty",
+          "id": "google/gemma-4-31b-it",
+          "contexto": 0,
+          "tools": "desconocido",
+          "razona": "desconocido",
+          "limites": "Gratis hoy: 20 peticiones/min y 200/día compartidas. No tienes clave de Requesty.",
+          "verificado": "docs",
+          "usable_ahora": false
+        },
+        {
+          "via": "google-ai-studio",
+          "id": "gemma-4-31b-it (id exacto sin confirmar en la API de Google)",
+          "contexto": 0,
+          "tools": "desconocido",
+          "razona": "desconocido",
+          "limites": "Gemma 4 aparece como gratis en la tabla de precios de Google; cifras de límite no publicadas. Los gratis de Google usan tu contenido para mejorar productos. No tienes clave de Google.",
+          "verificado": "docs",
+          "usable_ahora": false
+        },
+        {
+          "via": "sambanova",
+          "id": "gemma-4-31B-it",
+          "contexto": 128000,
+          "tools": "desconocido",
+          "razona": "desconocido",
+          "limites": "Capa gratis: 20 peticiones/min, 20/día y 200.000 tokens/día por modelo; modelo en vista previa (puede retirarse). No tienes clave.",
+          "verificado": "docs",
+          "usable_ahora": false
+        }
+      ]
+    },
+    {
+      "modelo": "Gemma 4 26B (A4B)",
+      "familia": "gemma",
+      "vias": [
+        {
+          "via": "openrouter",
+          "id": "google/gemma-4-26b-a4b-it:free",
+          "contexto": 262144,
+          "tools": "si",
+          "razona": "si",
+          "limites": "20 peticiones/min y 50/día (1000/día si has comprado 10 créditos o más; el tope sube ya desde 9). Los modelos gratis pueden registrar o usar tus prompts (política de datos de OpenRouter no confirmada): no envíes claves ni secretos.",
+          "verificado": "docs",
+          "usable_ahora": true
+        }
+      ]
+    },
+    {
+      "modelo": "Laguna S 2.1",
+      "familia": "poolside",
+      "vias": [
+        {
+          "via": "openrouter",
+          "id": "poolside/laguna-s-2.1:free",
+          "contexto": 262144,
+          "tools": "si",
+          "razona": "si",
+          "limites": "20 peticiones/min y 50/día (1000/día si has comprado 10 créditos o más; el tope sube ya desde 9). Los modelos gratis pueden registrar o usar tus prompts (política de datos de OpenRouter no confirmada): no envíes claves ni secretos. Caduca el 2026-10-31 según expiration_date de https://openrouter.ai/api/v1/models (18-10).",
+          "verificado": "docs",
+          "usable_ahora": true
+        }
+      ]
+    },
+    {
+      "modelo": "Laguna XS 2.1",
+      "familia": "poolside",
+      "vias": [
+        {
+          "via": "openrouter",
+          "id": "poolside/laguna-xs-2.1:free",
+          "contexto": 262144,
+          "tools": "si",
+          "razona": "si",
+          "limites": "20 peticiones/min y 50/día (1000/día si has comprado 10 créditos o más; el tope sube ya desde 9). Los modelos gratis pueden registrar o usar tus prompts (política de datos de OpenRouter no confirmada): no envíes claves ni secretos. Caduca el 2026-10-31 según expiration_date de https://openrouter.ai/api/v1/models (18-10).",
+          "verificado": "docs",
+          "usable_ahora": true
+        }
+      ]
+    },
+    {
+      "modelo": "Laguna M.1",
+      "familia": "poolside",
+      "vias": [
+        {
+          "via": "requesty",
+          "id": "poolside/laguna-m.1",
+          "contexto": 0,
+          "tools": "desconocido",
+          "razona": "desconocido",
+          "limites": "Gratis hoy: 20 peticiones/min y 200/día compartidas. No tienes clave de Requesty.",
+          "verificado": "docs",
+          "usable_ahora": false
+        }
+      ]
+    },
+    {
+      "modelo": "Laguna XS.2",
+      "familia": "poolside",
+      "vias": [
+        {
+          "via": "requesty",
+          "id": "poolside/laguna-xs.2",
+          "contexto": 0,
+          "tools": "desconocido",
+          "razona": "desconocido",
+          "limites": "Gratis hoy: 20 peticiones/min y 200/día compartidas. No tienes clave de Requesty.",
+          "verificado": "docs",
+          "usable_ahora": false
+        }
+      ]
+    },
+    {
+      "modelo": "Xing 4.0 (29B)",
+      "familia": "xingchen",
+      "vias": [
+        {
+          "via": "openrouter",
+          "id": "xingchen-agi/xing4.0-29b-a4b:free",
+          "contexto": 262144,
+          "tools": "si",
+          "razona": "si",
+          "limites": "20 peticiones/min y 50/día (1000/día si has comprado 10 créditos o más; el tope sube ya desde 9). Los modelos gratis pueden registrar o usar tus prompts (política de datos de OpenRouter no confirmada): no envíes claves ni secretos.",
+          "verificado": "docs",
+          "usable_ahora": true
+        }
+      ]
+    },
+    {
+      "modelo": "dots 3 Note (preview)",
+      "familia": "dots",
+      "vias": [
+        {
+          "via": "openrouter",
+          "id": "dots-studio/dots-3-note-preview:free",
+          "contexto": 512000,
+          "tools": "si",
+          "razona": "si",
+          "limites": "20 peticiones/min y 50/día (1000/día si has comprado 10 créditos o más; el tope sube ya desde 9). Los modelos gratis pueden registrar o usar tus prompts (política de datos de OpenRouter no confirmada): no envíes claves ni secretos. Caduca el 2026-12-31 según expiration_date de https://openrouter.ai/api/v1/models (18-10).",
+          "verificado": "docs",
+          "usable_ahora": true
+        }
+      ]
+    },
+    {
+      "modelo": "North Mini Code",
+      "familia": "cohere",
+      "vias": [
+        {
+          "via": "openrouter",
+          "id": "cohere/north-mini-code:free",
+          "contexto": 256000,
+          "tools": "si",
+          "razona": "si",
+          "limites": "20 peticiones/min y 50/día (1000/día si has comprado 10 créditos o más; el tope sube ya desde 9). Los modelos gratis pueden registrar o usar tus prompts (política de datos de OpenRouter no confirmada): no envíes claves ni secretos.",
+          "verificado": "probado-18-10",
+          "usable_ahora": true
+        },
+        {
+          "via": "cohere-trial",
+          "id": "north-mini-code",
+          "contexto": 256000,
+          "tools": "desconocido",
+          "razona": "desconocido",
+          "limites": "Clave Trial: 1.000 llamadas al mes en total y 20/min en chat: no sirve para agentes. No tienes clave de Cohere.",
+          "verificado": "docs",
+          "usable_ahora": false
+        }
+      ]
+    },
+    {
+      "modelo": "LFM 2.5 (2,6B)",
+      "familia": "liquid",
+      "vias": [
+        {
+          "via": "openrouter",
+          "id": "liquid/lfm-2.5-2.6b:free",
+          "contexto": 65536,
+          "tools": "si",
+          "razona": "si",
+          "limites": "20 peticiones/min y 50/día (1000/día si has comprado 10 créditos o más; el tope sube ya desde 9). Los modelos gratis pueden registrar o usar tus prompts (política de datos de OpenRouter no confirmada): no envíes claves ni secretos. Muy pequeño (2,6B): solo para tareas triviales.",
+          "verificado": "docs",
+          "usable_ahora": true
+        }
+      ]
+    },
+    {
+      "modelo": "OpenRouter Free (router automático)",
+      "familia": "router",
+      "vias": [
+        {
+          "via": "openrouter",
+          "id": "openrouter/free",
+          "contexto": 200000,
+          "tools": "si",
+          "razona": "si",
+          "limites": "20 peticiones/min y 50/día (1000/día si has comprado 10 créditos o más; el tope sube ya desde 9). Los modelos gratis pueden registrar o usar tus prompts (política de datos de OpenRouter no confirmada): no envíes claves ni secretos. Es un router que elige por ti uno de los gratis; no controlas cuál.",
+          "verificado": "docs",
+          "usable_ahora": true
+        }
+      ]
+    },
+    {
+      "modelo": "gpt-oss 120B",
+      "familia": "gpt-oss",
+      "vias": [
+        {
+          "via": "ollama-cloud",
+          "id": "gpt-oss:120b",
+          "contexto": 131072,
+          "tools": "si",
+          "razona": "si",
+          "limites": "Plan gratis de Ollama Cloud: cantidad inicial de uso que se reinicia cada mes, 1 petición a la vez, sin cifra publicada. Contexto y herramientas según https://ollama.com/api/show (18-10). Puede registrar tus prompts: no envíes secretos.",
+          "verificado": "probado-18-10",
+          "usable_ahora": true
+        },
+        {
+          "via": "groq",
+          "id": "openai/gpt-oss-120b",
+          "contexto": 131072,
+          "tools": "desconocido",
+          "razona": "desconocido",
+          "limites": "La cifra del plan gratis solo se ve dentro de la consola de Groq. El plan Developer da 30 peticiones/min, 1.000/día y 8.000 tokens/min: si el gratis es parecido, una petición de 10.000 tokens no cabe. No tienes clave.",
+          "verificado": "reportado",
+          "usable_ahora": false
+        },
+        {
+          "via": "cerebras",
+          "id": "gpt-oss-120b",
+          "contexto": 65000,
+          "tools": "desconocido",
+          "razona": "desconocido",
+          "limites": "Prueba gratis: 5 peticiones/min, 1M tokens/día, contexto recortado a 65.000. Es un crédito de 5 USD que caduca a los 30 días y exige método de pago. No tienes clave.",
+          "verificado": "docs",
+          "usable_ahora": false
+        },
+        {
+          "via": "sambanova",
+          "id": "gpt-oss-120b",
+          "contexto": 128000,
+          "tools": "desconocido",
+          "razona": "desconocido",
+          "limites": "Capa gratis: 20 peticiones/min, 20/día y 200.000 tokens/día por modelo. No tienes clave.",
+          "verificado": "docs",
+          "usable_ahora": false
+        }
+      ]
+    },
+    {
+      "modelo": "gpt-oss 20B",
+      "familia": "gpt-oss",
+      "vias": [
+        {
+          "via": "ollama-cloud",
+          "id": "gpt-oss:20b",
+          "contexto": 131072,
+          "tools": "si",
+          "razona": "si",
+          "limites": "Plan gratis de Ollama Cloud: cantidad inicial de uso que se reinicia cada mes, 1 petición a la vez, sin cifra publicada. Contexto y herramientas según https://ollama.com/api/show (18-10). Puede registrar tus prompts: no envíes secretos.",
+          "verificado": "probado-18-10",
+          "usable_ahora": true
+        },
+        {
+          "via": "groq",
+          "id": "openai/gpt-oss-20b",
+          "contexto": 131072,
+          "tools": "desconocido",
+          "razona": "desconocido",
+          "limites": "Cifra del plan gratis solo visible en la consola de Groq. No tienes clave.",
+          "verificado": "reportado",
+          "usable_ahora": false
+        },
+        {
+          "via": "llm7",
+          "id": "gpt-oss:20b",
+          "contexto": 128000,
+          "tools": "si",
+          "razona": "no",
+          "limites": "Reportado por directorios (no oficial); pasarela de terceros sin política de datos: no usar con código ni claves. No tienes cuenta.",
+          "verificado": "reportado",
+          "usable_ahora": false
+        },
+        {
+          "via": "nvidia-nim",
+          "id": "openai/gpt-oss-20b",
+          "contexto": 0,
+          "tools": "desconocido",
+          "razona": "desconocido",
+          "limites": "En el catálogo de NVIDIA; que sea gratis no está verificado. No tienes clave.",
+          "verificado": "reportado",
+          "usable_ahora": false
+        }
+      ]
+    },
+    {
+      "modelo": "Beam",
+      "familia": "reflection",
+      "vias": [
+        {
+          "via": "ollama-cloud",
+          "id": "beam",
+          "contexto": 1048576,
+          "tools": "si",
+          "razona": "si",
+          "limites": "Plan gratis de Ollama Cloud: cantidad inicial de uso que se reinicia cada mes, 1 petición a la vez, sin cifra publicada. Contexto y herramientas según https://ollama.com/api/show (18-10). Puede registrar tus prompts: no envíes secretos.",
+          "verificado": "probado-18-10",
+          "usable_ahora": true
+        },
+        {
+          "via": "opencode-zen-solo-opencode",
+          "id": "beam-free",
+          "contexto": 0,
+          "tools": "desconocido",
+          "razona": "desconocido",
+          "limites": "Solo funciona dentro de la CLI opencode (fuera da 403 'free tier can only be used from within OpenCode'); el router no puede usarlo. Gratis 'por tiempo limitado', sin límites publicados. Beam: retención de datos de 30 días.",
+          "verificado": "probado-18-10",
+          "usable_ahora": false
+        },
+        {
+          "via": "kilo-gateway",
+          "id": "reflection/beam-free",
+          "contexto": 1048576,
+          "tools": "si",
+          "razona": "si",
+          "limites": "Anónimo según su doc: 200 peticiones/hora por IP; puede entrenar con tus prompts. Sin clave de Kilo.",
+          "verificado": "docs",
+          "usable_ahora": false
+        }
+      ]
+    },
+    {
+      "modelo": "Kilo Auto Free",
+      "familia": "kilo",
+      "vias": [
+        {
+          "via": "kilo-gateway",
+          "id": "kilo-auto/free",
+          "contexto": 256000,
+          "tools": "si",
+          "razona": "si",
+          "limites": "Elige solo un modelo gratis; puede enrutar a proveedores que registran prompts. 200 peticiones/hora por IP anónimo. Sin clave de Kilo.",
+          "verificado": "docs",
+          "usable_ahora": false
+        }
+      ]
+    },
+    {
+      "modelo": "Glyph Cluster (stealth)",
+      "familia": "stealth",
+      "vias": [
+        {
+          "via": "kilo-gateway",
+          "id": "stealth/glyph-cluster",
+          "contexto": 256000,
+          "tools": "si",
+          "razona": "si",
+          "limites": "Modelo sin nombre de laboratorio en Kilo; anónimo 200 peticiones/hora por IP; puede entrenar con tus prompts. Sin clave de Kilo.",
+          "verificado": "docs",
+          "usable_ahora": false
+        }
+      ]
+    },
+    {
+      "modelo": "Big Pickle",
+      "familia": "opencode-zen",
+      "vias": [
+        {
+          "via": "opencode-zen-solo-opencode",
+          "id": "big-pickle",
+          "contexto": 0,
+          "tools": "desconocido",
+          "razona": "desconocido",
+          "limites": "Solo funciona dentro de la CLI opencode (fuera da 403 'free tier can only be used from within OpenCode'); el router no puede usarlo. Gratis 'por tiempo limitado', sin límites publicados. Sus datos pueden usarse para mejorar el modelo.",
+          "verificado": "probado-18-10",
+          "usable_ahora": false
+        }
+      ]
+    },
+    {
+      "modelo": "DeepSeek V4.1 Flash",
+      "familia": "deepseek",
+      "vias": [
+        {
+          "via": "opencode-zen-solo-opencode",
+          "id": "deepseek-v4.1-flash-free",
+          "contexto": 0,
+          "tools": "desconocido",
+          "razona": "desconocido",
+          "limites": "Solo funciona dentro de la CLI opencode (fuera da 403 'free tier can only be used from within OpenCode'); el router no puede usarlo. Gratis 'por tiempo limitado', sin límites publicados. Retención cero de datos según Zen.",
+          "verificado": "probado-18-10",
+          "usable_ahora": false
+        },
+        {
+          "via": "llm7",
+          "id": "DeepSeek-V4-Flash-0731",
+          "contexto": 400000,
+          "tools": "si",
+          "razona": "si",
+          "limites": "Probablemente gratis (nivel turbo, no de pago por uso) según su lista pública; límites reportados 30 peticiones/min sin token. Pasarela de terceros sin política de datos. No tienes cuenta.",
+          "verificado": "reportado",
+          "usable_ahora": false
+        },
+        {
+          "via": "nvidia-nim",
+          "id": "deepseek-ai/deepseek-v4.1-flash",
+          "contexto": 0,
+          "tools": "desconocido",
+          "razona": "desconocido",
+          "limites": "En el catálogo de NVIDIA; que sea gratis no está verificado. No tienes clave.",
+          "verificado": "reportado",
+          "usable_ahora": false
+        }
+      ]
+    },
+    {
+      "modelo": "GLM 5.3 Flash",
+      "familia": "glm",
+      "vias": [
+        {
+          "via": "opencode-zen-solo-opencode",
+          "id": "glm-5.3-flash-free",
+          "contexto": 0,
+          "tools": "desconocido",
+          "razona": "desconocido",
+          "limites": "Solo funciona dentro de la CLI opencode (fuera da 403 'free tier can only be used from within OpenCode'); el router no puede usarlo. Gratis 'por tiempo limitado', sin límites publicados. Retención cero de datos según Zen.",
+          "verificado": "probado-18-10",
+          "usable_ahora": false
+        },
+        {
+          "via": "llm7",
+          "id": "GLM-5.3-Flash",
+          "contexto": 400000,
+          "tools": "si",
+          "razona": "si",
+          "limites": "Probablemente gratis según su lista pública; pasarela de terceros sin política de datos. No tienes cuenta.",
+          "verificado": "reportado",
+          "usable_ahora": false
+        },
+        {
+          "via": "nvidia-nim",
+          "id": "z-ai/glm-5.3-flash",
+          "contexto": 0,
+          "tools": "desconocido",
+          "razona": "desconocido",
+          "limites": "En el catálogo de NVIDIA; que sea gratis no está verificado. No tienes clave.",
+          "verificado": "reportado",
+          "usable_ahora": false
+        }
+      ]
+    },
+    {
+      "modelo": "LongCat 2.5 (preview)",
+      "familia": "longcat",
+      "vias": [
+        {
+          "via": "opencode-zen-solo-opencode",
+          "id": "longcat-2.5-preview-free",
+          "contexto": 0,
+          "tools": "desconocido",
+          "razona": "desconocido",
+          "limites": "Solo funciona dentro de la CLI opencode (fuera da 403 'free tier can only be used from within OpenCode'); el router no puede usarlo. Gratis 'por tiempo limitado', sin límites publicados. Retención cero de datos según Zen.",
+          "verificado": "probado-18-10",
+          "usable_ahora": false
+        }
+      ]
+    },
+    {
+      "modelo": "MiMo V2.6 Flash",
+      "familia": "mimo",
+      "vias": [
+        {
+          "via": "opencode-zen-solo-opencode",
+          "id": "mimo-v2.6-flash-free",
+          "contexto": 0,
+          "tools": "desconocido",
+          "razona": "desconocido",
+          "limites": "Solo funciona dentro de la CLI opencode (fuera da 403 'free tier can only be used from within OpenCode'); el router no puede usarlo. Gratis 'por tiempo limitado', sin límites publicados. Sus datos pueden usarse para mejorar el modelo.",
+          "verificado": "probado-18-10",
+          "usable_ahora": false
+        }
+      ]
+    },
+    {
+      "modelo": "MiMo V2.5",
+      "familia": "mimo",
+      "vias": [
+        {
+          "via": "opencode-zen-solo-opencode",
+          "id": "mimo-v2.5-free",
+          "contexto": 0,
+          "tools": "desconocido",
+          "razona": "desconocido",
+          "limites": "No sale en la lista pública de Zen (https://opencode.ai/zen/v1/models) del 18-10: puede estar retirado. Solo funciona dentro de la CLI opencode (fuera da 403 'free tier can only be used from within OpenCode'); el router no puede usarlo. Gratis 'por tiempo limitado', sin límites publicados. Sus datos pueden usarse para mejorar el modelo. Solo aparece en la documentación; no sale en la API pública.",
+          "verificado": "no-listado-18-10",
+          "usable_ahora": false
+        }
+      ]
+    },
+    {
+      "modelo": "Space Bunny",
+      "familia": "opencode-zen",
+      "vias": [
+        {
+          "via": "opencode-zen-solo-opencode",
+          "id": "space-bunny-free",
+          "contexto": 0,
+          "tools": "desconocido",
+          "razona": "desconocido",
+          "limites": "Solo funciona dentro de la CLI opencode (fuera da 403 'free tier can only be used from within OpenCode'); el router no puede usarlo. Gratis 'por tiempo limitado', sin límites publicados. Retención cero de datos según Zen.",
+          "verificado": "probado-18-10",
+          "usable_ahora": false
+        }
+      ]
+    },
+    {
+      "modelo": "LL Alpha",
+      "familia": "opencode-zen",
+      "vias": [
+        {
+          "via": "opencode-zen-solo-opencode",
+          "id": "ll-alpha-free",
+          "contexto": 0,
+          "tools": "desconocido",
+          "razona": "desconocido",
+          "limites": "No sale en la lista pública de Zen (https://opencode.ai/zen/v1/models) del 18-10: puede estar retirado. Solo funciona dentro de la CLI opencode (fuera da 403 'free tier can only be used from within OpenCode'); el router no puede usarlo. Gratis 'por tiempo limitado', sin límites publicados. Sus datos pueden usarse para mejorar el modelo. Solo aparece en la documentación.",
+          "verificado": "no-listado-18-10",
+          "usable_ahora": false
+        }
+      ]
+    },
+    {
+      "modelo": "Exo",
+      "familia": "opencode-zen",
+      "vias": [
+        {
+          "via": "opencode-zen-solo-opencode",
+          "id": "exo-free",
+          "contexto": 0,
+          "tools": "desconocido",
+          "razona": "desconocido",
+          "limites": "No sale en la lista pública de Zen (https://opencode.ai/zen/v1/models) del 18-10: puede estar retirado. Solo funciona dentro de la CLI opencode (fuera da 403 'free tier can only be used from within OpenCode'); el router no puede usarlo. Gratis 'por tiempo limitado', sin límites publicados. Sus datos pueden usarse para mejorar el modelo. Solo aparece en la documentación.",
+          "verificado": "no-listado-18-10",
+          "usable_ahora": false
+        }
+      ]
+    },
+    {
+      "modelo": "Jev 1.13",
+      "familia": "opencode-zen",
+      "vias": [
+        {
+          "via": "opencode-zen-solo-opencode",
+          "id": "jev-1.13-free",
+          "contexto": 0,
+          "tools": "desconocido",
+          "razona": "desconocido",
+          "limites": "Solo funciona dentro de la CLI opencode (fuera da 403 'free tier can only be used from within OpenCode'); el router no puede usarlo. Gratis 'por tiempo limitado', sin límites publicados. Solo la salida es gratis (la entrada cuesta 0,042 USD por millón de tokens). Solo aparece en la documentación.",
+          "verificado": "docs",
+          "usable_ahora": false
+        }
+      ]
+    },
+    {
+      "modelo": "Kimi K2.6",
+      "familia": "kimi",
+      "vias": [
+        {
+          "via": "llm7",
+          "id": "kimi-k2.6",
+          "contexto": 262000,
+          "tools": "si",
+          "razona": "si",
+          "limites": "AMBIGUO: figura en nivel 'pro' sin cobro por uso; no está demostrado que sea gratis. Pasarela de terceros sin política de datos. No tienes cuenta.",
+          "verificado": "reportado",
+          "usable_ahora": false
+        },
+        {
+          "via": "nvidia-nim",
+          "id": "moonshotai/kimi-k2.6",
+          "contexto": 0,
+          "tools": "desconocido",
+          "razona": "desconocido",
+          "limites": "En el catálogo de NVIDIA; que sea gratis no está verificado. En Ollama Cloud plan gratis da 402 (de pago). No tienes clave NVIDIA.",
+          "verificado": "reportado",
+          "usable_ahora": false
+        }
+      ]
+    },
+    {
+      "modelo": "Kimi K2.7 Code",
+      "familia": "kimi",
+      "vias": [
+        {
+          "via": "llm7",
+          "id": "kimi-k2.7-code",
+          "contexto": 256000,
+          "tools": "si",
+          "razona": "si",
+          "limites": "AMBIGUO: nivel 'pro' sin cobro por uso; no demostrado que sea gratis. Pasarela de terceros. En Ollama Cloud plan gratis da 402. No tienes cuenta.",
+          "verificado": "reportado",
+          "usable_ahora": false
+        }
+      ]
+    },
+    {
+      "modelo": "GLM 5.3",
+      "familia": "glm",
+      "vias": [
+        {
+          "via": "nvidia-nim",
+          "id": "z-ai/glm-5.3",
+          "contexto": 0,
+          "tools": "desconocido",
+          "razona": "desconocido",
+          "limites": "En el catálogo de NVIDIA; que sea gratis no está verificado. En Ollama Cloud plan gratis da 402; en Z.ai es de pago (1,4 / 4,4 USD por millón entrada/salida). No tienes clave NVIDIA.",
+          "verificado": "reportado",
+          "usable_ahora": false
+        }
+      ]
+    },
+    {
+      "modelo": "MiniMax M2.7",
+      "familia": "minimax",
+      "vias": [
+        {
+          "via": "llm7",
+          "id": "minimax-m2.7",
+          "contexto": 180000,
+          "tools": "si",
+          "razona": "si",
+          "limites": "Probablemente gratis según su lista pública; pasarela de terceros sin política de datos. En Groq figura como Enterprise (no gratis). No tienes cuenta.",
+          "verificado": "reportado",
+          "usable_ahora": false
+        }
+      ]
+    },
+    {
+      "modelo": "Mistral Large 4",
+      "familia": "mistral",
+      "vias": [
+        {
+          "via": "mistral-experiment",
+          "id": "mistral-large-4-0",
+          "contexto": 1048576,
+          "tools": "desconocido",
+          "razona": "desconocido",
+          "limites": "Modo Free de Mistral Studio: sin tarjeta según su doc; teléfono no confirmado (la página del antiguo plan Experiment da 404); cifras de límite no oficiales y contradictorias; puede usar tus peticiones para entrenar. Ollama Cloud: mistral-large-4 'se está desplegando' (403). No tienes clave.",
+          "verificado": "reportado",
+          "usable_ahora": false
+        }
+      ]
+    },
+    {
+      "modelo": "Mistral Medium 3.5",
+      "familia": "mistral",
+      "vias": [
+        {
+          "via": "mistral-experiment",
+          "id": "mistral-medium-3-5",
+          "contexto": 262144,
+          "tools": "desconocido",
+          "razona": "desconocido",
+          "limites": "Modo Free de Mistral Studio: sin tarjeta según su doc; teléfono no confirmado (la página del antiguo plan Experiment da 404); límites no oficiales; puede entrenar con tus peticiones. No tienes clave.",
+          "verificado": "reportado",
+          "usable_ahora": false
+        }
+      ]
+    },
+    {
+      "modelo": "Leanstral 1.5",
+      "familia": "mistral",
+      "vias": [
+        {
+          "via": "requesty",
+          "id": "mistral/leanstral-1-5",
+          "contexto": 0,
+          "tools": "desconocido",
+          "razona": "desconocido",
+          "limites": "Gratis hoy: 20 peticiones/min y 200/día compartidas. No tienes clave de Requesty.",
+          "verificado": "docs",
+          "usable_ahora": false
+        }
+      ]
+    },
+    {
+      "modelo": "Ling 3.1 Flash",
+      "familia": "ling",
+      "vias": [
+        {
+          "via": "requesty",
+          "id": "novita/ling-3.1-flash",
+          "contexto": 0,
+          "tools": "desconocido",
+          "razona": "desconocido",
+          "limites": "Gratis hoy: 20 peticiones/min y 200/día compartidas. No tienes clave de Requesty.",
+          "verificado": "docs",
+          "usable_ahora": false
+        }
+      ]
+    },
+    {
+      "modelo": "Gemini 3.8 Flash",
+      "familia": "gemini",
+      "vias": [
+        {
+          "via": "google-ai-studio",
+          "id": "gemini-3.8-flash",
+          "contexto": 1048576,
+          "tools": "desconocido",
+          "razona": "desconocido",
+          "limites": "Capa gratis permanente con límites; la doc oficial no publica cifras por modelo (se ven en AI Studio). REPORTADO por un usuario: 3.8 Flash = 20 peticiones/día, Flash-Lite = 500/día. Todo lo gratis usa tu contenido para mejorar productos de Google. Región EE. UU. y teléfono sin confirmar. No tienes clave.",
+          "verificado": "docs",
+          "usable_ahora": false
+        }
+      ]
+    },
+    {
+      "modelo": "Gemini 3.6 Flash",
+      "familia": "gemini",
+      "vias": [
+        {
+          "via": "google-ai-studio",
+          "id": "gemini-3.6-flash",
+          "contexto": 1048576,
+          "tools": "desconocido",
+          "razona": "desconocido",
+          "limites": "Capa gratis permanente con límites; la doc oficial no publica cifras por modelo (se ven en AI Studio). REPORTADO por un usuario: 3.8 Flash = 20 peticiones/día, Flash-Lite = 500/día. Todo lo gratis usa tu contenido para mejorar productos de Google. Región EE. UU. y teléfono sin confirmar. No tienes clave.",
+          "verificado": "docs",
+          "usable_ahora": false
+        }
+      ]
+    },
+    {
+      "modelo": "Gemini 3.5 Flash-Lite",
+      "familia": "gemini",
+      "vias": [
+        {
+          "via": "google-ai-studio",
+          "id": "gemini-3.5-flash-lite",
+          "contexto": 1048576,
+          "tools": "desconocido",
+          "razona": "desconocido",
+          "limites": "Capa gratis permanente con límites; la doc oficial no publica cifras por modelo (se ven en AI Studio). REPORTADO por un usuario: 3.8 Flash = 20 peticiones/día, Flash-Lite = 500/día. Todo lo gratis usa tu contenido para mejorar productos de Google. Región EE. UU. y teléfono sin confirmar. No tienes clave.",
+          "verificado": "docs",
+          "usable_ahora": false
+        }
+      ]
+    },
+    {
+      "modelo": "Gemini 3.1 Flash-Lite",
+      "familia": "gemini",
+      "vias": [
+        {
+          "via": "google-ai-studio",
+          "id": "gemini-3.1-flash-lite",
+          "contexto": 1048576,
+          "tools": "desconocido",
+          "razona": "desconocido",
+          "limites": "Capa gratis permanente con límites; la doc oficial no publica cifras por modelo (se ven en AI Studio). REPORTADO por un usuario: 3.8 Flash = 20 peticiones/día, Flash-Lite = 500/día. Todo lo gratis usa tu contenido para mejorar productos de Google. Región EE. UU. y teléfono sin confirmar. No tienes clave.",
+          "verificado": "docs",
+          "usable_ahora": false
+        }
+      ]
+    },
+    {
+      "modelo": "Gemini 3 Flash (preview)",
+      "familia": "gemini",
+      "vias": [
+        {
+          "via": "google-ai-studio",
+          "id": "gemini-3-flash-preview",
+          "contexto": 0,
+          "tools": "desconocido",
+          "razona": "desconocido",
+          "limites": "Capa gratis permanente con límites; la doc oficial no publica cifras por modelo (se ven en AI Studio). REPORTADO por un usuario: 3.8 Flash = 20 peticiones/día, Flash-Lite = 500/día. Todo lo gratis usa tu contenido para mejorar productos de Google. Región EE. UU. y teléfono sin confirmar. No tienes clave.",
+          "verificado": "docs",
+          "usable_ahora": false
+        }
+      ]
+    },
+    {
+      "modelo": "Gemini 2.5 Pro",
+      "familia": "gemini",
+      "vias": [
+        {
+          "via": "google-ai-studio",
+          "id": "gemini-2.5-pro",
+          "contexto": 0,
+          "tools": "desconocido",
+          "razona": "desconocido",
+          "limites": "Capa gratis permanente con límites; la doc oficial no publica cifras por modelo (se ven en AI Studio). REPORTADO por un usuario: 3.8 Flash = 20 peticiones/día, Flash-Lite = 500/día. Todo lo gratis usa tu contenido para mejorar productos de Google. Región EE. UU. y teléfono sin confirmar. No tienes clave.",
+          "verificado": "docs",
+          "usable_ahora": false
+        }
+      ]
+    },
+    {
+      "modelo": "Gemini 2.5 Flash",
+      "familia": "gemini",
+      "vias": [
+        {
+          "via": "google-ai-studio",
+          "id": "gemini-2.5-flash",
+          "contexto": 0,
+          "tools": "desconocido",
+          "razona": "desconocido",
+          "limites": "Capa gratis permanente con límites; la doc oficial no publica cifras por modelo (se ven en AI Studio). REPORTADO por un usuario: 3.8 Flash = 20 peticiones/día, Flash-Lite = 500/día. Todo lo gratis usa tu contenido para mejorar productos de Google. Región EE. UU. y teléfono sin confirmar. No tienes clave.",
+          "verificado": "docs",
+          "usable_ahora": false
+        }
+      ]
+    },
+    {
+      "modelo": "Gemini 2.5 Flash-Lite",
+      "familia": "gemini",
+      "vias": [
+        {
+          "via": "google-ai-studio",
+          "id": "gemini-2.5-flash-lite",
+          "contexto": 0,
+          "tools": "desconocido",
+          "razona": "desconocido",
+          "limites": "Capa gratis permanente con límites; la doc oficial no publica cifras por modelo (se ven en AI Studio). REPORTADO por un usuario: 3.8 Flash = 20 peticiones/día, Flash-Lite = 500/día. Todo lo gratis usa tu contenido para mejorar productos de Google. Región EE. UU. y teléfono sin confirmar. No tienes clave.",
+          "verificado": "docs",
+          "usable_ahora": false
+        }
+      ]
+    },
+    {
+      "modelo": "DeepSeek V3.1",
+      "familia": "deepseek",
+      "vias": [
+        {
+          "via": "sambanova",
+          "id": "DeepSeek-V3.1",
+          "contexto": 128000,
+          "tools": "desconocido",
+          "razona": "desconocido",
+          "limites": "Capa gratis: 20 peticiones/min, 20/día y 200.000 tokens/día por modelo. Tiene endpoint formato Anthropic. No tienes clave.",
+          "verificado": "docs",
+          "usable_ahora": false
+        }
+      ]
+    },
+    {
+      "modelo": "DeepSeek V3.2 (preview)",
+      "familia": "deepseek",
+      "vias": [
+        {
+          "via": "sambanova",
+          "id": "DeepSeek-V3.2",
+          "contexto": 32000,
+          "tools": "desconocido",
+          "razona": "desconocido",
+          "limites": "Capa gratis: 20 peticiones/min, 20/día y 200.000 tokens/día por modelo. Tiene endpoint formato Anthropic. No tienes clave. Vista previa: puede retirarse sin aviso.",
+          "verificado": "docs",
+          "usable_ahora": false
+        }
+      ]
+    },
+    {
+      "modelo": "Llama 3.3 70B",
+      "familia": "llama",
+      "vias": [
+        {
+          "via": "sambanova",
+          "id": "Meta-Llama-3.3-70B-Instruct",
+          "contexto": 128000,
+          "tools": "desconocido",
+          "razona": "desconocido",
+          "limites": "Capa gratis: 20 peticiones/min, 20/día y 200.000 tokens/día por modelo. Tiene endpoint formato Anthropic. No tienes clave.",
+          "verificado": "docs",
+          "usable_ahora": false
+        },
+        {
+          "via": "groq",
+          "id": "llama-3.3-70b-versatile",
+          "contexto": 131072,
+          "tools": "desconocido",
+          "razona": "desconocido",
+          "limites": "Cifra del plan gratis solo en la consola de Groq. No tienes clave.",
+          "verificado": "reportado",
+          "usable_ahora": false
+        }
+      ]
+    },
+    {
+      "modelo": "Llama 3.1 8B Instant",
+      "familia": "llama",
+      "vias": [
+        {
+          "via": "groq",
+          "id": "llama-3.1-8b-instant",
+          "contexto": 131072,
+          "tools": "desconocido",
+          "razona": "desconocido",
+          "limites": "Cifra del plan gratis solo en la consola de Groq. No tienes clave.",
+          "verificado": "reportado",
+          "usable_ahora": false
+        }
+      ]
+    },
+    {
+      "modelo": "Qwen 3.8 27B",
+      "familia": "qwen",
+      "vias": [
+        {
+          "via": "groq",
+          "id": "qwen/qwen3.8-27b",
+          "contexto": 131072,
+          "tools": "desconocido",
+          "razona": "desconocido",
+          "limites": "Vista previa en Groq; cifra del plan gratis solo en la consola. No tienes clave.",
+          "verificado": "reportado",
+          "usable_ahora": false
+        },
+        {
+          "via": "cerebras",
+          "id": "qwen-3.8-27b",
+          "contexto": 64000,
+          "tools": "desconocido",
+          "razona": "desconocido",
+          "limites": "Prueba gratis: 5 peticiones/min, 1M tokens/día, contexto 64.000; crédito de 5 USD que caduca a los 30 días y exige método de pago. No tienes clave.",
+          "verificado": "docs",
+          "usable_ahora": false
+        }
+      ]
+    },
+    {
+      "modelo": "Qwen 3.8 Flash",
+      "familia": "qwen",
+      "vias": [
+        {
+          "via": "alibaba-model-studio",
+          "id": "qwen3.8-flash",
+          "contexto": 1000000,
+          "tools": "desconocido",
+          "razona": "desconocido",
+          "limites": "Cuota de bienvenida de unos 1.000.000 tokens por modelo elegible durante 90 días, solo cuentas nuevas; al agotarla piden verificación de identidad y fondos; la página se contradice sobre la región. No tienes cuenta.",
+          "verificado": "reportado",
+          "usable_ahora": false
+        }
+      ]
+    },
+    {
+      "modelo": "Codestral",
+      "familia": "mistral",
+      "vias": [
+        {
+          "via": "llm7",
+          "id": "codestral-latest",
+          "contexto": 32000,
+          "tools": "si",
+          "razona": "no",
+          "limites": "Reportado (no oficial); pasarela de terceros: no usar con código ni claves. No tienes cuenta.",
+          "verificado": "reportado",
+          "usable_ahora": false
+        }
+      ]
+    },
+    {
+      "modelo": "GLM 4.7 Flash",
+      "familia": "glm",
+      "vias": [
+        {
+          "via": "zai",
+          "id": "glm-4.7-flash",
+          "contexto": 0,
+          "tools": "desconocido",
+          "razona": "desconocido",
+          "limites": "Marcado Free en la página de precios de Z.ai; límites numéricos no encontrados; el id exacto no se comprobó en la API. Modelo viejo (serie 4.x). No tienes clave.",
+          "verificado": "docs",
+          "usable_ahora": false
+        }
+      ]
+    },
+    {
+      "modelo": "GLM 4.5 Flash",
+      "familia": "glm",
+      "vias": [
+        {
+          "via": "zai",
+          "id": "glm-4.5-flash",
+          "contexto": 0,
+          "tools": "desconocido",
+          "razona": "desconocido",
+          "limites": "Marcado Free en la página de precios de Z.ai; límites numéricos no encontrados; el id exacto no se comprobó en la API. Modelo viejo (serie 4.x). No tienes clave.",
+          "verificado": "docs",
+          "usable_ahora": false
+        }
+      ]
+    },
+    {
+      "modelo": "GLM 4.6V Flash",
+      "familia": "glm",
+      "vias": [
+        {
+          "via": "zai",
+          "id": "glm-4.6v-flash",
+          "contexto": 0,
+          "tools": "desconocido",
+          "razona": "desconocido",
+          "limites": "Marcado Free en la página de precios de Z.ai; límites numéricos no encontrados; el id exacto no se comprobó en la API. Modelo viejo (serie 4.x). No tienes clave.",
+          "verificado": "docs",
+          "usable_ahora": false
+        }
+      ]
+    },
+    {
+      "modelo": "Ternary Bonsai 27B",
+      "familia": "bonsai",
+      "vias": [
+        {
+          "via": "together",
+          "id": "Ternary Bonsai 27B",
+          "contexto": 0,
+          "tools": "desconocido",
+          "razona": "desconocido",
+          "limites": "Precio 0 USD en su página; límites no encontrados; sin créditos de bienvenida visibles. No tienes clave.",
+          "verificado": "docs",
+          "usable_ahora": false
+        }
+      ]
+    },
+    {
+      "modelo": "Tev1 4B Experimental",
+      "familia": "tev1",
+      "vias": [
+        {
+          "via": "together",
+          "id": "Tev1 4B Experimental",
+          "contexto": 0,
+          "tools": "desconocido",
+          "razona": "desconocido",
+          "limites": "Salida gratis, entrada 0,04 USD por millón de tokens. Muy pequeño. No tienes clave.",
+          "verificado": "docs",
+          "usable_ahora": false
+        }
+      ]
+    },
+    {
+      "modelo": "GPT-6 Luna",
+      "familia": "gpt",
+      "vias": [
+        {
+          "via": "codex-chatgpt-free-sin-api",
+          "id": "gpt-6-luna",
+          "contexto": 1050000,
+          "tools": "si",
+          "razona": "desconocido",
+          "limites": "Solo con tu sesión ChatGPT Free en Codex (app de escritorio, 'sujeto a despliegue'); NO hay clave de API, así que el router no puede usarlo. Sin cifras de uso publicadas para el plan Free.",
+          "verificado": "docs",
+          "usable_ahora": false
+        }
+      ]
+    },
+    {
+      "modelo": "Qwen 3.5 2B (local)",
+      "familia": "qwen",
+      "vias": [
+        {
+          "via": "local-ollama",
+          "id": "qwen3.5:2b",
+          "contexto": 256000,
+          "tools": "si",
+          "razona": "si",
+          "limites": "En tu propio PC (Ryzen 7 7730U, 16 GB, sin GPU): sin límites ni coste, sin enviar datos fuera. Ollama no está en tu PATH (hay que instalarlo). Velocidad sin medir; supuesto: 2-4B aceptable, 9B lento. Claude Code pide contexto de 64.000 o más.",
+          "verificado": "reportado",
+          "usable_ahora": false
+        }
+      ]
+    },
+    {
+      "modelo": "Qwen 3.5 4B (local)",
+      "familia": "qwen",
+      "vias": [
+        {
+          "via": "local-ollama",
+          "id": "qwen3.5:4b",
+          "contexto": 256000,
+          "tools": "si",
+          "razona": "si",
+          "limites": "En tu propio PC (Ryzen 7 7730U, 16 GB, sin GPU): sin límites ni coste, sin enviar datos fuera. Ollama no está en tu PATH (hay que instalarlo). Velocidad sin medir; supuesto: 2-4B aceptable, 9B lento. Claude Code pide contexto de 64.000 o más.",
+          "verificado": "reportado",
+          "usable_ahora": false
+        }
+      ]
+    },
+    {
+      "modelo": "Qwen 3.5 9B (local)",
+      "familia": "qwen",
+      "vias": [
+        {
+          "via": "local-ollama",
+          "id": "qwen3.5:9b",
+          "contexto": 256000,
+          "tools": "si",
+          "razona": "si",
+          "limites": "En tu propio PC (Ryzen 7 7730U, 16 GB, sin GPU): sin límites ni coste, sin enviar datos fuera. Ollama no está en tu PATH (hay que instalarlo). Velocidad sin medir; supuesto: 2-4B aceptable, 9B lento. Claude Code pide contexto de 64.000 o más.",
+          "verificado": "reportado",
+          "usable_ahora": false
+        }
+      ]
+    }
+  ]
+}

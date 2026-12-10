@@ -1,0 +1,700 @@
+{
+  "fecha": "2026-10-18",
+  "tengo": [
+    {
+      "proveedor": "OpenRouter",
+      "como": "variable OPENROUTER_API_KEY",
+      "gratis": "16 modelos :free a 0 USD hoy más el router openrouter/free, 17 en total (Nemotron 3 Ultra/Super, Gemma 4, Laguna, North Mini Code y más); todos con herramientas salvo Nemotron 3.5 Content Safety. Límite: 20 peticiones/min y 50/día (1000/día si compras 10 créditos; sube ya desde 9).",
+      "notas": "Acepta formato Anthropic en https://openrouter.ai/api/v1/messages (probado 18-10). Nemotron 3 Super respondió y llamó a una herramienta bien; Gemma 4 31B dio 429 temporal. En el sondeo del router de las 19:41 también llamaron bien a la herramienta Nemotron 3 Ultra, 3.5 Super VL, 3 Nano Omni y North Mini Code; Inkling Small dio 403 a las 19:38 en una prueba del router. Los gratis pueden registrar tus prompts: no envíes claves ni secretos. Con 50/día un agente se agota en minutos."
+    },
+    {
+      "proveedor": "Ollama Cloud",
+      "como": "clave de Ollama (plan gratis)",
+      "gratis": "7 modelos responden en el plan gratis: beam, gpt-oss:120b, gpt-oss:20b, nemotron-3-nano:30b, nemotron-3-super, nemotron-3-ultra, gemma4:31b. Uso inicial mensual, 1 petición a la vez, sin cifra publicada.",
+      "notas": "Endpoints https://ollama.com/v1/messages (formato Anthropic) y /v1/chat/completions, probados 18-10. Dan 402 (de pago; Pro 20 USD/mes): deepseek-v4.1-flash, deepseek-v4-pro:0813, glm-5.2, glm-5.3, glm-5.3-flash, kimi-k2.6, kimi-k2.7-code, kimi-k3, minimax-m2.7, minimax-m3, mistral-large-3:675b, muse-spark-open. mistral-large-4 aún no disponible (403); kimi-k2.5 retirado (410). Puede registrar prompts."
+    },
+    {
+      "proveedor": "ChatGPT Free en Codex",
+      "como": "sesión de ChatGPT plan Free (sin clave de API; OPENAI_API_KEY vacía)",
+      "gratis": "Codex incluido en plan Free con GPT-6 Luna, 'sujeto a despliegue', en la app de escritorio. Sin cifras de uso publicadas.",
+      "notas": "No tiene API: sirve para uso a mano, no para el panel ni para el router. GPT-6.1 Sol solo con Plus o superior."
+    },
+    {
+      "proveedor": "OpenCode Zen (modelos -free)",
+      "como": "clave de OpenCode Zen, válida solo dentro de la CLI opencode",
+      "gratis": "10 modelos -free comprobados el 18-10, que fuera de opencode dan 403 (beam, big-pickle, deepseek-v4.1-flash, glm-5.3-flash, longcat-2.5-preview, mimo-v2.6-flash, nemotron-3-ultra, nemotron-3.5-lightning, nemotron-3.5-super-vl, space-bunny). Gratis 'por tiempo limitado', sin límites publicados.",
+      "notas": "Fuera de opencode devuelven 403: no se imita al cliente. Se usan con la CLI opencode ya instalada (v1.2.27; la versión actual es 1.19.3). Los modelos de pago de Zen necesitan saldo y no se conoce el tuyo. La lista pública de Zen (https://opencode.ai/zen/v1/models) del 18-10 trae 10 gratis: jev-1.13-free sí sale y nemotron-3-ultra-free no."
+    }
+  ],
+  "faltan": [
+    {
+      "proveedor": "Google AI Studio (Gemini API)",
+      "url": "https://ai.google.dev/gemini-api/docs/pricing",
+      "fecha_consulta": "2026-10-18",
+      "registro": "1) Entra en Google AI Studio con tu cuenta de Google. 2) Crea una clave de API. 3) Cópiala en una variable de entorno (la guarda el usuario, nunca en el chat).",
+      "tarjeta": false,
+      "telefono": null,
+      "region_eeuu": "desconocido",
+      "gratis_tipo": "permanente_con_limites",
+      "limites": "La doc oficial (actualizada 2026-10-15) no da cifras por modelo. REPORTADO por un usuario en el foro oficial: 3.8 Flash = 20 peticiones/día; Flash-Lite = 500 peticiones/día. Reinicio a medianoche del Pacífico, límites por proyecto.",
+      "modelos": [
+        {
+          "id": "gemini-2.5-pro",
+          "para_que": "el más fuerte con capa gratis en la tabla de precios; cuota usable sin confirmar",
+          "contexto": 0
+        },
+        {
+          "id": "gemini-3.8-flash",
+          "para_que": "rápido y capaz; solo 20 peticiones/día reportadas",
+          "contexto": 1048576
+        },
+        {
+          "id": "gemini-3.5-flash-lite",
+          "para_que": "barato para tareas simples; 500/día reportadas",
+          "contexto": 1048576
+        }
+      ],
+      "endpoint_anthropic": null,
+      "entrena_con_tus_datos": "si",
+      "valor_para_ti": "medio",
+      "por_que": "Modelos fuertes y sin tarjeta, pero 20 peticiones/día reportadas, tus datos se usan para mejorar Google y no se confirmó teléfono ni región.",
+      "estado": "VERIFICADO"
+    },
+    {
+      "proveedor": "SambaNova Cloud",
+      "url": "https://docs.sambanova.ai/docs/en/models/rate-limits",
+      "fecha_consulta": "2026-10-18",
+      "registro": "1) Crea cuenta en SambaNova Cloud. 2) Sin vincular método de pago queda en el nivel gratis. 3) Crea la clave de API.",
+      "tarjeta": false,
+      "telefono": null,
+      "region_eeuu": "desconocido",
+      "gratis_tipo": "permanente_con_limites",
+      "limites": "20 peticiones/min, 20 peticiones/día y 200.000 tokens/día por modelo (2026-10-18). Con tarjeta: 60/min y 12.000/día.",
+      "modelos": [
+        {
+          "id": "DeepSeek-V3.1",
+          "para_que": "modelo fuerte de código y razonamiento",
+          "contexto": 128000
+        },
+        {
+          "id": "gpt-oss-120b",
+          "para_que": "generalista con herramientas",
+          "contexto": 128000
+        },
+        {
+          "id": "Meta-Llama-3.3-70B-Instruct",
+          "para_que": "generalista",
+          "contexto": 128000
+        },
+        {
+          "id": "gemma-4-31B-it",
+          "para_que": "vista previa",
+          "contexto": 128000
+        },
+        {
+          "id": "DeepSeek-V3.2",
+          "para_que": "vista previa",
+          "contexto": 32000
+        }
+      ],
+      "endpoint_anthropic": "https://api.sambanova.ai/v1 (POST /v1/messages, con tool_use y thinking; docs.sambanova.ai/docs/en/features/anthropic-compatibility)",
+      "entrena_con_tus_datos": "desconocido",
+      "valor_para_ti": "medio",
+      "por_que": "Única capa gratis rápida con endpoint Anthropic nativo verificado en docs; el tope de 20 peticiones al día limita a tareas puntuales.",
+      "estado": "VERIFICADO"
+    },
+    {
+      "proveedor": "Mistral (Studio, modo Free)",
+      "url": "https://docs.mistral.ai/getting-started/quickstarts/studio/activate-and-generate-api-key",
+      "fecha_consulta": "2026-10-18",
+      "registro": "1) Crea cuenta en Mistral Studio (console.mistral.ai). 2) La API viene activada en modo Free, sin tarjeta. 3) Crea la clave en API Keys (solo se ve una vez).",
+      "tarjeta": false,
+      "telefono": null,
+      "region_eeuu": "desconocido",
+      "gratis_tipo": "permanente_con_limites",
+      "limites": "La doc oficial no da cifras: dice 'limited usage and rate limits' y que los límites se ven en Admin > Limits. Las cifras de blogs (~1 petición/s, ~500K tokens/min, ~1.000M tokens/mes) eran del antiguo plan Experiment y no están confirmadas.",
+      "modelos": [
+        {
+          "id": "mistral-large-4-0",
+          "para_que": "su modelo grande",
+          "contexto": 1048576
+        },
+        {
+          "id": "mistral-medium-3-5",
+          "para_que": "intermedio",
+          "contexto": 262144
+        }
+      ],
+      "endpoint_anthropic": null,
+      "entrena_con_tus_datos": "si",
+      "valor_para_ti": "medio",
+      "por_que": "Modelos de un laboratorio de primera, sin tarjeta; límites sin cifra oficial y puede usar tus datos para mejorar sus modelos salvo que lo desactives en Admin > Privacy ('Anonymous improvement data', artículo del 03-09-2026: https://help.mistral.ai/en/articles/455207-can-i-opt-out-of-my-input-or-output-data-being-used-for-training).",
+      "estado": "REPORTADO"
+    },
+    {
+      "proveedor": "Requesty",
+      "url": "https://docs.requesty.ai/features/free-models",
+      "fecha_consulta": "2026-10-18",
+      "registro": "1) Crea cuenta en app.requesty.ai. 2) Abre API Keys y crea una clave. 3) Usa ANTHROPIC_BASE_URL=https://router.requesty.ai.",
+      "tarjeta": false,
+      "telefono": null,
+      "region_eeuu": "desconocido",
+      "gratis_tipo": "permanente_con_limites",
+      "limites": "Organización nueva: 20 peticiones/min y 200 peticiones/día compartidas entre TODOS los modelos gratis; pagando: 60/min y 1.000/día. 'Gratis por ahora'; la doc no dice si exige tarjeta.",
+      "modelos": [
+        {
+          "id": "nvidia/nemotron-3-ultra-550b-a55b",
+          "para_que": "el más grande de sus 13 gratis",
+          "contexto": 0
+        },
+        {
+          "id": "nvidia/nemotron-3-super-120b-a12b",
+          "para_que": "generalista",
+          "contexto": 0
+        },
+        {
+          "id": "google/gemma-4-31b-it",
+          "para_que": "generalista",
+          "contexto": 0
+        }
+      ],
+      "endpoint_anthropic": "https://router.requesty.ai (mensajes en /v1/messages; docs.requesty.ai/integrations/claude-code)",
+      "entrena_con_tus_datos": "desconocido",
+      "valor_para_ti": "medio",
+      "por_que": "Mismos modelos que ya tienes en OpenRouter, pero con 200 peticiones/día extra y endpoint Anthropic; sirve de respaldo.",
+      "estado": "VERIFICADO"
+    },
+    {
+      "proveedor": "NVIDIA NIM (build.nvidia.com)",
+      "url": "https://build.nvidia.com",
+      "fecha_consulta": "2026-10-18",
+      "registro": "1) Crea cuenta en el NVIDIA Developer Program (gratis). 2) En Settings > API Keys genera la clave. 3) Usa https://integrate.api.nvidia.com/v1.",
+      "tarjeta": false,
+      "telefono": true,
+      "region_eeuu": "desconocido",
+      "gratis_tipo": "permanente_con_limites",
+      "limites": "~40 peticiones/min por cuenta y tope de ~1.000 créditos (REPORTADO por foros, no oficial); uso solo de prueba. El catálogo público tiene 81 modelos, pero que cada uno sea gratis no está verificado.",
+      "modelos": [
+        {
+          "id": "moonshotai/kimi-k2.6",
+          "para_que": "Kimi en catálogo; gratis sin verificar",
+          "contexto": 0
+        },
+        {
+          "id": "z-ai/glm-5.3",
+          "para_que": "GLM en catálogo; gratis sin verificar",
+          "contexto": 0
+        },
+        {
+          "id": "deepseek-ai/deepseek-v4.1-flash",
+          "para_que": "DeepSeek Flash; gratis sin verificar",
+          "contexto": 0
+        },
+        {
+          "id": "nvidia/nemotron-3-ultra-550b-a55b",
+          "para_que": "el mayor de NVIDIA",
+          "contexto": 1000000
+        }
+      ],
+      "endpoint_anthropic": null,
+      "entrena_con_tus_datos": "desconocido",
+      "valor_para_ti": "medio",
+      "por_que": "Podría ser la vía gratis a Kimi, GLM y DeepSeek; pero los foros hablan de teléfono obligatorio y los límites no son oficiales.",
+      "estado": "REPORTADO"
+    },
+    {
+      "proveedor": "Groq",
+      "url": "https://console.groq.com/docs/rate-limits",
+      "fecha_consulta": "2026-10-18",
+      "registro": "1) Crea cuenta en console.groq.com. 2) Crea la clave de API. 3) Mira tus límites gratis en console.groq.com/settings/limits.",
+      "tarjeta": null,
+      "telefono": null,
+      "region_eeuu": "desconocido",
+      "gratis_tipo": "permanente_con_limites",
+      "limites": "La página pública solo da el plan Developer (gpt-oss-120b: 30 peticiones/min, 1.000/día, 8.000 tokens/min, 200.000 tokens/día); la cifra gratis solo se ve dentro de la consola.",
+      "modelos": [
+        {
+          "id": "openai/gpt-oss-120b",
+          "para_que": "generalista con herramientas",
+          "contexto": 131072
+        },
+        {
+          "id": "openai/gpt-oss-20b",
+          "para_que": "pequeño y rápido",
+          "contexto": 131072
+        },
+        {
+          "id": "qwen/qwen3.8-27b",
+          "para_que": "vista previa",
+          "contexto": 131072
+        },
+        {
+          "id": "llama-3.3-70b-versatile",
+          "para_que": "generalista",
+          "contexto": 131072
+        }
+      ],
+      "endpoint_anthropic": null,
+      "entrena_con_tus_datos": "desconocido",
+      "valor_para_ti": "bajo",
+      "por_que": "Si el límite gratis se parece a 8.000 tokens/min, una petición de unos 10.000 tokens de entrada no cabe; MiniMax y Muse Spark en Groq son Enterprise (no gratis).",
+      "estado": "REPORTADO"
+    },
+    {
+      "proveedor": "Kilo Code Gateway",
+      "url": "https://kilo.ai/docs/gateway/models-and-providers",
+      "fecha_consulta": "2026-10-18",
+      "registro": "1) Sin registro, acceso anónimo a los modelos gratis (la doc no confirma que el chat funcione sin clave). 2) Si pide clave, crea cuenta en kilo.ai. 3) Usa https://ai-gateway.kilo.ai/api/v1.",
+      "tarjeta": false,
+      "telefono": null,
+      "region_eeuu": "desconocido",
+      "gratis_tipo": "permanente_con_limites",
+      "limites": "Anónimo: 200 peticiones/hora por IP. Autenticado: sin cifra encontrada. 17 modelos marcados gratis.",
+      "modelos": [
+        {
+          "id": "kilo-auto/free",
+          "para_que": "elige solo un modelo gratis",
+          "contexto": 256000
+        },
+        {
+          "id": "reflection/beam-free",
+          "para_que": "Beam",
+          "contexto": 1048576
+        },
+        {
+          "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "para_que": "Nemotron 3 Ultra",
+          "contexto": 1000000
+        }
+      ],
+      "endpoint_anthropic": "https://api.kilo.ai/api/gateway (responde en /v1/messages; model_not_found con un modelo falso)",
+      "entrena_con_tus_datos": "si",
+      "valor_para_ti": "bajo",
+      "por_que": "Casi los mismos modelos que OpenRouter; todos los gratis pueden entrenar con tus prompts.",
+      "estado": "VERIFICADO"
+    },
+    {
+      "proveedor": "Z.ai / Zhipu (GLM)",
+      "url": "https://docs.z.ai/guides/overview/pricing",
+      "fecha_consulta": "2026-10-18",
+      "registro": "1) Crea cuenta en z.ai/model-api. 2) Crea una clave Standard API. 3) La guía dice añadir fondos si hace falta.",
+      "tarjeta": null,
+      "telefono": null,
+      "region_eeuu": "desconocido",
+      "gratis_tipo": "permanente_con_limites",
+      "limites": "Marcados Free: GLM-4.7-Flash, GLM-4.5-Flash y GLM-4.6V-Flash; límites numéricos no encontrados. GLM-5.3 es de pago (1,4 USD entrada / 4,4 USD salida por millón).",
+      "modelos": [
+        {
+          "id": "glm-4.7-flash",
+          "para_que": "GLM viejo (serie 4.x) gratis",
+          "contexto": 0
+        },
+        {
+          "id": "glm-4.5-flash",
+          "para_que": "GLM viejo gratis",
+          "contexto": 0
+        },
+        {
+          "id": "glm-4.6v-flash",
+          "para_que": "con visión, gratis",
+          "contexto": 0
+        }
+      ],
+      "endpoint_anthropic": "https://api.z.ai/api/anthropic (documentado solo para el plan de pago GLM Coding Plan)",
+      "entrena_con_tus_datos": "desconocido",
+      "valor_para_ti": "bajo",
+      "por_que": "Lo gratis son modelos de la serie 4.x, no la frontera GLM-5.3, y el endpoint Anthropic exige plan de pago.",
+      "estado": "VERIFICADO"
+    },
+    {
+      "proveedor": "Cloudflare Workers AI",
+      "url": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+      "fecha_consulta": "2026-10-18",
+      "registro": "1) Crea cuenta en Cloudflare (plan Workers Free). 2) Crea un token de API. 3) Anota el ID de tu cuenta.",
+      "tarjeta": null,
+      "telefono": null,
+      "region_eeuu": "desconocido",
+      "gratis_tipo": "permanente_con_limites",
+      "limites": "10.000 Neurons/día gratis (reinicio 00:00 UTC); generación de texto 300 peticiones/min. Kimi k2.6/k2.7-code y GLM 5.x exigen plan de pago (no están en la capa gratis).",
+      "modelos": [
+        {
+          "id": "@cf/ (ids con prefijo @cf/; cuáles son gratis no se pudo confirmar)",
+          "para_que": "modelos abiertos varios",
+          "contexto": 0
+        }
+      ],
+      "endpoint_anthropic": null,
+      "entrena_con_tus_datos": "desconocido",
+      "valor_para_ti": "bajo",
+      "por_que": "10.000 Neurons al día alcanzan para muy pocas peticiones con modelos grandes (supuesto) y los modelos fuertes son de pago.",
+      "estado": "VERIFICADO"
+    },
+    {
+      "proveedor": "Alibaba Qwen (Model Studio)",
+      "url": "https://help.aliyun.com/en/model-studio/new-free-quota",
+      "fecha_consulta": "2026-10-18",
+      "registro": "1) Activa Model Studio con una cuenta Alibaba Cloud. 2) Reclama la cuota de bienvenida (solo cuentas nuevas). 3) Crea la clave de API.",
+      "tarjeta": null,
+      "telefono": null,
+      "region_eeuu": "desconocido",
+      "gratis_tipo": "credito_prueba",
+      "limites": "Unos 1.000.000 tokens por modelo elegible durante 90 días, solo cuentas nuevas; la página se contradice sobre región (Pekín o Singapur). El Qwen OAuth gratis de Qwen Code se cerró el 2026-04-15.",
+      "modelos": [
+        {
+          "id": "qwen3.8-flash",
+          "para_que": "rápido, 1M de contexto",
+          "contexto": 1000000
+        },
+        {
+          "id": "qwen3.8-max-0902",
+          "para_que": "el grande",
+          "contexto": 1000000
+        }
+      ],
+      "endpoint_anthropic": null,
+      "entrena_con_tus_datos": "desconocido",
+      "valor_para_ti": "bajo",
+      "por_que": "Crédito de prueba de 90 días, no gratis permanente; al agotarse piden verificación de identidad y fondos.",
+      "estado": "REPORTADO"
+    },
+    {
+      "proveedor": "Cerebras",
+      "url": "https://inference-docs.cerebras.ai/support/rate-limits",
+      "fecha_consulta": "2026-10-18",
+      "registro": "1) Crea cuenta en Cerebras Cloud. 2) Añade un método de pago válido (sin cobro automático) para activar el crédito. 3) Crea la clave de API.",
+      "tarjeta": true,
+      "telefono": null,
+      "region_eeuu": "desconocido",
+      "gratis_tipo": "solo_con_tarjeta",
+      "limites": "Crédito de 5 USD que caduca a los 30 días; 5 peticiones/min, 30K tokens/min, 1M tokens/hora y 1M/día; contexto recortado a 65.000. Luego se corta hasta comprar créditos.",
+      "modelos": [
+        {
+          "id": "gpt-oss-120b",
+          "para_que": "muy rápido (~3.000 tokens/s autoinformado)",
+          "contexto": 65000
+        },
+        {
+          "id": "qwen-3.8-27b",
+          "para_que": "rápido",
+          "contexto": 64000
+        }
+      ],
+      "endpoint_anthropic": null,
+      "entrena_con_tus_datos": "desconocido",
+      "valor_para_ti": "bajo",
+      "por_que": "Exige tarjeta, caduca a los 30 días y solo tiene 2 modelos.",
+      "estado": "VERIFICADO"
+    },
+    {
+      "proveedor": "Cohere (clave Trial)",
+      "url": "https://docs.cohere.com/docs/rate-limits",
+      "fecha_consulta": "2026-10-18",
+      "registro": "1) Crea cuenta en dashboard.cohere.com. 2) Copia la clave Trial. 3) No hace falta tarjeta.",
+      "tarjeta": false,
+      "telefono": null,
+      "region_eeuu": "desconocido",
+      "gratis_tipo": "permanente_con_limites",
+      "limites": "Trial: 1.000 llamadas a la API al mes en total; chat 20 peticiones/min. Uso comercial no aclarado.",
+      "modelos": [
+        {
+          "id": "north-mini-code",
+          "para_que": "código",
+          "contexto": 256000
+        },
+        {
+          "id": "command-a-plus",
+          "para_que": "generalista",
+          "contexto": 192000
+        }
+      ],
+      "endpoint_anthropic": null,
+      "entrena_con_tus_datos": "desconocido",
+      "valor_para_ti": "bajo",
+      "por_que": "1.000 llamadas al mes no dan ni para un día de agente (y North Mini Code ya está gratis en OpenRouter).",
+      "estado": "VERIFICADO"
+    },
+    {
+      "proveedor": "Vercel AI Gateway",
+      "url": "https://vercel.com/docs/ai-gateway/pricing",
+      "fecha_consulta": "2026-10-18",
+      "registro": "1) Crea cuenta en Vercel (equipo). 2) Activa AI Gateway. 3) Crea la clave; el crédito gratis mensual se aplica desde la primera petición.",
+      "tarjeta": null,
+      "telefono": null,
+      "region_eeuu": "desconocido",
+      "gratis_tipo": "credito_prueba",
+      "limites": "Crédito gratis mensual solo para un subconjunto de modelos; importe no publicado; 429 al pasarse. Si compras créditos, el crédito mensual gratis deja de aplicar.",
+      "modelos": [
+        {
+          "id": "(lista del nivel gratis sin abrir)",
+          "para_que": "subconjunto de modelos",
+          "contexto": 0
+        }
+      ],
+      "endpoint_anthropic": null,
+      "entrena_con_tus_datos": "desconocido",
+      "valor_para_ti": "bajo",
+      "por_que": "No se sabe el importe ni los modelos; la página enlaza una guía para Claude Code que no se leyó.",
+      "estado": "VERIFICADO"
+    },
+    {
+      "proveedor": "LLM7.io",
+      "url": "https://llm7.io",
+      "fecha_consulta": "2026-10-18",
+      "registro": "1) Según directorios de terceros, sin registro (límite base) o token gratis por email en token.llm7.io. 2) Las páginas oficiales salen casi vacías. 3) Endpoint https://api.llm7.io/v1.",
+      "tarjeta": false,
+      "telefono": null,
+      "region_eeuu": "desconocido",
+      "gratis_tipo": "permanente_con_limites",
+      "limites": "REPORTADO por directorios (no oficial): 30 peticiones/min sin token y 120/min con token; 5M tokens/día con token. La API pública no marca cuáles son gratis.",
+      "modelos": [
+        {
+          "id": "DeepSeek-V4-Flash-0731",
+          "para_que": "probablemente gratis",
+          "contexto": 400000
+        },
+        {
+          "id": "GLM-5.3-Flash",
+          "para_que": "probablemente gratis",
+          "contexto": 400000
+        },
+        {
+          "id": "nemotron-3-nano:30b",
+          "para_que": "probablemente gratis",
+          "contexto": 1000000
+        }
+      ],
+      "endpoint_anthropic": null,
+      "entrena_con_tus_datos": "desconocido",
+      "valor_para_ti": "bajo",
+      "por_que": "Pasarela de terceros sin política de datos que revende modelos; no usar con código ni claves.",
+      "estado": "REPORTADO"
+    },
+    {
+      "proveedor": "Scaleway Generative APIs",
+      "url": "https://www.scaleway.com/en/docs/generative-apis/faq.md",
+      "fecha_consulta": "2026-10-18",
+      "registro": "1) Crea cuenta en Scaleway. 2) Crea una clave IAM. 3) Tarjeta e identidad no se pudieron confirmar.",
+      "tarjeta": null,
+      "telefono": null,
+      "region_eeuu": "desconocido",
+      "gratis_tipo": "credito_prueba",
+      "limites": "1.000.000 de tokens gratis en total (entrada y salida, todos los modelos) y 60 min de transcripción; luego se factura. Servidores en París (UE).",
+      "modelos": [
+        {
+          "id": "(lista de modelos sin abrir)",
+          "para_que": "varios",
+          "contexto": 0
+        }
+      ],
+      "endpoint_anthropic": null,
+      "entrena_con_tus_datos": "desconocido",
+      "valor_para_ti": "bajo",
+      "por_que": "1M de tokens se gasta en pocas sesiones de Claude Code.",
+      "estado": "VERIFICADO"
+    },
+    {
+      "proveedor": "ByteDance Doubao/Seed (BytePlus ModelArk)",
+      "url": "https://www.byteplus.com/en/topic/539809",
+      "fecha_consulta": "2026-10-18",
+      "registro": "1) Cuenta internacional en BytePlus ModelArk (la ruta china exige móvil e identidad chinos). 2) Crea la clave. 3) Reclama los tokens de prueba.",
+      "tarjeta": null,
+      "telefono": null,
+      "region_eeuu": "desconocido",
+      "gratis_tipo": "credito_prueba",
+      "limites": "Publicidad del propio BytePlus: 500.000 tokens gratis, sin fechas ni reglas.",
+      "modelos": [
+        {
+          "id": "seed-2.0-code",
+          "para_que": "código",
+          "contexto": 262144
+        },
+        {
+          "id": "seed-2-1-turbo",
+          "para_que": "rápido",
+          "contexto": 262144
+        }
+      ],
+      "endpoint_anthropic": null,
+      "entrena_con_tus_datos": "desconocido",
+      "valor_para_ti": "bajo",
+      "por_que": "Solo marketing del vendedor, sin verificar.",
+      "estado": "REPORTADO"
+    }
+  ],
+  "de_pago_sin_gratis": [
+    {
+      "proveedor": "DeepSeek",
+      "modelos": [
+        "deepseek-flash",
+        "deepseek-v4-pro"
+      ],
+      "precio": "Fuera de hora punta, por millón de tokens (entrada sin caché / salida): Flash 0,15 / 0,60 USD; Pro 0,66 / 1,98 USD. En hora punta (01-04 y 06-10 UTC, L-V) el doble. Sin crédito gratis listado; hay que recargar saldo. Endpoint Anthropic nativo: https://api.deepseek.com/anthropic.",
+      "url": "https://api-docs.deepseek.com/quick_start/pricing"
+    },
+    {
+      "proveedor": "Moonshot / Kimi",
+      "modelos": [
+        "kimi-k3",
+        "kimi-k2.7-code",
+        "kimi-k2.6"
+      ],
+      "precio": "Por millón de tokens (entrada / salida): K3 3,00 / 15,00 USD; K2.7-code y K2.6 0,95 / 4,00 USD. El bono de 15 RMB es solo con móvil de China continental (3 meses); el bono de 2 USD con email no está confirmado.",
+      "url": "https://platform.kimi.ai/docs/pricing/chat"
+    },
+    {
+      "proveedor": "xAI (Grok)",
+      "modelos": [
+        "grok-4.7",
+        "grok-4.3",
+        "grok-build-0.1"
+      ],
+      "precio": "Por millón de tokens, prompts de menos de 200K (entrada / salida): grok-4.7 2,00 / 6,00; grok-4.3 1,25 / 2,50; grok-build-0.1 1,00 / 2,00 USD; por encima de 200K se dobla. La doc oficial no menciona créditos gratis (los blogs se contradicen).",
+      "url": "https://docs.x.ai/docs/models"
+    },
+    {
+      "proveedor": "Z.ai GLM-5.3",
+      "modelos": [
+        "glm-5.3",
+        "glm-5.3-flash"
+      ],
+      "precio": "GLM-5.3: 1,4 USD entrada / 4,4 USD salida por millón de tokens. El endpoint Anthropic exige el GLM Coding Plan de pago.",
+      "url": "https://docs.z.ai/guides/overview/pricing"
+    },
+    {
+      "proveedor": "MiniMax",
+      "modelos": [
+        "MiniMax-M3",
+        "MiniMax-M2.7"
+      ],
+      "precio": "Sin cuota gratis documentada; cifra de precio no recogida en esta investigación (consulta la URL). Exige recarga.",
+      "url": "https://platform.minimax.io/docs/guides/pricing-paygo"
+    },
+    {
+      "proveedor": "OpenAI (API)",
+      "modelos": [
+        "gpt-6.1-sol",
+        "gpt-6-luna"
+      ],
+      "precio": "Pago por uso, sin cuota gratis en la API. Tu acceso gratis es solo Codex con login de ChatGPT Free (sin clave).",
+      "url": "https://developers.openai.com/api/docs/pricing"
+    },
+    {
+      "proveedor": "Chutes",
+      "modelos": [
+        "Kimi-K3",
+        "DeepSeek-V3.2",
+        "Qwen3-32B"
+      ],
+      "precio": "Por millón de tokens (entrada / salida): Kimi-K3 1,85 / 9,50; DeepSeek-V3.2 1,00 / 1,00; Qwen3-32B 0,104 / 0,416 USD. Planes de 10 USD/mes (Plus) y 20 USD/mes (Pro). Sin capa gratis.",
+      "url": "https://chutes.ai/pricing"
+    },
+    {
+      "proveedor": "Fireworks AI",
+      "modelos": [
+        "(varios)"
+      ],
+      "precio": "Sin método de pago ni créditos: 10 peticiones/min por cuenta; créditos gratis no mencionados.",
+      "url": "https://docs.fireworks.ai/guides/quotas_usage/rate-limits"
+    },
+    {
+      "proveedor": "Hugging Face Inference Providers",
+      "modelos": [
+        "(varios)"
+      ],
+      "precio": "Usuarios gratis: 0 USD de créditos; PRO 2,00 USD al mes en créditos.",
+      "url": "https://huggingface.co/docs/inference-providers/pricing"
+    },
+    {
+      "proveedor": "Together AI",
+      "modelos": [
+        "Ternary Bonsai 27B (0 USD)",
+        "Tev1 4B Experimental (salida gratis)"
+      ],
+      "precio": "Solo 2 modelos pequeños a precio 0; el resto de pago; sin créditos de bienvenida visibles.",
+      "url": "https://www.together.ai/pricing"
+    },
+    {
+      "proveedor": "Perplexity",
+      "modelos": [
+        "sonar",
+        "perplexity/kimi-k3",
+        "perplexity/deepseek-v4-pro-0813"
+      ],
+      "precio": "Pago por uso; su página de precios no menciona nada gratis.",
+      "url": "https://docs.perplexity.ai/guides/pricing"
+    },
+    {
+      "proveedor": "GitHub Models",
+      "modelos": [
+        "(retirado)"
+      ],
+      "precio": "Retirado por completo desde el 2026-07-30; ya no existe.",
+      "url": "https://docs.github.com/en/github-models/prototyping-with-ai-models"
+    },
+    {
+      "proveedor": "Ollama Cloud (modelos fuera del plan gratis)",
+      "modelos": [
+        "kimi-k3",
+        "kimi-k2.7-code",
+        "kimi-k2.6",
+        "glm-5.3",
+        "glm-5.3-flash",
+        "glm-5.2",
+        "deepseek-v4.1-flash",
+        "deepseek-v4-pro:0813",
+        "minimax-m3",
+        "minimax-m2.7",
+        "mistral-large-3:675b",
+        "muse-spark-open"
+      ],
+      "precio": "Con tu clave gratis dan 402. Pro 20 USD/mes (60 USD de crédito, 3 peticiones a la vez); Max 100 USD/mes (300 USD de crédito, 10 a la vez).",
+      "url": "https://ollama.com/pricing"
+    },
+    {
+      "proveedor": "Tencent Hunyuan, StepFun, Meta Llama API, Baidu ERNIE, Glama, Hyperbolic, Nebius",
+      "modelos": [
+        "hy3",
+        "hy4-preview",
+        "step-5-preview",
+        "step-3.7-flash"
+      ],
+      "precio": "No se halló acceso gratis con fuente primaria (Baidu: fuentes contradictorias; Hyperbolic y Nebius: sus páginas no mencionan capa gratis). No entran como gratis.",
+      "url": "https://openrouter.ai/api/v1/models"
+    }
+  ],
+  "solo_dentro_de_su_cliente": [
+    {
+      "proveedor": "OpenCode Zen (modelos -free)",
+      "modelos": [
+        "beam-free",
+        "big-pickle",
+        "deepseek-v4.1-flash-free",
+        "glm-5.3-flash-free",
+        "longcat-2.5-preview-free",
+        "mimo-v2.6-flash-free",
+        "nemotron-3-ultra-free",
+        "nemotron-3.5-lightning-free",
+        "nemotron-3.5-super-vl-free",
+        "space-bunny-free"
+      ],
+      "como_usarlos": "con la CLI opencode ya instalada (v1.2.27; la actual es 1.19.3, conviene actualizar). Fuera de opencode dan 403. La lista pública de Zen del 18-10 trae además jev-1.13-free y no trae nemotron-3-ultra-free."
+    },
+    {
+      "proveedor": "Freebuff (Codebuff)",
+      "modelos": [
+        "MiMo v2.6 Flash",
+        "GLM 5.3 Flash",
+        "DeepSeek V4.1 Flash",
+        "Solar Mini/Pro 4"
+      ],
+      "como_usarlos": "con freebuff, ya instalado (v0.2.29). Gratis con anuncios de texto, unas 5 horas al día (4 con VPN) según su propia web; no se comprobó que pida login ni que el CLI funcione en Windows."
+    },
+    {
+      "proveedor": "Codex con ChatGPT Free",
+      "modelos": [
+        "GPT-6 Luna"
+      ],
+      "como_usarlos": "con tu sesión de ChatGPT Free en la app de escritorio de Codex; sin clave de API."
+    }
+  ]
+}

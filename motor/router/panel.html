@@ -1,0 +1,80 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modelos libres</title>
+<style>
+:root{color-scheme:light dark;--b:#d0d7de;--ok:#1a7f37;--mal:#cf222e;--tx:#57606a}
+@media (prefers-color-scheme:dark){:root{--b:#3d444d;--ok:#3fb950;--mal:#ff7b72;--tx:#b1bac4}}
+body{font:14px system-ui,sans-serif;margin:16px;max-width:980px}
+h1{font-size:20px;margin:0 0 8px}h2{font-size:15px;margin:18px 0 6px}
+button{font:inherit;padding:4px 10px;border:1px solid var(--b);border-radius:6px;background:transparent;color:inherit;cursor:pointer}
+button.on{border-color:var(--ok);color:var(--ok);font-weight:600}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--b);padding:4px 6px;text-align:left}
+.ok{color:var(--ok)}.mal{color:var(--mal)}.tx{color:var(--tx)}
+</style>
+<h1>Modelos libres <span id="modo" class="tx"></span></h1>
+<p class="tx">El modo general lo usan las sesiones híbridas (claude-libre --hibrido). Las de claude-libre van siempre en modo libre.</p>
+<p><button id="b-libre" onclick="modo('libre')">Modo libre</button>
+<button id="b-anthropic" onclick="modo('anthropic')">Modo Anthropic</button>
+<button id="b-auto" onclick="auto()">Paso automático</button>
+<button onclick="cargar()">Actualizar</button></p>
+<p id="aviso" class="mal"></p>
+<p class="tx" id="cuota">Cargando…</p><div id="niveles"></div>
+<script>
+const NOMBRE={dificil:'Difícil (lo pide opus)',medio:'Medio (lo pide sonnet)',rapido:'Fácil (lo pide haiku)'};
+let ultimo=null,avisoHasta=0;
+async function api(p,b){const r=await fetch(p,b?{method:'POST',body:JSON.stringify(b)}:{});
+ if(!r.ok){let m='HTTP '+r.status;try{const j=await r.json();if(j&&j.error)m=typeof j.error==='string'?j.error:(j.error.message||m)}catch(_){}throw new Error(m)}
+ return r.json()}
+function fallo(e){avisoHasta=Date.now()+20000;document.getElementById('aviso').textContent='El router no aceptó el cambio: '+(e&&e.message?e.message:e)+'.'}
+async function orden(p,b){try{await api(p,b);cargar()}catch(e){fallo(e)}}
+async function modo(m){orden('/_libre/modo',{modo:m})}
+async function auto(){orden('/_libre/auto',{auto:!(ultimo&&ultimo.auto_libre)})}
+async function fijar(n,m){orden('/_libre/fijar',{nivel:n,modelo:m})}
+function td(t,c){const e=document.createElement('td');e.textContent=t;if(c)e.className=c;return e}
+function ctx(n){return !n?'?':n>=1e6?(Math.round(n/1e5)/10)+'M':Math.round(n/1e3)+'k'}
+function tiempo(s){return s<90?Math.round(s)+' s':s<5400?Math.round(s/60)+' min':Math.round(s/3600)+' h'}
+function llano(m){m=(m||'').toLowerCase();if(!m)return 'sin motivo';
+ if(/per-day|per day|daily/.test(m))return 'tope diario alcanzado';
+ if(/agentic harness|only available on/.test(m))return 'solo desde apps de su lista';
+ if(/^429|rate.?limit/.test(m))return 'límite de uso';
+ if(/^402/.test(m))return 'no incluido en el plan gratis';
+ if(/^40[13]/.test(m))return 'sin acceso con esa clave';
+ if(/^(404|410)/.test(m))return 'modelo retirado';
+ if(/^400/.test(m))return 'rechazó la petición';
+ if(/^5\d\d/.test(m))return 'servidor caído';
+ if(/stream.*cort/.test(m))return 'cortó la respuesta a medias';
+ if(/^0|timeout|connection/.test(m))return 'sin conexión';
+ return m.slice(0,40)}
+async function cargar(){
+ let e;
+ try{e=await api('/_libre/estado')}catch(err){
+  document.getElementById('aviso').textContent='El router no responde. Arráncalo con: claude-libre --router. Esta página vuelve a mirar cada 5 segundos.';
+  // sin router no se sabe el estado de nada: se quita la tabla en vez de dejarla en verde
+  ultimo=null;document.getElementById('cuota').textContent='Sin datos mientras el router no responda.';
+  document.getElementById('niveles').textContent='';
+  return}
+ ultimo=e;if(Date.now()>avisoHasta)document.getElementById('aviso').textContent='';
+ document.getElementById('modo').textContent='(modo general: '+(e.modo==='libre'?'libre':'Anthropic')+')';
+ for(const m of ['libre','anthropic'])document.getElementById('b-'+m).className=e.modo===m?'on':'';
+ const b=document.getElementById('b-auto');b.textContent='Paso automático: '+(e.auto_libre?'sí':'no');b.className=e.auto_libre?'on':'';
+ const cu=e.cuotas&&e.cuotas.openrouter&&e.cuotas.openrouter.gratis_dia;
+ document.getElementById('cuota').textContent=(cu?('OpenRouter gratis hoy: quedan '+cu.remaining+' de '+cu.limit+' peticiones. '):'')+(e.nota||'');
+ const cont=document.getElementById('niveles');cont.textContent='';
+ for(const [n,lista] of Object.entries(e.niveles)){
+  const h=document.createElement('h2');h.textContent=NOMBRE[n]||n;cont.appendChild(h);
+  const t=document.createElement('table');
+  const cab=document.createElement('tr');for(const x of ['','modelo','proveedor','contexto','estado','bien / fallos'])cab.appendChild(td(x,'tx'));t.appendChild(cab);
+  for(const m of lista){
+   const tr=document.createElement('tr');
+   const bt=document.createElement('button');bt.textContent=m.fijado?'primero ✓':'poner primero';bt.onclick=()=>fijar(n,m.fijado?null:m.alias);
+   const c0=document.createElement('td');c0.appendChild(bt);tr.appendChild(c0);
+   tr.appendChild(td(m.alias));
+   tr.appendChild(td(m.proveedor));
+   tr.appendChild(td(ctx(m.ctx)));
+   const mal=!m.clave||m.enfriado;
+   tr.appendChild(td(!m.clave?'sin clave':m.enfriado?('en pausa '+tiempo(m.reintento_en)+': '+llano(m.motivo)):'listo',mal?'mal':'ok'));
+   tr.appendChild(td(m.ok+' / '+m.err));
+   t.appendChild(tr)}
+  cont.appendChild(t)}
+}
+cargar();setInterval(cargar,5000);
+</script>

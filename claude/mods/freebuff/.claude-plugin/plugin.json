@@ -1,0 +1,9 @@
+{
+  "name": "freebuff",
+  "version": "0.1.0",
+  "description": "Opción freebuff: con /freebuff on, los agentes de código (constructor) los hace el agente freebuff por el router gratis (libre/rapido). /freebuff on|off|estado.",
+  "author": {
+    "name": "claude-modelos-gratis"
+  },
+  "types": "./types/index.d.ts"
+}

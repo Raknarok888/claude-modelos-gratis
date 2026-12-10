@@ -1,0 +1,191 @@
+{
+  "version": 2,
+  "nota": "El orden de los niveles sale de listas/categorias.json (el campo fuente de cada modelo dice qué lista y puesto lo justifica) y se re-sondea en vivo con router/sondear.py; el contexto de los modelos de Ollama sale de https://ollama.com/api/show (18-10-2026). Ajuste del 18-10: en cada nivel Ollama va antes que OpenRouter porque OpenRouter solo da 50 peticiones gratis al día a esta cuenta; inkling e inkling-small fuera (403 por puerta de app de OpenRouter).",
+  "config": {
+    "orden": "fiable",
+    "timeout_s": 300,
+    "margen_contexto": 0.92,
+    "respaldo_libre": 3,
+    "primer_byte_s": 200
+  },
+  "lista_negra": {},
+  "proveedores": {
+    "openrouter": {
+      "url": "https://openrouter.ai/api/v1/messages",
+      "auth": "bearer",
+      "clave": {
+        "env": "OPENROUTER_API_KEY",
+        "claves_json": "openrouter"
+      },
+      "cabeceras_extra": {
+        "HTTP-Referer": "http://localhost",
+        "X-Title": "modelos-libres"
+      }
+    },
+    "ovh": {
+      "url": "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions",
+      "formato": "openai",
+      "auth": "ninguna"
+    },
+    "ollama": {
+      "url": "https://ollama.com/v1/messages",
+      "auth": "bearer+xapikey",
+      "clave": {
+        "opencode": "ollama-cloud",
+        "claves_json": "ollama"
+      }
+    },
+    "nvidia": {
+      "url": "https://integrate.api.nvidia.com/v1/chat/completions",
+      "formato": "openai",
+      "auth": "bearer",
+      "clave": {
+        "env": "NVIDIA_API_KEY",
+        "claves_json": "nvidia"
+      }
+    },
+    "gemini": {
+      "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+      "formato": "openai",
+      "auth": "bearer",
+      "firma": "gemini",
+      "clave": {
+        "env": "GEMINI_API_KEY",
+        "claves_json": "gemini"
+      }
+    },
+    "zai": {
+      "url": "https://api.z.ai/api/paas/v4/chat/completions",
+      "formato": "openai",
+      "auth": "bearer",
+      "clave": {
+        "env": "ZAI_API_KEY",
+        "claves_json": "zai"
+      }
+    },
+    "freeai": {
+      "url": "https://api.free.ai/v1/chat/completions",
+      "formato": "openai",
+      "auth": "bearer",
+      "clave": {
+        "env": "FREEAI_API_KEY",
+        "claves_json": "freeai"
+      }
+    }
+  },
+  "modelos": {
+    "dots3-note": {
+      "proveedor": "openrouter",
+      "id": "dots-studio/dots-3-note-preview:free",
+      "ctx": 512000,
+      "razona": true,
+      "fuente": "https://openrouter.ai/api/v1/models",
+      "por_que": "Versión de prueba sin ninguna cifra independiente; solo para elegirlo a mano."
+    },
+    "qwen38-27b-ovh": {
+      "proveedor": "ovh",
+      "id": "Qwen3.8-27B",
+      "ctx": 262144,
+      "razona": true,
+      "fuente": "https://www.ovhcloud.com/en/public-cloud/ai-endpoints/",
+      "por_que": "OVHcloud AI Endpoints sin clave (límite oficial: 2 peticiones por minuto por IP y modelo, 429 si se pasa). Contexto de 262.144 medido el 19-10: llamó la herramienta y aceptó 140k tokens."
+    },
+    "qwen36-27b-ovh": {
+      "proveedor": "ovh",
+      "id": "Qwen3.6-27B",
+      "ctx": 262144,
+      "razona": true,
+      "fuente": "https://www.ovhcloud.com/en/public-cloud/ai-endpoints/",
+      "por_que": "OVHcloud AI Endpoints sin clave (2 peticiones por minuto por IP y modelo, 429 si se pasa); contexto de 262.144 medido el 19-10."
+    },
+    "qwen35-397b-ovh": {
+      "proveedor": "ovh",
+      "id": "Qwen3.5-397B-A17B",
+      "ctx": 262144,
+      "razona": true,
+      "fuente": "https://www.ovhcloud.com/en/public-cloud/ai-endpoints/",
+      "por_que": "OVHcloud AI Endpoints sin clave (2 peticiones por minuto por IP y modelo, 429 si se pasa); el grande de la familia Qwen, contexto de 262.144 medido el 19-10."
+    },
+    "glm53-nvidia": {
+      "proveedor": "nvidia",
+      "id": "z-ai/glm-5.3",
+      "ctx": 200000,
+      "razona": true,
+      "fuente": "https://integrate.api.nvidia.com/v1/models",
+      "por_que": "NVIDIA build (prueba gratis con la clave del usuario; términos: solo evaluar, 3.3 (iv) puede usar el contenido para mejorar sus modelos sin identificar). Medido el 19-10: llamó la herramienta y acertó la aguja con 140k y 190k tokens."
+    },
+    "nemotron-ultra-nvidia": {
+      "proveedor": "nvidia",
+      "id": "nvidia/nemotron-3-ultra-550b-a55b",
+      "ctx": 200000,
+      "razona": true,
+      "fuente": "https://integrate.api.nvidia.com/v1/models",
+      "por_que": "NVIDIA build (prueba gratis con la clave del usuario; términos: solo evaluar, 3.3 (iv) puede usar el contenido para mejorar sus modelos sin identificar). Medido el 19-10: llamó la herramienta y acertó la aguja con 140k y 190k tokens."
+    },
+    "gemini35-flash-lite": {
+      "proveedor": "gemini",
+      "id": "gemini-3.5-flash-lite",
+      "ctx": 1000000,
+      "razona": true,
+      "fuente": "https://ai.google.dev/gemini-api/docs/rate-limits",
+      "por_que": "Google AI Studio gratis. Medido el 19-10: herramientas y aguja con 140k, pero lento (72 s con 140k): reserva del nivel rápido."
+    },
+    "qwen7b-freeai": {
+      "proveedor": "freeai",
+      "id": "qwen7b",
+      "ctx": 32768,
+      "razona": false,
+      "fuente": "https://free.ai/api/",
+      "por_que": "Free.ai, modelo propio (su id qwen7b es Qwen3-30B-A3B-Instruct en vLLM). Plan gratis: 30.000 tokens al día en total, 1.000 peticiones al mes, 60 por minuto; al acabar el pozo da 402. Usar /v1/chat/completions: la ruta /v1/chat/ mete ~1.600 tokens de sistema por petición. Medido el 28-10: responde y llama herramientas. Contexto 32.768 SUPUESTO (no medido: el pozo diario no deja probar más). Con 11-13k tokens por petición de claude-libre caben 2 al día: solo reserva."
+    }
+  },
+  "niveles": {
+    "codigo": [
+      "nemotron-ultra-nvidia",
+      "glm53-nvidia",
+      "gemini35-flash-lite",
+      "qwen36-27b-ovh",
+      "qwen35-397b-ovh"
+    ],
+    "razonar": [
+      "gemini35-flash-lite",
+      "glm53-nvidia",
+      "nemotron-ultra-nvidia",
+      "qwen36-27b-ovh",
+      "qwen35-397b-ovh"
+    ],
+    "dificil": [
+      "glm53-nvidia",
+      "qwen35-397b-ovh",
+      "nemotron-ultra-nvidia",
+      "gemini35-flash-lite",
+      "qwen36-27b-ovh",
+      "dots3-note"
+    ],
+    "investigar": [
+      "nemotron-ultra-nvidia",
+      "gemini35-flash-lite",
+      "glm53-nvidia",
+      "qwen36-27b-ovh"
+    ],
+    "medio": [
+      "gemini35-flash-lite",
+      "nemotron-ultra-nvidia",
+      "glm53-nvidia",
+      "qwen36-27b-ovh"
+    ],
+    "rapido": [
+      "gemini35-flash-lite",
+      "nemotron-ultra-nvidia",
+      "glm53-nvidia",
+      "qwen7b-freeai"
+    ]
+  },
+  "alias_claude": {
+    "opus": "dificil",
+    "fable": "dificil",
+    "sonnet": "medio",
+    "haiku": "rapido"
+  },
+  "nota_niveles": "Orden por fiabilidad medida en peticiones.jsonl (25-10-2026) con los potentes de código (nemotron-ultra-nvidia, glm53-nvidia) arriba. El 26-10 se quitaron del catálogo los 24 modelos que no sirven (OpenRouter salvo dots3-note, todo Ollama, DeepSeek V4.1 por NVIDIA, Gemini 3.8 Flash, GLM-4.7-Flash): motivo de cada uno y cómo volver a ponerlo en listas/retirados-2026-10-26.json"
+}

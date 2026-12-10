@@ -1,0 +1,353 @@
+{
+  "fecha": "2026-10-26",
+  "fuente": {
+    "codigo-agentes": {
+      "fecha_dato": "2026-10-18",
+      "url": "https://artificialanalysis.ai/leaderboards/models"
+    },
+    "herramientas": {
+      "fecha_dato": "2026-09-17",
+      "url": "https://labs.scale.com/leaderboard/mcp_atlas"
+    },
+    "razonamiento": {
+      "fecha_dato": "2026-10-18",
+      "url": "https://artificialanalysis.ai/leaderboards/models"
+    },
+    "conocimiento-general": {
+      "fecha_dato": "2026-10-18",
+      "url": "https://artificialanalysis.ai/leaderboards/models"
+    },
+    "contexto-largo": {
+      "fecha_dato": "2026-10-18",
+      "url": "https://artificialanalysis.ai/leaderboards/models"
+    },
+    "velocidad": {
+      "fecha_dato": "2026-10-18",
+      "url": "https://artificialanalysis.ai/leaderboards/models"
+    }
+  },
+  "modelos": {
+    "dots3-note": {
+      "proveedor": "openrouter",
+      "nombre_lista": null,
+      "notas": {
+        "codigo-agentes": null,
+        "razonamiento": null,
+        "conocimiento-general": null,
+        "contexto-largo": null,
+        "velocidad": null,
+        "herramientas": null
+      }
+    },
+    "qwen38-27b-ovh": {
+      "proveedor": "ovh",
+      "nombre_lista": null,
+      "notas": {
+        "codigo-agentes": null,
+        "razonamiento": null,
+        "conocimiento-general": null,
+        "contexto-largo": null,
+        "velocidad": null,
+        "herramientas": null
+      }
+    },
+    "qwen36-27b-ovh": {
+      "proveedor": "ovh",
+      "nombre_lista": null,
+      "notas": {
+        "codigo-agentes": null,
+        "razonamiento": null,
+        "conocimiento-general": null,
+        "contexto-largo": null,
+        "velocidad": null,
+        "herramientas": null
+      }
+    },
+    "qwen35-397b-ovh": {
+      "proveedor": "ovh",
+      "nombre_lista": null,
+      "notas": {
+        "codigo-agentes": null,
+        "razonamiento": null,
+        "conocimiento-general": null,
+        "contexto-largo": null,
+        "velocidad": null,
+        "herramientas": null
+      }
+    },
+    "glm53-nvidia": {
+      "proveedor": "nvidia",
+      "nombre_lista": "GLM-5.3 (Z.ai)",
+      "notas": {
+        "codigo-agentes": 41.9,
+        "razonamiento": null,
+        "conocimiento-general": null,
+        "contexto-largo": null,
+        "velocidad": null,
+        "herramientas": 84.2
+      }
+    },
+    "nemotron-ultra-nvidia": {
+      "proveedor": "nvidia",
+      "nombre_lista": "Nemotron 3 Ultra 550B (NVIDIA)",
+      "notas": {
+        "codigo-agentes": 0.5,
+        "razonamiento": 28.4,
+        "conocimiento-general": 22.9,
+        "contexto-largo": 79.3,
+        "velocidad": null,
+        "herramientas": null
+      }
+    },
+    "gemini35-flash-lite": {
+      "proveedor": "gemini",
+      "nombre_lista": "Gemini 3.5 Flash-Lite (Google)",
+      "notas": {
+        "codigo-agentes": null,
+        "razonamiento": null,
+        "conocimiento-general": null,
+        "contexto-largo": null,
+        "velocidad": 437.0,
+        "herramientas": null
+      }
+    },
+    "fb:glm-5.3-flash": {
+      "proveedor": "freebuff",
+      "nombre_lista": "GLM-5.3-Flash (Z.ai)",
+      "notas": {
+        "codigo-agentes": 32.8,
+        "razonamiento": 39.9,
+        "conocimiento-general": 41.8,
+        "contexto-largo": 80.0,
+        "velocidad": null,
+        "herramientas": null
+      },
+      "nombre_freebuff": "GLM 5.3 Flash",
+      "multiplicador": 4
+    },
+    "fb:deepseek-v4.1-flash": {
+      "proveedor": "freebuff",
+      "nombre_lista": "DeepSeek V4.1 Flash (DeepSeek)",
+      "notas": {
+        "codigo-agentes": 26.8,
+        "razonamiento": 39.2,
+        "conocimiento-general": 39.5,
+        "contexto-largo": 84.0,
+        "velocidad": 365.6,
+        "herramientas": null
+      },
+      "nombre_freebuff": "DeepSeek V4.1 Flash",
+      "multiplicador": 3
+    },
+    "fb:glyph-cluster": {
+      "proveedor": "freebuff",
+      "nombre_lista": null,
+      "notas": {
+        "codigo-agentes": null,
+        "razonamiento": null,
+        "conocimiento-general": null,
+        "contexto-largo": null,
+        "velocidad": null,
+        "herramientas": null
+      },
+      "nombre_freebuff": "Glyph Cluster",
+      "multiplicador": 0
+    },
+    "fb:mimo-v2.6-flash-fast": {
+      "proveedor": "freebuff",
+      "nombre_lista": null,
+      "notas": {
+        "codigo-agentes": null,
+        "razonamiento": null,
+        "conocimiento-general": null,
+        "contexto-largo": null,
+        "velocidad": null,
+        "herramientas": null
+      },
+      "nombre_freebuff": "MiMo v2.6 Flash Fast",
+      "multiplicador": 2
+    },
+    "fb:solar-pro-4": {
+      "proveedor": "freebuff",
+      "nombre_lista": null,
+      "notas": {
+        "codigo-agentes": null,
+        "razonamiento": null,
+        "conocimiento-general": null,
+        "contexto-largo": null,
+        "velocidad": null,
+        "herramientas": null
+      },
+      "nombre_freebuff": "Solar Pro 4",
+      "multiplicador": 0
+    },
+    "fb:nemotron-3.5-lightning": {
+      "proveedor": "freebuff",
+      "nombre_lista": null,
+      "notas": {
+        "codigo-agentes": null,
+        "razonamiento": null,
+        "conocimiento-general": null,
+        "contexto-largo": null,
+        "velocidad": null,
+        "herramientas": null
+      },
+      "nombre_freebuff": "Nemotron 3.5 Lightning",
+      "multiplicador": 0
+    },
+    "fb:mimo-v2.6-flash-slow": {
+      "proveedor": "freebuff",
+      "nombre_lista": null,
+      "notas": {
+        "codigo-agentes": null,
+        "razonamiento": null,
+        "conocimiento-general": null,
+        "contexto-largo": null,
+        "velocidad": null,
+        "herramientas": null
+      },
+      "nombre_freebuff": "MiMo v2.6 Flash Slow",
+      "multiplicador": 1
+    },
+    "oc:nvidia-glm-5.3": {
+      "proveedor": "opencode",
+      "nombre_lista": "GLM-5.3 (Z.ai)",
+      "notas": {
+        "codigo-agentes": 41.9,
+        "razonamiento": null,
+        "conocimiento-general": null,
+        "contexto-largo": null,
+        "velocidad": null,
+        "herramientas": 84.2
+      },
+      "nombre_opencode": "nvidia/z-ai/glm-5.3"
+    },
+    "oc:nvidia-nemotron-3-ultra-550b-a55b": {
+      "proveedor": "opencode",
+      "nombre_lista": "Nemotron 3 Ultra 550B (NVIDIA)",
+      "notas": {
+        "codigo-agentes": 0.5,
+        "razonamiento": 28.4,
+        "conocimiento-general": 22.9,
+        "contexto-largo": 79.3,
+        "velocidad": null,
+        "herramientas": null
+      },
+      "nombre_opencode": "nvidia/nvidia/nemotron-3-ultra-550b-a55b"
+    },
+    "oc:google-gemini-3.5-flash-lite": {
+      "proveedor": "opencode",
+      "nombre_lista": "Gemini 3.5 Flash-Lite (Google)",
+      "notas": {
+        "codigo-agentes": null,
+        "razonamiento": null,
+        "conocimiento-general": null,
+        "contexto-largo": null,
+        "velocidad": 437.0,
+        "herramientas": null
+      },
+      "nombre_opencode": "google/gemini-3.5-flash-lite"
+    }
+  },
+  "niveles": {
+    "codigo": [
+      "glm53-nvidia",
+      "oc:nvidia-glm-5.3",
+      "fb:glm-5.3-flash",
+      "fb:deepseek-v4.1-flash",
+      "nemotron-ultra-nvidia",
+      "oc:nvidia-nemotron-3-ultra-550b-a55b",
+      "gemini35-flash-lite",
+      "qwen36-27b-ovh",
+      "qwen35-397b-ovh",
+      "fb:glyph-cluster",
+      "fb:mimo-v2.6-flash-fast",
+      "fb:solar-pro-4",
+      "fb:nemotron-3.5-lightning",
+      "fb:mimo-v2.6-flash-slow",
+      "oc:google-gemini-3.5-flash-lite"
+    ],
+    "razonar": [
+      "fb:glm-5.3-flash",
+      "fb:deepseek-v4.1-flash",
+      "nemotron-ultra-nvidia",
+      "oc:nvidia-nemotron-3-ultra-550b-a55b",
+      "gemini35-flash-lite",
+      "glm53-nvidia",
+      "qwen36-27b-ovh",
+      "qwen35-397b-ovh",
+      "fb:glyph-cluster",
+      "fb:mimo-v2.6-flash-fast",
+      "fb:solar-pro-4",
+      "fb:nemotron-3.5-lightning",
+      "fb:mimo-v2.6-flash-slow",
+      "oc:nvidia-glm-5.3",
+      "oc:google-gemini-3.5-flash-lite"
+    ],
+    "dificil": [
+      "fb:glm-5.3-flash",
+      "fb:deepseek-v4.1-flash",
+      "nemotron-ultra-nvidia",
+      "oc:nvidia-nemotron-3-ultra-550b-a55b",
+      "glm53-nvidia",
+      "qwen35-397b-ovh",
+      "gemini35-flash-lite",
+      "qwen36-27b-ovh",
+      "dots3-note",
+      "fb:glyph-cluster",
+      "fb:mimo-v2.6-flash-fast",
+      "fb:solar-pro-4",
+      "fb:nemotron-3.5-lightning",
+      "fb:mimo-v2.6-flash-slow",
+      "oc:nvidia-glm-5.3",
+      "oc:google-gemini-3.5-flash-lite"
+    ],
+    "investigar": [
+      "fb:deepseek-v4.1-flash",
+      "fb:glm-5.3-flash",
+      "nemotron-ultra-nvidia",
+      "oc:nvidia-nemotron-3-ultra-550b-a55b",
+      "gemini35-flash-lite",
+      "glm53-nvidia",
+      "qwen36-27b-ovh",
+      "fb:glyph-cluster",
+      "fb:mimo-v2.6-flash-fast",
+      "fb:solar-pro-4",
+      "fb:nemotron-3.5-lightning",
+      "fb:mimo-v2.6-flash-slow",
+      "oc:nvidia-glm-5.3",
+      "oc:google-gemini-3.5-flash-lite"
+    ],
+    "medio": [
+      "fb:glm-5.3-flash",
+      "fb:deepseek-v4.1-flash",
+      "nemotron-ultra-nvidia",
+      "oc:nvidia-nemotron-3-ultra-550b-a55b",
+      "gemini35-flash-lite",
+      "glm53-nvidia",
+      "qwen36-27b-ovh",
+      "fb:glyph-cluster",
+      "fb:mimo-v2.6-flash-fast",
+      "fb:solar-pro-4",
+      "fb:nemotron-3.5-lightning",
+      "fb:mimo-v2.6-flash-slow",
+      "oc:nvidia-glm-5.3",
+      "oc:google-gemini-3.5-flash-lite"
+    ],
+    "rapido": [
+      "gemini35-flash-lite",
+      "oc:google-gemini-3.5-flash-lite",
+      "fb:deepseek-v4.1-flash",
+      "nemotron-ultra-nvidia",
+      "glm53-nvidia",
+      "fb:glm-5.3-flash",
+      "fb:glyph-cluster",
+      "fb:mimo-v2.6-flash-fast",
+      "fb:solar-pro-4",
+      "fb:nemotron-3.5-lightning",
+      "fb:mimo-v2.6-flash-slow",
+      "oc:nvidia-glm-5.3",
+      "oc:nvidia-nemotron-3-ultra-550b-a55b"
+    ]
+  }
+}

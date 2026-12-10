@@ -1,0 +1,393 @@
+{
+  "fecha": "2026-10-26",
+  "motivo_general": "el usuario, 26-10: «los que no sirvan quítalos de la lista del mod y de la skill free». Criterio: fuera todo modelo que no respondió bien en las pruebas del 25-26/10 (sondear.py, peticiones por el router, oc.py probar) o con menos de ~50 % de aciertos en 7 días de peticiones.jsonl.",
+  "como_volver": "Copiar la entrada de 'catalogo' a catalogo.json → modelos (y añadir el alias a un nivel si se quiere usar); para opencode, la fila a OPENCODE en router/potencia.py y a LISTA_INTERNA en opencode/oc.py, y correr python router/potencia.py. Copias completas: *.antes-2026-10-26.",
+  "catalogo": {
+    "inkling-small": {
+      "motivo": "OpenRouter: permission_error, sin acceso (sondeo 25-10)",
+      "entrada": {
+        "proveedor": "openrouter",
+        "id": "thinkingmachines/inkling-small:free",
+        "ctx": 1048576,
+        "razona": true,
+        "fuente": "https://openrouter.ai/api/v1/models",
+        "por_que": "OpenRouter lo limita a apps de su lista (403 «only available on agentic harnesses», medido el 18-10-2026): el router no puede usarlo y queda fuera de los niveles.",
+        "vetado": true,
+        "nota_fuente": "fuera de las listas desde el 18-10: OpenRouter solo lo da a las apps de su lista (403 a Claude Code)"
+      },
+      "lista_negra": null
+    },
+    "inkling": {
+      "motivo": "OpenRouter: permission_error, sin acceso (sondeo 25-10)",
+      "entrada": {
+        "proveedor": "openrouter",
+        "id": "thinkingmachines/inkling:free",
+        "ctx": 1048576,
+        "razona": true,
+        "fuente": "https://openrouter.ai/api/v1/models",
+        "por_que": "OpenRouter lo limita a apps de su lista (403 «only available on agentic harnesses», medido el 18-10-2026): el router no puede usarlo y queda fuera de los niveles.",
+        "vetado": true,
+        "nota_fuente": "fuera de las listas desde el 18-10: OpenRouter solo lo da a las apps de su lista (403 a Claude Code)"
+      },
+      "lista_negra": null
+    },
+    "nemotron-ultra": {
+      "motivo": "OpenRouter: 40 % de aciertos en 7 días; el mismo modelo va mejor por NVIDIA (nemotron-ultra-nvidia)",
+      "entrada": {
+        "proveedor": "openrouter",
+        "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "ctx": 1000000,
+        "razona": true,
+        "fuente": "categorias:gratis-hoy#2",
+        "por_que": "4.º en gratis-hoy (0,5 %, índice 22,9); es el mismo modelo que nemotron-ultra-ollama, para tener dos vías."
+      },
+      "lista_negra": null
+    },
+    "nemotron-super-vl": {
+      "motivo": "OpenRouter: 0 de 14, da 400 (incompatible con Claude Code); estaba en lista negra desde el 22-10",
+      "entrada": {
+        "proveedor": "openrouter",
+        "id": "nvidia/nemotron-3.5-super-vl:free",
+        "ctx": 1000000,
+        "razona": true,
+        "fuente": "categorias:velocidad#3",
+        "por_que": "El gratis más rápido medido (409,4 tokens/s) y con índice 26,5 (conocimiento-general#7), aunque saca 0,0 % en Terminal-Bench 4.0 (gratis-hoy#7)."
+      },
+      "lista_negra": {
+        "motivo": "14 de 14 intentos fallidos, 11 con 400 (no admite las peticiones de Claude Code: incompatible); peticiones.jsonl 19-22/10",
+        "desde": "2026-10-22"
+      }
+    },
+    "nemotron-lightning": {
+      "motivo": "OpenRouter: 15 % de aciertos en 7 días; descartado en el banco del 22-10",
+      "entrada": {
+        "proveedor": "openrouter",
+        "id": "nvidia/nemotron-3.5-lightning:free",
+        "ctx": 1000000,
+        "razona": true,
+        "fuente": "https://artificialanalysis.ai/leaderboards/models",
+        "por_que": "Pequeño (3B activos) y el más rápido de los pequeños: 298,9 tokens/s y 0,54 s hasta el primer token en Artificial Analysis (gratis-hoy#5)."
+      },
+      "lista_negra": null
+    },
+    "nemotron-nano-omni": {
+      "motivo": "OpenRouter: 0 de 7 aciertos",
+      "entrada": {
+        "proveedor": "openrouter",
+        "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+        "ctx": 256000,
+        "razona": true,
+        "fuente": "https://artificialanalysis.ai/leaderboards/models",
+        "por_que": "Pequeño (3B activos) y rápido: 236,0 tokens/s en Artificial Analysis; sin cifra en Terminal-Bench 4.0."
+      },
+      "lista_negra": null
+    },
+    "north-mini-code": {
+      "motivo": "OpenRouter: 48 % de aciertos; descartado en el banco del 22-10 (flojo)",
+      "entrada": {
+        "proveedor": "openrouter",
+        "id": "cohere/north-mini-code:free",
+        "ctx": 256000,
+        "razona": true,
+        "fuente": "categorias:gratis-hoy#4",
+        "por_que": "Modelo pequeño hecho para programar, 6.º en gratis-hoy (0,5 %); va de reserva al final de medio."
+      },
+      "lista_negra": null
+    },
+    "nemotron-super": {
+      "motivo": "OpenRouter: 0 de 2, da 404",
+      "entrada": {
+        "proveedor": "openrouter",
+        "id": "nvidia/nemotron-3-super-120b-a12b:free",
+        "ctx": 262144,
+        "razona": true,
+        "fuente": "categorias:espanol#13",
+        "por_que": "El 18-10 hizo bien una llamada a herramienta con tu clave de OpenRouter (medido), aunque no tiene cifra en pruebas de código."
+      },
+      "lista_negra": null
+    },
+    "gemma-31b": {
+      "motivo": "OpenRouter: nunca respondió en el log; cuota diaria compartida agotada (25-10)",
+      "entrada": {
+        "proveedor": "openrouter",
+        "id": "google/gemma-4-31b-it:free",
+        "ctx": 262144,
+        "razona": true,
+        "fuente": "categorias:gratis-hoy#6",
+        "por_que": "8.º en gratis-hoy; por OpenRouter dio 429 el 18-10, por eso en los niveles va su vía de Ollama (gemma4-31b-ollama)."
+      },
+      "lista_negra": null
+    },
+    "gemma-26b": {
+      "motivo": "OpenRouter: nunca respondió en el log; cuota diaria compartida agotada (25-10)",
+      "entrada": {
+        "proveedor": "openrouter",
+        "id": "google/gemma-4-26b-a4b-it:free",
+        "ctx": 262144,
+        "razona": true,
+        "fuente": "categorias:escritura#11",
+        "por_que": "Sin cifra en Terminal-Bench 4.0 y lento (67,5 tokens/s en Artificial Analysis); solo para elegirlo a mano."
+      },
+      "lista_negra": null
+    },
+    "laguna-s": {
+      "motivo": "OpenRouter: 18 % de aciertos; descartado en el banco del 22-10",
+      "entrada": {
+        "proveedor": "openrouter",
+        "id": "poolside/laguna-s-2.1:free",
+        "ctx": 262144,
+        "razona": true,
+        "fuente": "https://openrouter.ai/api/v1/models",
+        "por_que": "Modelo de agente de código sin prueba independiente (el fabricante dice 70,2 % en Terminal-Bench 2.1); fuera de los niveles hasta que se mida."
+      },
+      "lista_negra": null
+    },
+    "laguna-xs": {
+      "motivo": "OpenRouter: nunca respondió en el log; cuota diaria compartida agotada (25-10)",
+      "entrada": {
+        "proveedor": "openrouter",
+        "id": "poolside/laguna-xs-2.1:free",
+        "ctx": 262144,
+        "razona": true,
+        "fuente": "https://openrouter.ai/api/v1/models",
+        "por_que": "Hermano pequeño de Laguna S, sin ninguna cifra independiente; solo para elegirlo a mano."
+      },
+      "lista_negra": null
+    },
+    "xing4": {
+      "motivo": "OpenRouter: 20 % de aciertos; descartado en el banco del 22-10",
+      "entrada": {
+        "proveedor": "openrouter",
+        "id": "xingchen-agi/xing4.0-29b-a4b:free",
+        "ctx": 262144,
+        "razona": true,
+        "fuente": "https://openrouter.ai/api/v1/models",
+        "por_que": "Gratis y con herramientas, pero sin ninguna cifra independiente; solo para elegirlo a mano."
+      },
+      "lista_negra": null
+    },
+    "openrouter-free": {
+      "motivo": "OpenRouter: nunca respondió en el log; cuota diaria compartida agotada (25-10)",
+      "entrada": {
+        "proveedor": "openrouter",
+        "id": "openrouter/free",
+        "ctx": 200000,
+        "razona": true,
+        "fuente": "https://openrouter.ai/api/v1/models",
+        "por_que": "Router de OpenRouter que elige un gratis al azar; último recurso a mano, porque no sabes qué modelo te contesta."
+      },
+      "lista_negra": null
+    },
+    "beam-ollama": {
+      "motivo": "Ollama Cloud: límite mensual agotado («you have reached your monthly …», sondeo 25-10); 2-10 % de aciertos en 7 días; último acierto 21/22-10",
+      "entrada": {
+        "proveedor": "ollama",
+        "id": "beam",
+        "ctx": 1048576,
+        "razona": true,
+        "fuente": "categorias:gratis-hoy#1",
+        "por_que": "El mejor gratis como agente de código (3,0 % en Terminal-Bench 4.0, índice 30,3) y llamó bien a la herramienta en el sondeo del 18-10."
+      },
+      "lista_negra": {
+        "motivo": "Ollama Cloud: rate_limit_error «you have reached your monthly …» (límite mensual agotado, sondeo del 25-10); último acierto 22-10 22:03; 7 días: 2-10 % de aciertos. Revisar al empezar noviembre",
+        "desde": "2026-10-25"
+      }
+    },
+    "nemotron-ultra-ollama": {
+      "motivo": "Ollama Cloud: límite mensual agotado («you have reached your monthly …», sondeo 25-10); 2-10 % de aciertos en 7 días; último acierto 21/22-10",
+      "entrada": {
+        "proveedor": "ollama",
+        "id": "nemotron-3-ultra",
+        "ctx": 262144,
+        "razona": true,
+        "fuente": "categorias:gratis-hoy#2",
+        "por_que": "4.º en gratis-hoy; vía de Ollama del mismo Nemotron 3 Ultra, llamó bien a la herramienta en el sondeo aunque tardó 11 s."
+      },
+      "lista_negra": {
+        "motivo": "Ollama Cloud: rate_limit_error «you have reached your monthly …» (límite mensual agotado, sondeo del 25-10); último acierto 22-10 22:04; 7 días: 10 % de aciertos. Revisar al empezar noviembre",
+        "desde": "2026-10-25"
+      }
+    },
+    "gemma4-31b-ollama": {
+      "motivo": "Ollama Cloud: límite mensual agotado («you have reached your monthly …», sondeo 25-10); 2-10 % de aciertos en 7 días; último acierto 21/22-10",
+      "entrada": {
+        "proveedor": "ollama",
+        "id": "gemma4:31b",
+        "ctx": 262144,
+        "razona": true,
+        "fuente": "categorias:gratis-hoy#6",
+        "por_que": "8.º en gratis-hoy (índice 14,7); por Ollama respondió y llamó bien a la herramienta el 18-10."
+      },
+      "lista_negra": {
+        "motivo": "Ollama Cloud: rate_limit_error «you have reached your monthly …» (límite mensual agotado, sondeo del 25-10); último acierto 22-10 22:04; 7 días: 2-10 % de aciertos. Revisar al empezar noviembre",
+        "desde": "2026-10-25"
+      }
+    },
+    "gpt-oss-120b-ollama": {
+      "motivo": "Ollama Cloud: límite mensual agotado («you have reached your monthly …», sondeo 25-10); 2-10 % de aciertos en 7 días; último acierto 21/22-10",
+      "entrada": {
+        "proveedor": "ollama",
+        "id": "gpt-oss:120b",
+        "ctx": 131072,
+        "razona": true,
+        "fuente": "categorias:gratis-hoy#7",
+        "por_que": "9.º en gratis-hoy (índice 11,6), rápido (228,6 tokens/s) y fue el que antes llamó a la herramienta en el sondeo (0,65 s)."
+      },
+      "lista_negra": {
+        "motivo": "Ollama Cloud: rate_limit_error «you have reached your monthly …» (límite mensual agotado, sondeo del 25-10); último acierto 22-10 22:04; 7 días: 2-10 % de aciertos. Revisar al empezar noviembre",
+        "desde": "2026-10-25"
+      }
+    },
+    "gpt-oss-20b-ollama": {
+      "motivo": "Ollama Cloud: límite mensual agotado («you have reached your monthly …», sondeo 25-10); 2-10 % de aciertos en 7 días; último acierto 21/22-10",
+      "entrada": {
+        "proveedor": "ollama",
+        "id": "gpt-oss:20b",
+        "ctx": 131072,
+        "razona": true,
+        "fuente": "categorias:gratis-hoy#8",
+        "por_que": "Pequeño y rápido (224,5 tokens/s), pero en el sondeo del 18-10 contestó sin llamar a la herramienta: va el último en rápido."
+      },
+      "lista_negra": {
+        "motivo": "Ollama Cloud: rate_limit_error «you have reached your monthly …» (límite mensual agotado, sondeo del 25-10); último acierto 22-10 22:04; 7 días: 2-10 % de aciertos. Revisar al empezar noviembre",
+        "desde": "2026-10-25"
+      }
+    },
+    "nemotron-nano-ollama": {
+      "motivo": "Ollama Cloud: límite mensual agotado («you have reached your monthly …», sondeo 25-10); 2-10 % de aciertos en 7 días; último acierto 21/22-10",
+      "entrada": {
+        "proveedor": "ollama",
+        "id": "nemotron-3-nano:30b",
+        "ctx": 262144,
+        "razona": true,
+        "fuente": "https://artificialanalysis.ai/leaderboards/models",
+        "por_que": "Pequeño (3B activos) y rápido: 251,6 tokens/s en Artificial Analysis; llamó bien a la herramienta en el sondeo (gratis-hoy#11)."
+      },
+      "lista_negra": {
+        "motivo": "Ollama Cloud: rate_limit_error «you have reached your monthly …» (límite mensual agotado, sondeo del 25-10); último acierto 22-10 22:05; 7 días: 2-10 % de aciertos. Revisar al empezar noviembre",
+        "desde": "2026-10-25"
+      }
+    },
+    "nemotron-super-ollama": {
+      "motivo": "Ollama Cloud: límite mensual agotado («you have reached your monthly …», sondeo 25-10); 2-10 % de aciertos en 7 días; último acierto 21/22-10",
+      "entrada": {
+        "proveedor": "ollama",
+        "id": "nemotron-3-super",
+        "ctx": 262144,
+        "razona": true,
+        "fuente": "categorias:espanol#13",
+        "por_que": "Sin cifra en pruebas de código, pero respondió y llamó bien a la herramienta en el sondeo del 18-10."
+      },
+      "lista_negra": {
+        "motivo": "Ollama Cloud: rate_limit_error «you have reached your monthly …» (límite mensual agotado, sondeo del 25-10); último acierto 21-10 19:35; 7 días: 2-10 % de aciertos. Revisar al empezar noviembre",
+        "desde": "2026-10-25"
+      }
+    },
+    "deepseek-v41-flash-nvidia": {
+      "motivo": "NVIDIA: 89 % de cortes por TimeoutError; por opencode da «plazo» a los 150 s (26-10); estaba en lista negra desde el 22-10",
+      "entrada": {
+        "proveedor": "nvidia",
+        "id": "deepseek-ai/deepseek-v4.1-flash",
+        "ctx": 131072,
+        "razona": true,
+        "fuente": "https://integrate.api.nvidia.com/v1/models",
+        "por_que": "NVIDIA build. Medido el 19-10: acierta 140k pero tarda 154 s y la prueba de herramientas pasó de 180 s: fuera de los niveles."
+      },
+      "lista_negra": {
+        "motivo": "16 de 18 intentos con TimeoutError a los 300 s (peticiones.jsonl 19-22/10); los 2 que salieron bien tardaron 251 y 300 s",
+        "desde": "2026-10-22"
+      }
+    },
+    "gemini38-flash": {
+      "motivo": "Gemini: 21 % de aciertos en 7 días; 503 «high demand» en los sondeos del 25-10; cuota 20/día",
+      "entrada": {
+        "proveedor": "gemini",
+        "id": "gemini-3.8-flash",
+        "ctx": 1000000,
+        "razona": true,
+        "fuente": "https://ai.google.dev/gemini-api/docs/rate-limits",
+        "por_que": "Google AI Studio gratis con la clave del usuario (el plan gratis usa los datos para mejorar sus productos; límite diario sin publicar en tabla). Medido el 19-10: herramientas, aguja con 140k en 23 s; exige devolver thought_signature (el router la guarda)."
+      },
+      "lista_negra": null
+    },
+    "glm47-flash-zai": {
+      "motivo": "Z.ai: 32 % de aciertos en 7 días; con herramientas da 429 «service may be temporarily overloaded» (25-10)",
+      "entrada": {
+        "proveedor": "zai",
+        "id": "glm-4.7-flash",
+        "ctx": 200000,
+        "razona": true,
+        "fuente": "https://docs.z.ai/guides/overview/pricing",
+        "por_que": "Z.ai: GLM-4.7-Flash «Free» en la tabla oficial, 200K de contexto. Medido el 19-10 con la clave del usuario: herramientas y 140k (34 s). GLM-5.3-Flash da «Insufficient balance»: no es gratis."
+      },
+      "lista_negra": null
+    }
+  },
+  "opencode": {
+    "opencode/glm-5.3-flash-free": {
+      "motivo": "OpenCode Zen gratis: «Free usage limit reached … subscribe to OpenCode Go» (oc.py probar 25-10 22:03 y 26-10)",
+      "fila_potencia": "{\"id\": \"oc:glm-5.3-flash-free\", \"nombre\": \"opencode/glm-5.3-flash-free\"},"
+    },
+    "opencode/deepseek-v4.1-flash-free": {
+      "motivo": "OpenCode Zen gratis: cuota agotada (25 y 26-10)",
+      "fila_potencia": "{\"id\": \"oc:deepseek-v4.1-flash-free\", \"nombre\": \"opencode/deepseek-v4.1-flash-free\"},"
+    },
+    "opencode/beam-free": {
+      "motivo": "OpenCode Zen gratis: cuota agotada (25 y 26-10)",
+      "fila_potencia": "{\"id\": \"oc:beam-free\", \"nombre\": \"opencode/beam-free\"},"
+    },
+    "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free": {
+      "motivo": "OpenRouter: opencode no tiene clave de OpenRouter (auth.json solo opencode y ollama-cloud); cuota (25 y 26-10)",
+      "fila_potencia": "{\"id\": \"oc:openrouter-nemotron-3-ultra-550b-a55b-free\", \"nombre\": \"openrouter/nvidia/nemotron-3-ultra-550b-a55b:free\"},"
+    },
+    "opencode/nemotron-3-ultra-free": {
+      "motivo": "OpenCode Zen: «Model is unavailable» (25 y 26-10)",
+      "fila_potencia": "{\"id\": \"oc:nemotron-3-ultra-free\", \"nombre\": \"opencode/nemotron-3-ultra-free\"},"
+    },
+    "opencode/big-pickle": {
+      "motivo": "OpenCode Zen gratis: cuota agotada (25 y 26-10)",
+      "fila_potencia": "{\"id\": \"oc:big-pickle\", \"nombre\": \"opencode/big-pickle\"},"
+    },
+    "opencode/mimo-v2.6-flash-free": {
+      "motivo": "OpenCode Zen gratis: cuota agotada (25 y 26-10)",
+      "fila_potencia": "{\"id\": \"oc:mimo-v2.6-flash-free\", \"nombre\": \"opencode/mimo-v2.6-flash-free\"},"
+    },
+    "opencode/nemotron-3.5-lightning-free": {
+      "motivo": "OpenCode Zen gratis: cuota agotada (25 y 26-10)",
+      "fila_potencia": "{\"id\": \"oc:nemotron-3.5-lightning-free\", \"nombre\": \"opencode/nemotron-3.5-lightning-free\"},"
+    },
+    "opencode/nemotron-3.5-super-vl-free": {
+      "motivo": "OpenCode Zen gratis: cuota agotada (25 y 26-10); por el router daba 400",
+      "fila_potencia": "{\"id\": \"oc:nemotron-3.5-super-vl-free\", \"nombre\": \"opencode/nemotron-3.5-super-vl-free\"},"
+    },
+    "opencode/flint-40b-free": {
+      "motivo": "OpenCode Zen gratis: cuota agotada (25 y 26-10)",
+      "fila_potencia": "{\"id\": \"oc:flint-40b-free\", \"nombre\": \"opencode/flint-40b-free\"},"
+    },
+    "openrouter/google/gemma-4-31b-it:free": {
+      "motivo": "OpenRouter: sin clave en opencode; cuota (25 y 26-10)",
+      "fila_potencia": "{\"id\": \"oc:openrouter-gemma-4-31b-it-free\", \"nombre\": \"openrouter/google/gemma-4-31b-it:free\"},"
+    },
+    "openrouter/nvidia/nemotron-3-super-120b-a12b:free": {
+      "motivo": "OpenRouter: sin clave en opencode; cuota (25 y 26-10)",
+      "fila_potencia": "{\"id\": \"oc:openrouter-nemotron-3-super-120b-a12b-free\", \"nombre\": \"openrouter/nvidia/nemotron-3-super-120b-a12b:free\"},"
+    },
+    "openrouter/cohere/north-mini-code:free": {
+      "motivo": "OpenRouter: sin clave en opencode; cuota (25 y 26-10)",
+      "fila_potencia": "{\"id\": \"oc:openrouter-north-mini-code-free\", \"nombre\": \"openrouter/cohere/north-mini-code:free\"},"
+    },
+    "ollama-cloud/gemma4:31b": {
+      "motivo": "Ollama Cloud: límite mensual agotado (25 y 26-10)",
+      "fila_potencia": "{\"id\": \"oc:ollama-cloud-gemma4-31b\", \"nombre\": \"ollama-cloud/gemma4:31b\"},"
+    },
+    "ollama-cloud/gpt-oss:120b": {
+      "motivo": "Ollama Cloud: límite mensual agotado (25 y 26-10)",
+      "fila_potencia": "{\"id\": \"oc:ollama-cloud-gpt-oss-120b\", \"nombre\": \"ollama-cloud/gpt-oss:120b\"},"
+    },
+    "nvidia/deepseek-ai/deepseek-v4.1-flash": {
+      "motivo": "NVIDIA DeepSeek V4.1: «plazo» a los 150 s (26-10); 89 % de cortes en el router",
+      "fila_potencia": "{\"id\": \"oc:nvidia-deepseek-v4.1-flash\", \"nombre\": \"nvidia/deepseek-ai/deepseek-v4.1-flash\"},"
+    }
+  },
+  "opencode_lista_interna_antes": "LISTA_INTERNA = [\n    (\"opencode/glm-5.3-flash-free\", 32.8), (\"opencode/deepseek-v4.1-flash-free\", 26.8), (\"opencode/beam-free\", 3.0),\n    (\"openrouter/nvidia/nemotron-3-ultra-550b-a55b:free\", 0.5), (\"opencode/nemotron-3-ultra-free\", 0.5),\n    (\"opencode/big-pickle\", None), (\"opencode/mimo-v2.6-flash-free\", None),\n    (\"opencode/nemotron-3.5-lightning-free\", None), (\"opencode/nemotron-3.5-super-vl-free\", None),\n    (\"opencode/flint-40b-free\", None), (\"openrouter/google/gemma-4-31b-it:free\", None),\n    (\"openrouter/nvidia/nemotron-3-super-120b-a12b:free\", None), (\"openrouter/cohere/north-mini-code:free\", None),\n    (\"ollama-cloud/gemma4:31b\", None), (\"ollama-cloud/gpt-oss:120b\", None),\n    (\"nvidia/z-ai/glm-5.3\", None), (\"nvidia/nvidia/nemotron-3-ultra-550b-a55b\", None),\n    (\"nvidia/deepseek-ai/deepseek-v4.1-flash\", None), (\"google/gemini-3.5-flash-lite\", None),\n]\n"
+}

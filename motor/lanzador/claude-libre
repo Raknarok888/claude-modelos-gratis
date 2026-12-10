@@ -1,0 +1,2 @@
+#!/bin/sh
+exec python "__MOTOR__/lanzador/claude_libre.py" "$@"

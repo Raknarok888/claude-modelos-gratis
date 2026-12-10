@@ -1,0 +1,15 @@
+# Nunca subir claves ni estado
+claves.json
+*.env
+.env*
+*.pem
+*.key
+peticiones.jsonl
+*.log
+
+# Cachés
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+node_modules/
+.free/

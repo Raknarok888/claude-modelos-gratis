@@ -1,0 +1,9 @@
+{
+  "name": "modelos",
+  "version": "0.1.0",
+  "description": "Panel de modelos gratis: modo libre o Anthropic, qué modelo hace cada nivel de dificultad y listas por categoría de mejor a peor. Se abre con /modelos. Añade las herramientas consultar y agente_libre.",
+  "author": {
+    "name": "claude-modelos-gratis"
+  },
+  "types": "./types/index.d.ts"
+}

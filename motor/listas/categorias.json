@@ -1,0 +1,1957 @@
+{
+  "fecha": "2026-10-18",
+  "version": 1,
+  "nota": "Une la parte A (6 listas: codigo-agentes, herramientas, razonamiento, conocimiento-general, contexto-largo, clase-opus) y la parte B (5 listas: espanol, escritura, vision, velocidad, precio-valor) sin cambiar puntuaciones ni fuentes, y añade gratis-hoy. Auditoría del 18-10 (listas/_auditoria.json): corrige herramientas (fila 12 y fecha), espanol (dos gratis que faltaban) y el campo verificado. 'puesto' es el puesto dentro de cada lista, no en la tabla completa de la fuente. 'gratis_ahora' son las vías gratis que el router puede usar hoy con tus claves; 'en_catalogo' es el alias de catalogo.json (si un modelo tiene dos vías, el que va antes en los niveles). Los modelos gratis pueden registrar o usar tus prompts: no les mandes claves ni secretos.",
+  "categorias": [
+    {
+      "id": "codigo-agentes",
+      "titulo": "Programar como agente: arreglar código real, usar la terminal y las herramientas",
+      "para_que_sirve": "Para elegir modelo cuando el trabajo es de agente: que abra archivos, ejecute comandos en la terminal y termine la tarea solo, como hace Claude Code.",
+      "metrica": "Terminal-Bench 4.0 medido por Artificial Analysis (66 tareas de terminal con el mismo arnés para todos; % de intentos resueltos; mejor nivel de esfuerzo de cada modelo)",
+      "fuente_url": "https://artificialanalysis.ai/leaderboards/models",
+      "fecha_dato": "2026-10-18",
+      "independiente": true,
+      "ancla": "Claude Opus 5.5 (Max): 59,6 %. El mejor de toda la tabla es Claude Sonnet 5.5 (Max): 63,6 %.",
+      "criterio": "Lista recortada (la tabla tiene más de 100 modelos): arriba los mejores como referencia, luego los de las familias que nombraste, los gratis dentro de opencode o Codex y los gratis que puedes usar con tus claves. Fuera de la lista: GPT-6.1 Sol 56,1 %, Muse Wonder 52,0 %, GPT-5.6 Terra 35,4 %, MiMo-V2.6-Pro 34,8 %, Step 5 Preview, Muse Spark 1.3 y Ling 3.1 Flash 33,3 %, Mistral Large 4 Preview 26,8 %, Grok 4.7 25,8 % (todos de pago); Inkling Small 1,0 %; Gemma 4 31B, gpt-oss 120B y Nemotron 3.5 Super VL 0,0 %. Se eligió esta prueba y no SWE-bench Verified ni Aider porque esas dejaron de actualizarse en 2026-02 y 2025-10.",
+      "filas": [
+        {
+          "puesto": 1,
+          "modelo": "GPT-6 Astra",
+          "laboratorio": "OpenAI",
+          "puntuacion": "59,6 %",
+          "abierto": false,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Para ti hoy: solo de pago (tu clave de OpenRouter sirve si cargas saldo). Precio en OpenRouter: 10 / 50 USD por millón de tokens (entrada / salida). Es de la familia GPT (ChatGPT), que nombraste. La vía gratis de Codex que se encontró es para GPT-6 Luna, no para este. AA lo midió con esfuerzo Xhigh."
+        },
+        {
+          "puesto": 2,
+          "modelo": "Gemini 4 Argon",
+          "laboratorio": "Google",
+          "puntuacion": "57,1 %",
+          "abierto": false,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Para ti hoy: solo de pago (tu clave de OpenRouter sirve si cargas saldo). Precio en OpenRouter: 2 / 10 USD por millón de tokens (entrada / salida). Es de la familia Gemini, que nombraste. La cuota gratis de Antigravity CLI no está verificada y no tienes clave de Google. AA lo midió con esfuerzo High."
+        },
+        {
+          "puesto": 3,
+          "modelo": "Muse Wonder Full",
+          "laboratorio": "Meta",
+          "puntuacion": "57,1 %",
+          "abierto": false,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Para ti hoy: no lo puedes usar (no está en OpenRouter y no se encontró otra vía). En OpenRouter solo está 'Muse Wonder' (sin Full), de pago. AA lo midió con esfuerzo Max."
+        },
+        {
+          "puesto": 4,
+          "modelo": "GLM-5.3",
+          "laboratorio": "Z.ai",
+          "puntuacion": "41,9 %",
+          "abierto": true,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Para ti hoy: solo de pago (tu clave de OpenRouter sirve si cargas saldo). Precio en OpenRouter: 0,079 / 1,4 USD por millón de tokens (entrada / salida). Es de la familia GLM, que nombraste. En Ollama Cloud gratis da 402. Su hermano GLM-5.3-Flash es gratis dentro de opencode. AA lo midió con esfuerzo Max."
+        },
+        {
+          "puesto": 5,
+          "modelo": "Qwen3.8 Max",
+          "laboratorio": "Alibaba",
+          "puntuacion": "38,9 %",
+          "abierto": false,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Para ti hoy: solo de pago (tu clave de OpenRouter sirve si cargas saldo). Precio en OpenRouter: 2 / 6 USD por millón de tokens (entrada / salida). Es de la familia Qwen, que nombraste."
+        },
+        {
+          "puesto": 6,
+          "modelo": "GLM-5.3-Flash",
+          "laboratorio": "Z.ai",
+          "puntuacion": "32,8 %",
+          "abierto": true,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Para ti hoy: gratis solo dentro de la app opencode, que ya tienes; por API, de pago. Id en opencode: glm-5.3-flash-free (el router no puede usarlo). Precio en OpenRouter: 0,048 / 0,2 USD por millón de tokens (entrada / salida). Es de la familia GLM, que nombraste. En Ollama Cloud gratis da 402 (de pago)."
+        },
+        {
+          "puesto": 7,
+          "modelo": "DeepSeek V4.1 Flash",
+          "laboratorio": "DeepSeek",
+          "puntuacion": "26,8 %",
+          "abierto": true,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Para ti hoy: gratis solo dentro de la app opencode, que ya tienes; por API, de pago. Id en opencode: deepseek-v4.1-flash-free (el router no puede usarlo). Precio en OpenRouter: 0,06 / 0,12 USD por millón de tokens (entrada / salida). Es de la familia DeepSeek, que nombraste. En Ollama Cloud gratis da 402 (de pago). AA lo midió con esfuerzo Max."
+        },
+        {
+          "puesto": 8,
+          "modelo": "Kimi K3",
+          "laboratorio": "Moonshot AI",
+          "puntuacion": "12,6 %",
+          "abierto": true,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Para ti hoy: solo de pago (tu clave de OpenRouter sirve si cargas saldo). Precio en OpenRouter: 0,249 / 11,936 USD por millón de tokens (entrada / salida). Es de la familia Kimi, que nombraste. En Ollama Cloud gratis da 402. Licencia propia con límites comerciales. AA lo midió con esfuerzo Max. Muy flojo en terminal para lo bueno que es en otras pruebas."
+        },
+        {
+          "puesto": 9,
+          "modelo": "GPT-6 Luna",
+          "laboratorio": "OpenAI",
+          "puntuacion": "12,6 %",
+          "abierto": false,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Para ti hoy: gratis solo dentro de la app Codex con tu ChatGPT Free; por API, de pago. Sin clave de API, así que el router no puede usarlo; según la doc está 'sujeto a despliegue' y no hay cifras de uso. Precio en OpenRouter: 0,1 / 0,5 USD por millón de tokens (entrada / salida). Es de la familia GPT (ChatGPT), que nombraste. No se sabe qué nivel de esfuerzo da Codex Free; con esfuerzo Low su índice de AA baja a 21,5. AA lo midió con esfuerzo Max."
+        },
+        {
+          "puesto": 10,
+          "modelo": "Beam 1.0",
+          "laboratorio": "Reflection AI",
+          "puntuacion": "3,0 %",
+          "abierto": true,
+          "gratis_ahora": [
+            {
+              "via": "ollama-cloud",
+              "id": "beam",
+              "limites": "Plan gratis: cupo mensual sin cifra publicada, 1 petición a la vez. Puede registrar tus prompts: no envíes secretos. Probado el 18-10: responde.",
+              "verificado": "probado-18-10"
+            }
+          ],
+          "en_catalogo": "beam-ollama",
+          "notas": "Para ti hoy: gratis con tus claves. Vías: Ollama Cloud beam. Se da por hecho que el 'beam' de Ollama Cloud es este Beam 1.0 (SUPUESTO: Ollama no publica la versión)."
+        },
+        {
+          "puesto": 11,
+          "modelo": "Inkling",
+          "laboratorio": "Thinking Machines",
+          "puntuacion": "1,0 %",
+          "abierto": true,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Para ti hoy: gratis con tus claves. Vías: OpenRouter thinkingmachines/inkling:free. En OpenRouter gratis admite 1.048.576 tokens de contexto. AA lo midió con esfuerzo Xhigh. La vía gratis de OpenRouter no sirve para el router: OpenRouter solo la deja usar desde apps de su lista (403 «only available on agentic harnesses», medido el 18-10-2026)."
+        },
+        {
+          "puesto": 12,
+          "modelo": "Nemotron 3 Ultra 550B",
+          "laboratorio": "NVIDIA",
+          "puntuacion": "0,5 %",
+          "abierto": true,
+          "gratis_ahora": [
+            {
+              "via": "openrouter",
+              "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+              "limites": "20 peticiones/min y 50/día (1.000/día si has comprado 10 créditos o más). Puede registrar o usar tus prompts: no envíes claves ni secretos. Sale hoy en la lista pública de OpenRouter; no se le hizo llamada de prueba.",
+              "verificado": "probado-18-10"
+            },
+            {
+              "via": "ollama-cloud",
+              "id": "nemotron-3-ultra",
+              "limites": "Plan gratis: cupo mensual sin cifra publicada, 1 petición a la vez. Puede registrar tus prompts: no envíes secretos. Probado el 18-10: responde.",
+              "verificado": "probado-18-10"
+            }
+          ],
+          "en_catalogo": "nemotron-ultra-ollama",
+          "notas": "Para ti hoy: gratis con tus claves. Vías: OpenRouter nvidia/nemotron-3-ultra-550b-a55b:free · Ollama Cloud nemotron-3-ultra. También gratis dentro de opencode (nemotron-3-ultra-free). En OpenRouter gratis admite hasta 1.000.000 tokens de contexto."
+        }
+      ]
+    },
+    {
+      "id": "herramientas",
+      "titulo": "Llamar bien a herramientas y funciones (lo que Claude Code necesita)",
+      "para_que_sirve": "Para saber qué modelo usa bien las herramientas (leer archivos, buscar, llamar a programas) sin equivocarse de nombre ni de datos, que es lo que Claude Code le pide en cada paso.",
+      "metrica": "MCP-Atlas de Scale AI, % de tareas aprobadas sobre sus 1.000 tareas (500 públicas y 500 privadas) con 36 servidores MCP reales; método de abril de 2026, máximo 100 llamadas por tarea)",
+      "fuente_url": "https://labs.scale.com/leaderboard/mcp_atlas",
+      "fecha_dato": "2026-09-17",
+      "independiente": true,
+      "ancla": "Claude Fable 5.1: 87,2 %; Claude Opus 5 (xhigh): 85,8 %. Opus 5.5 no aparece en esta tabla.",
+      "criterio": "Son los 12 primeros que no son de Anthropic, sin recortes. Fecha: el texto de la página dice 'Updated April 8, 2026', pero cada fila de la tabla trae su fecha de alta y las más nuevas (Qwen3.8 2.4T, GLM-5.3 y Nemotron 3 Ultra) son del 17-09-2026; tabla leída el 18-10-2026. Justo debajo del 12.º: GPT-5.5 75,3 % (de pago). Nemotron 3 Ultra, gratis con tus claves, saca 63,1 % (puesto 26 de la tabla completa). Scale mide por su cuenta, pero Meta invirtió fuerte en Scale AI en 2025 (dato de prensa, no comprobado en este trabajo) y el primero de la lista es de Meta. Otras pruebas de herramientas (BFCL, tau2-bench) están paradas o ya no miden los modelos de 2026.",
+      "filas": [
+        {
+          "puesto": 1,
+          "modelo": "Muse Spark 1.1",
+          "laboratorio": "Meta",
+          "puntuacion": "88,1 %",
+          "abierto": false,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Para ti hoy: solo de pago (tu clave de OpenRouter sirve si cargas saldo). Precio en OpenRouter: 1,25 / 4,25 USD por millón de tokens (entrada / salida)."
+        },
+        {
+          "puesto": 2,
+          "modelo": "Qwen3.8 2.4T A95B",
+          "laboratorio": "Alibaba",
+          "puntuacion": "84,5 %",
+          "abierto": true,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Para ti hoy: solo de pago (tu clave de OpenRouter sirve si cargas saldo). Precio en OpenRouter: 2 / 6 USD por millón de tokens (entrada / salida). Es de la familia Qwen, que nombraste. Pesos abiertos."
+        },
+        {
+          "puesto": 3,
+          "modelo": "GLM-5.3",
+          "laboratorio": "Z.ai",
+          "puntuacion": "84,2 %",
+          "abierto": true,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Para ti hoy: solo de pago (tu clave de OpenRouter sirve si cargas saldo). Precio en OpenRouter: 0,079 / 1,4 USD por millón de tokens (entrada / salida). Es de la familia GLM, que nombraste. En Ollama Cloud gratis da 402. Su hermano GLM-5.3-Flash es gratis dentro de opencode."
+        },
+        {
+          "puesto": 4,
+          "modelo": "Gemini 3.5 Flash",
+          "laboratorio": "Google",
+          "puntuacion": "83,6 %",
+          "abierto": false,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Para ti hoy: solo de pago (tu clave de OpenRouter sirve si cargas saldo). Precio en OpenRouter: 1,5 / 9 USD por millón de tokens (entrada / salida). Es de la familia Gemini, que nombraste. La capa gratis de Google AI Studio lista otros Gemini Flash, no este; tampoco tienes clave."
+        },
+        {
+          "puesto": 5,
+          "modelo": "Kimi K3",
+          "laboratorio": "Moonshot AI",
+          "puntuacion": "82,3 %",
+          "abierto": true,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Para ti hoy: solo de pago (tu clave de OpenRouter sirve si cargas saldo). Precio en OpenRouter: 0,249 / 11,936 USD por millón de tokens (entrada / salida). Es de la familia Kimi, que nombraste. En Ollama Cloud gratis da 402. Licencia propia con límites comerciales. Scale lo midió con esfuerzo max."
+        },
+        {
+          "puesto": 6,
+          "modelo": "Muse Spark",
+          "laboratorio": "Meta",
+          "puntuacion": "82,2 %",
+          "abierto": false,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Para ti hoy: no lo puedes usar (no está en OpenRouter y no se encontró otra vía). En OpenRouter están las versiones 1.1, 1.2 y 1.3, no esta."
+        },
+        {
+          "puesto": 7,
+          "modelo": "GPT-5.6 Sol",
+          "laboratorio": "OpenAI",
+          "puntuacion": "81,8 %",
+          "abierto": false,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Para ti hoy: solo de pago (tu clave de OpenRouter sirve si cargas saldo). Precio en OpenRouter: 4 / 20 USD por millón de tokens (entrada / salida). Es de la familia GPT (ChatGPT), que nombraste."
+        },
+        {
+          "puesto": 8,
+          "modelo": "Inkling Small",
+          "laboratorio": "Thinking Machines",
+          "puntuacion": "79,2 %",
+          "abierto": true,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Para ti hoy: gratis con tus claves. Vías: OpenRouter thinkingmachines/inkling-small:free. En OpenRouter gratis admite 1.048.576 tokens de contexto. La vía gratis de OpenRouter no sirve para el router: OpenRouter solo la deja usar desde apps de su lista (403 «only available on agentic harnesses», medido el 18-10-2026)."
+        },
+        {
+          "puesto": 9,
+          "modelo": "Gemini 3.1 Pro Preview",
+          "laboratorio": "Google",
+          "puntuacion": "78,2 %",
+          "abierto": false,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Para ti hoy: solo de pago (tu clave de OpenRouter sirve si cargas saldo). Precio en OpenRouter: 2 / 12 USD por millón de tokens (entrada / salida). Es de la familia Gemini, que nombraste."
+        },
+        {
+          "puesto": 10,
+          "modelo": "GLM-5.2",
+          "laboratorio": "Z.ai",
+          "puntuacion": "77,8 %",
+          "abierto": true,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Para ti hoy: solo de pago (tu clave de OpenRouter sirve si cargas saldo). Precio en OpenRouter: 0,62 / 2,42 USD por millón de tokens (entrada / salida). Es de la familia GLM, que nombraste. En Ollama Cloud gratis da 402."
+        },
+        {
+          "puesto": 11,
+          "modelo": "Inkling",
+          "laboratorio": "Thinking Machines",
+          "puntuacion": "76,0 %",
+          "abierto": true,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Para ti hoy: gratis con tus claves. Vías: OpenRouter thinkingmachines/inkling:free. En OpenRouter gratis admite 1.048.576 tokens de contexto. Scale lo midió con esfuerzo xHigh; en OpenRouter gratis no se sabe con cuál responde. La vía gratis de OpenRouter no sirve para el router: OpenRouter solo la deja usar desde apps de su lista (403 «only available on agentic harnesses», medido el 18-10-2026)."
+        },
+        {
+          "puesto": 12,
+          "modelo": "GLM-5.1",
+          "laboratorio": "Z.ai",
+          "puntuacion": "75,6 %",
+          "abierto": true,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Para ti hoy: solo de pago (tu clave de OpenRouter sirve si cargas saldo). Precio en OpenRouter: 0,966 / 3,036 USD por millón de tokens (entrada / salida). Es de la familia GLM, que nombraste; versión anterior a GLM-5.2 y GLM-5.3, que salen más arriba. En la tabla de Scale figura como glm-5p1. Pesos abiertos (licencia MIT según LMArena)."
+        }
+      ]
+    },
+    {
+      "id": "razonamiento",
+      "titulo": "Razonar y ciencia difícil",
+      "para_que_sirve": "Para preguntas difíciles de ciencia, matemáticas o lógica, donde el modelo tiene que pensar varios pasos antes de responder.",
+      "metrica": "Humanity's Last Exam (HLE), % de aciertos, medido por Artificial Analysis (mejor nivel de esfuerzo de cada modelo)",
+      "fuente_url": "https://artificialanalysis.ai/leaderboards/models",
+      "fecha_dato": "2026-10-18",
+      "independiente": true,
+      "ancla": "Claude Opus 5.5 (Max): 61,4 %, el mejor de toda la tabla.",
+      "criterio": "Lista recortada: los mejores como referencia, los mejores abiertos de pago, los gratis dentro de opencode o Codex y los gratis con tus claves. Se eligió HLE y no GPQA Diamond porque GPQA ya está casi lleno (el primero saca 96,3 %) y Opus 5.5 no tiene nota en GPQA. Fuera de la lista, de pago: Muse Wonder Full 53,6 %, GPT-6.1 Sol 52,9 % y Muse Wonder 50,1 % (los tres, por encima del 3.º de esta lista), Muse Spark 1.3 48,7 %, Gemini 3.8 Flash 47,8 %, Gemini 3.1 Pro Preview 47,0 %, Step 5 Preview 46,5 % (abierto), Muse Spark Open 43,9 %, Grok 4.7 43,1 %, Qwen3.8 Max 43,1 %, GPT-5.6 Terra 42,9 %, GLM-5.3 42,3 %, DeepSeek V4 Pro 41,0 %; gratis: Gemma 4 31B 23,6 %, gpt-oss 120B 19,6 %.",
+      "filas": [
+        {
+          "puesto": 1,
+          "modelo": "Gemini 4 Argon",
+          "laboratorio": "Google",
+          "puntuacion": "57,1 %",
+          "abierto": false,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Para ti hoy: solo de pago (tu clave de OpenRouter sirve si cargas saldo). Precio en OpenRouter: 2 / 10 USD por millón de tokens (entrada / salida). Es de la familia Gemini, que nombraste. La cuota gratis de Antigravity CLI no está verificada y no tienes clave de Google. AA lo midió con esfuerzo High."
+        },
+        {
+          "puesto": 2,
+          "modelo": "GPT-6 Astra",
+          "laboratorio": "OpenAI",
+          "puntuacion": "54,7 %",
+          "abierto": false,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Para ti hoy: solo de pago (tu clave de OpenRouter sirve si cargas saldo). Precio en OpenRouter: 10 / 50 USD por millón de tokens (entrada / salida). Es de la familia GPT (ChatGPT), que nombraste. La vía gratis de Codex que se encontró es para GPT-6 Luna, no para este. AA lo midió con esfuerzo Max."
+        },
+        {
+          "puesto": 3,
+          "modelo": "MiMo-V2.6-Pro",
+          "laboratorio": "Xiaomi",
+          "puntuacion": "49,4 %",
+          "abierto": true,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Para ti hoy: solo de pago (tu clave de OpenRouter sirve si cargas saldo). Precio en OpenRouter: 0,435 / 0,87 USD por millón de tokens (entrada / salida). Pesos abiertos; licencia no confirmada."
+        },
+        {
+          "puesto": 4,
+          "modelo": "Kimi K3",
+          "laboratorio": "Moonshot AI",
+          "puntuacion": "46,9 %",
+          "abierto": true,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Para ti hoy: solo de pago (tu clave de OpenRouter sirve si cargas saldo). Precio en OpenRouter: 0,249 / 11,936 USD por millón de tokens (entrada / salida). Es de la familia Kimi, que nombraste. En Ollama Cloud gratis da 402. Licencia propia con límites comerciales. AA lo midió con esfuerzo Max."
+        },
+        {
+          "puesto": 5,
+          "modelo": "GLM-5.3-Flash",
+          "laboratorio": "Z.ai",
+          "puntuacion": "39,9 %",
+          "abierto": true,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Para ti hoy: gratis solo dentro de la app opencode, que ya tienes; por API, de pago. Id en opencode: glm-5.3-flash-free (el router no puede usarlo). Precio en OpenRouter: 0,048 / 0,2 USD por millón de tokens (entrada / salida). Es de la familia GLM, que nombraste. En Ollama Cloud gratis da 402 (de pago)."
+        },
+        {
+          "puesto": 6,
+          "modelo": "DeepSeek V4.1 Flash",
+          "laboratorio": "DeepSeek",
+          "puntuacion": "39,2 %",
+          "abierto": true,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Para ti hoy: gratis solo dentro de la app opencode, que ya tienes; por API, de pago. Id en opencode: deepseek-v4.1-flash-free (el router no puede usarlo). Precio en OpenRouter: 0,06 / 0,12 USD por millón de tokens (entrada / salida). Es de la familia DeepSeek, que nombraste. En Ollama Cloud gratis da 402 (de pago). AA lo midió con esfuerzo Max."
+        },
+        {
+          "puesto": 7,
+          "modelo": "GPT-6 Luna",
+          "laboratorio": "OpenAI",
+          "puntuacion": "38,5 %",
+          "abierto": false,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Para ti hoy: gratis solo dentro de la app Codex con tu ChatGPT Free; por API, de pago. Sin clave de API, así que el router no puede usarlo; según la doc está 'sujeto a despliegue' y no hay cifras de uso. Precio en OpenRouter: 0,1 / 0,5 USD por millón de tokens (entrada / salida). Es de la familia GPT (ChatGPT), que nombraste. No se sabe qué nivel de esfuerzo da Codex Free; con esfuerzo Low su índice de AA baja a 21,5. AA lo midió con esfuerzo Max."
+        },
+        {
+          "puesto": 8,
+          "modelo": "Beam 1.0",
+          "laboratorio": "Reflection AI",
+          "puntuacion": "34,7 %",
+          "abierto": true,
+          "gratis_ahora": [
+            {
+              "via": "ollama-cloud",
+              "id": "beam",
+              "limites": "Plan gratis: cupo mensual sin cifra publicada, 1 petición a la vez. Puede registrar tus prompts: no envíes secretos. Probado el 18-10: responde.",
+              "verificado": "probado-18-10"
+            }
+          ],
+          "en_catalogo": "beam-ollama",
+          "notas": "Para ti hoy: gratis con tus claves. Vías: Ollama Cloud beam. Se da por hecho que el 'beam' de Ollama Cloud es este Beam 1.0 (SUPUESTO: Ollama no publica la versión)."
+        },
+        {
+          "puesto": 9,
+          "modelo": "Inkling Small",
+          "laboratorio": "Thinking Machines",
+          "puntuacion": "33,3 %",
+          "abierto": true,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Para ti hoy: gratis con tus claves. Vías: OpenRouter thinkingmachines/inkling-small:free. En OpenRouter gratis admite 1.048.576 tokens de contexto. La vía gratis de OpenRouter no sirve para el router: OpenRouter solo la deja usar desde apps de su lista (403 «only available on agentic harnesses», medido el 18-10-2026)."
+        },
+        {
+          "puesto": 10,
+          "modelo": "Inkling",
+          "laboratorio": "Thinking Machines",
+          "puntuacion": "31,9 %",
+          "abierto": true,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Para ti hoy: gratis con tus claves. Vías: OpenRouter thinkingmachines/inkling:free. En OpenRouter gratis admite 1.048.576 tokens de contexto. AA lo midió con esfuerzo Xhigh. La vía gratis de OpenRouter no sirve para el router: OpenRouter solo la deja usar desde apps de su lista (403 «only available on agentic harnesses», medido el 18-10-2026)."
+        },
+        {
+          "puesto": 11,
+          "modelo": "Nemotron 3.5 Super VL",
+          "laboratorio": "NVIDIA",
+          "puntuacion": "30,7 %",
+          "abierto": true,
+          "gratis_ahora": [
+            {
+              "via": "openrouter",
+              "id": "nvidia/nemotron-3.5-super-vl:free",
+              "limites": "20 peticiones/min y 50/día (1.000/día si has comprado 10 créditos o más). Puede registrar o usar tus prompts: no envíes claves ni secretos. Sale hoy en la lista pública de OpenRouter; no se le hizo llamada de prueba.",
+              "verificado": "probado-18-10"
+            }
+          ],
+          "en_catalogo": "nemotron-super-vl",
+          "notas": "Para ti hoy: gratis con tus claves. Vías: OpenRouter nvidia/nemotron-3.5-super-vl:free. Ve imágenes. En OpenRouter gratis admite 1.000.000 tokens de contexto."
+        },
+        {
+          "puesto": 12,
+          "modelo": "Nemotron 3 Ultra 550B",
+          "laboratorio": "NVIDIA",
+          "puntuacion": "28,4 %",
+          "abierto": true,
+          "gratis_ahora": [
+            {
+              "via": "openrouter",
+              "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+              "limites": "20 peticiones/min y 50/día (1.000/día si has comprado 10 créditos o más). Puede registrar o usar tus prompts: no envíes claves ni secretos. Sale hoy en la lista pública de OpenRouter; no se le hizo llamada de prueba.",
+              "verificado": "probado-18-10"
+            },
+            {
+              "via": "ollama-cloud",
+              "id": "nemotron-3-ultra",
+              "limites": "Plan gratis: cupo mensual sin cifra publicada, 1 petición a la vez. Puede registrar tus prompts: no envíes secretos. Probado el 18-10: responde.",
+              "verificado": "probado-18-10"
+            }
+          ],
+          "en_catalogo": "nemotron-ultra-ollama",
+          "notas": "Para ti hoy: gratis con tus claves. Vías: OpenRouter nvidia/nemotron-3-ultra-550b-a55b:free · Ollama Cloud nemotron-3-ultra. También gratis dentro de opencode (nemotron-3-ultra-free). En OpenRouter gratis admite hasta 1.000.000 tokens de contexto."
+        }
+      ]
+    },
+    {
+      "id": "conocimiento-general",
+      "titulo": "Inteligencia general",
+      "para_que_sirve": "La nota media para elegir un modelo para todo cuando no sabes qué tarea viene: junta razonamiento, conocimiento, programación y uso de herramientas en un solo número de 0 a 100.",
+      "metrica": "Artificial Analysis Intelligence Index (índice compuesto de 0 a 100 hecho con varias pruebas de AA; versión vigente el 18-10-2026)",
+      "fuente_url": "https://artificialanalysis.ai/leaderboards/models",
+      "fecha_dato": "2026-10-18",
+      "independiente": true,
+      "ancla": "Claude Opus 5.5 (Max): 57,6 puntos, el mejor de toda la tabla.",
+      "criterio": "Lista centrada en lo que puedes usar gratis, con los dos mejores como referencia (los 12 mejores están en la lista 'clase-opus'). No entran notas que AA marca como estimadas. Fuera de la lista: Gemini 4 Argon 52,6 puntos (de pago); MiMo-V2.6-Flash 37,9 puntos (gratis solo en opencode); Gemini 3.8 Flash 40,9 puntos (gratis con clave de Google que no tienes); gratis con tus claves: Nemotron 3.5 Lightning 12,9 puntos, gpt-oss 20B 9,0 puntos, North Mini Code 9,9 puntos; Gemma 4 26B 16,7 puntos es estimada por AA. Mistral (mejor: Mistral Large 4 Preview 38,4 puntos) y Llama (mejor: Llama 4 Maverick 9,3 puntos) quedan lejos.",
+      "filas": [
+        {
+          "puesto": 1,
+          "modelo": "Muse Wonder Full",
+          "laboratorio": "Meta",
+          "puntuacion": "55,8 puntos",
+          "abierto": false,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Para ti hoy: no lo puedes usar (no está en OpenRouter y no se encontró otra vía). En OpenRouter solo está 'Muse Wonder' (sin Full), de pago. AA lo midió con esfuerzo Max."
+        },
+        {
+          "puesto": 2,
+          "modelo": "GPT-6 Astra",
+          "laboratorio": "OpenAI",
+          "puntuacion": "52,7 puntos",
+          "abierto": false,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Para ti hoy: solo de pago (tu clave de OpenRouter sirve si cargas saldo). Precio en OpenRouter: 10 / 50 USD por millón de tokens (entrada / salida). Es de la familia GPT (ChatGPT), que nombraste. La vía gratis de Codex que se encontró es para GPT-6 Luna, no para este. AA lo midió con esfuerzo Max."
+        },
+        {
+          "puesto": 3,
+          "modelo": "GLM-5.3-Flash",
+          "laboratorio": "Z.ai",
+          "puntuacion": "41,8 puntos",
+          "abierto": true,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Para ti hoy: gratis solo dentro de la app opencode, que ya tienes; por API, de pago. Id en opencode: glm-5.3-flash-free (el router no puede usarlo). Precio en OpenRouter: 0,048 / 0,2 USD por millón de tokens (entrada / salida). Es de la familia GLM, que nombraste. En Ollama Cloud gratis da 402 (de pago)."
+        },
+        {
+          "puesto": 4,
+          "modelo": "DeepSeek V4.1 Flash",
+          "laboratorio": "DeepSeek",
+          "puntuacion": "39,5 puntos",
+          "abierto": true,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Para ti hoy: gratis solo dentro de la app opencode, que ya tienes; por API, de pago. Id en opencode: deepseek-v4.1-flash-free (el router no puede usarlo). Precio en OpenRouter: 0,06 / 0,12 USD por millón de tokens (entrada / salida). Es de la familia DeepSeek, que nombraste. En Ollama Cloud gratis da 402 (de pago). AA lo midió con esfuerzo Max."
+        },
+        {
+          "puesto": 5,
+          "modelo": "GPT-6 Luna",
+          "laboratorio": "OpenAI",
+          "puntuacion": "38,1 puntos",
+          "abierto": false,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Para ti hoy: gratis solo dentro de la app Codex con tu ChatGPT Free; por API, de pago. Sin clave de API, así que el router no puede usarlo; según la doc está 'sujeto a despliegue' y no hay cifras de uso. Precio en OpenRouter: 0,1 / 0,5 USD por millón de tokens (entrada / salida). Es de la familia GPT (ChatGPT), que nombraste. No se sabe qué nivel de esfuerzo da Codex Free; con esfuerzo Low su índice de AA baja a 21,5. AA lo midió con esfuerzo Max."
+        },
+        {
+          "puesto": 6,
+          "modelo": "Beam 1.0",
+          "laboratorio": "Reflection AI",
+          "puntuacion": "30,3 puntos",
+          "abierto": true,
+          "gratis_ahora": [
+            {
+              "via": "ollama-cloud",
+              "id": "beam",
+              "limites": "Plan gratis: cupo mensual sin cifra publicada, 1 petición a la vez. Puede registrar tus prompts: no envíes secretos. Probado el 18-10: responde.",
+              "verificado": "probado-18-10"
+            }
+          ],
+          "en_catalogo": "beam-ollama",
+          "notas": "Para ti hoy: gratis con tus claves. Vías: Ollama Cloud beam. Se da por hecho que el 'beam' de Ollama Cloud es este Beam 1.0 (SUPUESTO: Ollama no publica la versión)."
+        },
+        {
+          "puesto": 7,
+          "modelo": "Nemotron 3.5 Super VL",
+          "laboratorio": "NVIDIA",
+          "puntuacion": "26,5 puntos",
+          "abierto": true,
+          "gratis_ahora": [
+            {
+              "via": "openrouter",
+              "id": "nvidia/nemotron-3.5-super-vl:free",
+              "limites": "20 peticiones/min y 50/día (1.000/día si has comprado 10 créditos o más). Puede registrar o usar tus prompts: no envíes claves ni secretos. Sale hoy en la lista pública de OpenRouter; no se le hizo llamada de prueba.",
+              "verificado": "probado-18-10"
+            }
+          ],
+          "en_catalogo": "nemotron-super-vl",
+          "notas": "Para ti hoy: gratis con tus claves. Vías: OpenRouter nvidia/nemotron-3.5-super-vl:free. Ve imágenes. En OpenRouter gratis admite 1.000.000 tokens de contexto."
+        },
+        {
+          "puesto": 8,
+          "modelo": "Inkling Small",
+          "laboratorio": "Thinking Machines",
+          "puntuacion": "25,7 puntos",
+          "abierto": true,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Para ti hoy: gratis con tus claves. Vías: OpenRouter thinkingmachines/inkling-small:free. En OpenRouter gratis admite 1.048.576 tokens de contexto. La vía gratis de OpenRouter no sirve para el router: OpenRouter solo la deja usar desde apps de su lista (403 «only available on agentic harnesses», medido el 18-10-2026)."
+        },
+        {
+          "puesto": 9,
+          "modelo": "Inkling",
+          "laboratorio": "Thinking Machines",
+          "puntuacion": "25,0 puntos",
+          "abierto": true,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Para ti hoy: gratis con tus claves. Vías: OpenRouter thinkingmachines/inkling:free. En OpenRouter gratis admite 1.048.576 tokens de contexto. AA lo midió con esfuerzo Xhigh. La vía gratis de OpenRouter no sirve para el router: OpenRouter solo la deja usar desde apps de su lista (403 «only available on agentic harnesses», medido el 18-10-2026)."
+        },
+        {
+          "puesto": 10,
+          "modelo": "Nemotron 3 Ultra 550B",
+          "laboratorio": "NVIDIA",
+          "puntuacion": "22,9 puntos",
+          "abierto": true,
+          "gratis_ahora": [
+            {
+              "via": "openrouter",
+              "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+              "limites": "20 peticiones/min y 50/día (1.000/día si has comprado 10 créditos o más). Puede registrar o usar tus prompts: no envíes claves ni secretos. Sale hoy en la lista pública de OpenRouter; no se le hizo llamada de prueba.",
+              "verificado": "probado-18-10"
+            },
+            {
+              "via": "ollama-cloud",
+              "id": "nemotron-3-ultra",
+              "limites": "Plan gratis: cupo mensual sin cifra publicada, 1 petición a la vez. Puede registrar tus prompts: no envíes secretos. Probado el 18-10: responde.",
+              "verificado": "probado-18-10"
+            }
+          ],
+          "en_catalogo": "nemotron-ultra-ollama",
+          "notas": "Para ti hoy: gratis con tus claves. Vías: OpenRouter nvidia/nemotron-3-ultra-550b-a55b:free · Ollama Cloud nemotron-3-ultra. También gratis dentro de opencode (nemotron-3-ultra-free). En OpenRouter gratis admite hasta 1.000.000 tokens de contexto."
+        },
+        {
+          "puesto": 11,
+          "modelo": "Gemma 4 31B",
+          "laboratorio": "Google",
+          "puntuacion": "14,7 puntos",
+          "abierto": true,
+          "gratis_ahora": [
+            {
+              "via": "openrouter",
+              "id": "google/gemma-4-31b-it:free",
+              "limites": "20 peticiones/min y 50/día (1.000/día si has comprado 10 créditos o más). Puede registrar o usar tus prompts: no envíes claves ni secretos. Probado el 18-10: dio 429 (límite pasajero del proveedor); reintenta o usa otro.",
+              "verificado": "429-18-10"
+            },
+            {
+              "via": "ollama-cloud",
+              "id": "gemma4:31b",
+              "limites": "Plan gratis: cupo mensual sin cifra publicada, 1 petición a la vez. Puede registrar tus prompts: no envíes secretos. Probado el 18-10: responde.",
+              "verificado": "probado-18-10"
+            }
+          ],
+          "en_catalogo": "gemma4-31b-ollama",
+          "notas": "Para ti hoy: gratis con tus claves. Vías: OpenRouter google/gemma-4-31b-it:free · Ollama Cloud gemma4:31b. Es de Google pero no es Gemini: es su modelo abierto pequeño."
+        },
+        {
+          "puesto": 12,
+          "modelo": "gpt-oss 120B",
+          "laboratorio": "OpenAI",
+          "puntuacion": "11,6 puntos",
+          "abierto": true,
+          "gratis_ahora": [
+            {
+              "via": "ollama-cloud",
+              "id": "gpt-oss:120b",
+              "limites": "Plan gratis: cupo mensual sin cifra publicada, 1 petición a la vez. Puede registrar tus prompts: no envíes secretos. Probado el 18-10: responde.",
+              "verificado": "probado-18-10"
+            }
+          ],
+          "en_catalogo": "gpt-oss-120b-ollama",
+          "notas": "Para ti hoy: gratis con tus claves. Vías: Ollama Cloud gpt-oss:120b. Es de la familia GPT (ChatGPT), que nombraste. Es el modelo abierto de OpenAI, no el ChatGPT de la web. AA lo midió con esfuerzo High."
+        }
+      ]
+    },
+    {
+      "id": "contexto-largo",
+      "titulo": "Contexto largo: no perder el hilo con documentos enormes",
+      "para_que_sirve": "Para cuando le pasas al modelo muchos archivos o documentos largos y necesitas que encuentre y junte datos repartidos por todo el texto.",
+      "metrica": "AA-LCR (Long Context Reasoning) de Artificial Analysis, % de aciertos en preguntas que obligan a cruzar datos de varios documentos largos (mejor nivel de esfuerzo de cada modelo)",
+      "fuente_url": "https://artificialanalysis.ai/leaderboards/models",
+      "fecha_dato": "2026-10-18",
+      "independiente": true,
+      "ancla": "Claude Fable 5.1 (Max): 85,3 %; Claude Opus 5.5 (Max): 84,7 %.",
+      "criterio": "Lista recortada: los tres mejores, los de las familias que nombraste, los gratis dentro de opencode o Codex y los gratis con tus claves. No se usa el tamaño de ventana declarado porque no mide calidad (Llama 4 Scout declara 10 millones de tokens y saca 27,7 % aquí). Fuera de la lista: GPT-6.1 Sol 84,0 % (de pago); gratis: Nemotron 3.5 Super VL 69,0 %, Nemotron 3.5 Lightning 60,3 %, gpt-oss 120B 52,0 %.",
+      "filas": [
+        {
+          "puesto": 1,
+          "modelo": "Kimi K3",
+          "laboratorio": "Moonshot AI",
+          "puntuacion": "88,7 %",
+          "abierto": true,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Para ti hoy: solo de pago (tu clave de OpenRouter sirve si cargas saldo). Precio en OpenRouter: 0,249 / 11,936 USD por millón de tokens (entrada / salida). Es de la familia Kimi, que nombraste. En Ollama Cloud gratis da 402. Licencia propia con límites comerciales. AA lo midió con esfuerzo Max."
+        },
+        {
+          "puesto": 2,
+          "modelo": "Step 5 Preview",
+          "laboratorio": "StepFun",
+          "puntuacion": "88,3 %",
+          "abierto": true,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Para ti hoy: solo de pago (tu clave de OpenRouter sirve si cargas saldo). Precio en OpenRouter: 1 / 2,7 USD por millón de tokens (entrada / salida)."
+        },
+        {
+          "puesto": 3,
+          "modelo": "MiMo-V2.6-Pro",
+          "laboratorio": "Xiaomi",
+          "puntuacion": "86,3 %",
+          "abierto": true,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Para ti hoy: solo de pago (tu clave de OpenRouter sirve si cargas saldo). Precio en OpenRouter: 0,435 / 0,87 USD por millón de tokens (entrada / salida). Pesos abiertos; licencia no confirmada."
+        },
+        {
+          "puesto": 4,
+          "modelo": "Gemini 3.8 Flash",
+          "laboratorio": "Google",
+          "puntuacion": "84,0 %",
+          "abierto": false,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Para ti hoy: gratis solo con una clave de Google AI Studio, que no tienes; si no, de pago. Límite gratis reportado por un usuario: 20 peticiones/día; Google usa lo que envías para mejorar sus productos. Precio en OpenRouter: 0,825 / 4,125 USD por millón de tokens (entrada / salida). Es de la familia Gemini, que nombraste. AA lo midió con esfuerzo Medium."
+        },
+        {
+          "puesto": 5,
+          "modelo": "DeepSeek V4.1 Flash",
+          "laboratorio": "DeepSeek",
+          "puntuacion": "84,0 %",
+          "abierto": true,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Para ti hoy: gratis solo dentro de la app opencode, que ya tienes; por API, de pago. Id en opencode: deepseek-v4.1-flash-free (el router no puede usarlo). Precio en OpenRouter: 0,06 / 0,12 USD por millón de tokens (entrada / salida). Es de la familia DeepSeek, que nombraste. En Ollama Cloud gratis da 402 (de pago). AA lo midió con esfuerzo Max."
+        },
+        {
+          "puesto": 6,
+          "modelo": "GPT-6 Luna",
+          "laboratorio": "OpenAI",
+          "puntuacion": "83,3 %",
+          "abierto": false,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Para ti hoy: gratis solo dentro de la app Codex con tu ChatGPT Free; por API, de pago. Sin clave de API, así que el router no puede usarlo; según la doc está 'sujeto a despliegue' y no hay cifras de uso. Precio en OpenRouter: 0,1 / 0,5 USD por millón de tokens (entrada / salida). Es de la familia GPT (ChatGPT), que nombraste. No se sabe qué nivel de esfuerzo da Codex Free; con esfuerzo Low su índice de AA baja a 21,5. AA lo midió con esfuerzo Max."
+        },
+        {
+          "puesto": 7,
+          "modelo": "GLM-5.3-Flash",
+          "laboratorio": "Z.ai",
+          "puntuacion": "80,0 %",
+          "abierto": true,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Para ti hoy: gratis solo dentro de la app opencode, que ya tienes; por API, de pago. Id en opencode: glm-5.3-flash-free (el router no puede usarlo). Precio en OpenRouter: 0,048 / 0,2 USD por millón de tokens (entrada / salida). Es de la familia GLM, que nombraste. En Ollama Cloud gratis da 402 (de pago)."
+        },
+        {
+          "puesto": 8,
+          "modelo": "Nemotron 3 Ultra 550B",
+          "laboratorio": "NVIDIA",
+          "puntuacion": "79,3 %",
+          "abierto": true,
+          "gratis_ahora": [
+            {
+              "via": "openrouter",
+              "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+              "limites": "20 peticiones/min y 50/día (1.000/día si has comprado 10 créditos o más). Puede registrar o usar tus prompts: no envíes claves ni secretos. Sale hoy en la lista pública de OpenRouter; no se le hizo llamada de prueba.",
+              "verificado": "probado-18-10"
+            },
+            {
+              "via": "ollama-cloud",
+              "id": "nemotron-3-ultra",
+              "limites": "Plan gratis: cupo mensual sin cifra publicada, 1 petición a la vez. Puede registrar tus prompts: no envíes secretos. Probado el 18-10: responde.",
+              "verificado": "probado-18-10"
+            }
+          ],
+          "en_catalogo": "nemotron-ultra-ollama",
+          "notas": "Para ti hoy: gratis con tus claves. Vías: OpenRouter nvidia/nemotron-3-ultra-550b-a55b:free · Ollama Cloud nemotron-3-ultra. También gratis dentro de opencode (nemotron-3-ultra-free). En OpenRouter gratis admite hasta 1.000.000 tokens de contexto."
+        },
+        {
+          "puesto": 9,
+          "modelo": "Beam 1.0",
+          "laboratorio": "Reflection AI",
+          "puntuacion": "78,0 %",
+          "abierto": true,
+          "gratis_ahora": [
+            {
+              "via": "ollama-cloud",
+              "id": "beam",
+              "limites": "Plan gratis: cupo mensual sin cifra publicada, 1 petición a la vez. Puede registrar tus prompts: no envíes secretos. Probado el 18-10: responde.",
+              "verificado": "probado-18-10"
+            }
+          ],
+          "en_catalogo": "beam-ollama",
+          "notas": "Para ti hoy: gratis con tus claves. Vías: Ollama Cloud beam. Se da por hecho que el 'beam' de Ollama Cloud es este Beam 1.0 (SUPUESTO: Ollama no publica la versión)."
+        },
+        {
+          "puesto": 10,
+          "modelo": "Inkling",
+          "laboratorio": "Thinking Machines",
+          "puntuacion": "77,3 %",
+          "abierto": true,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Para ti hoy: gratis con tus claves. Vías: OpenRouter thinkingmachines/inkling:free. En OpenRouter gratis admite 1.048.576 tokens de contexto. AA lo midió con esfuerzo Xhigh. La vía gratis de OpenRouter no sirve para el router: OpenRouter solo la deja usar desde apps de su lista (403 «only available on agentic harnesses», medido el 18-10-2026)."
+        },
+        {
+          "puesto": 11,
+          "modelo": "Inkling Small",
+          "laboratorio": "Thinking Machines",
+          "puntuacion": "75,7 %",
+          "abierto": true,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Para ti hoy: gratis con tus claves. Vías: OpenRouter thinkingmachines/inkling-small:free. En OpenRouter gratis admite 1.048.576 tokens de contexto. La vía gratis de OpenRouter no sirve para el router: OpenRouter solo la deja usar desde apps de su lista (403 «only available on agentic harnesses», medido el 18-10-2026)."
+        },
+        {
+          "puesto": 12,
+          "modelo": "Gemma 4 31B",
+          "laboratorio": "Google",
+          "puntuacion": "69,7 %",
+          "abierto": true,
+          "gratis_ahora": [
+            {
+              "via": "openrouter",
+              "id": "google/gemma-4-31b-it:free",
+              "limites": "20 peticiones/min y 50/día (1.000/día si has comprado 10 créditos o más). Puede registrar o usar tus prompts: no envíes claves ni secretos. Probado el 18-10: dio 429 (límite pasajero del proveedor); reintenta o usa otro.",
+              "verificado": "429-18-10"
+            },
+            {
+              "via": "ollama-cloud",
+              "id": "gemma4:31b",
+              "limites": "Plan gratis: cupo mensual sin cifra publicada, 1 petición a la vez. Puede registrar tus prompts: no envíes secretos. Probado el 18-10: responde.",
+              "verificado": "probado-18-10"
+            }
+          ],
+          "en_catalogo": "gemma4-31b-ollama",
+          "notas": "Para ti hoy: gratis con tus claves. Vías: OpenRouter google/gemma-4-31b-it:free · Ollama Cloud gemma4:31b. Es de Google pero no es Gemini: es su modelo abierto pequeño."
+        }
+      ]
+    },
+    {
+      "id": "clase-opus",
+      "titulo": "Los más cercanos a Opus 5.5 que no son de Anthropic",
+      "para_que_sirve": "Para saber qué modelos de otras empresas se acercan más a Opus 5.5 y si puedes usarlos gratis, solo pagando o solo con una clave que no tienes.",
+      "metrica": "Artificial Analysis Intelligence Index (índice compuesto de 0 a 100; mejor nivel de esfuerzo de cada modelo)",
+      "fuente_url": "https://artificialanalysis.ai/leaderboards/models",
+      "fecha_dato": "2026-10-18",
+      "independiente": true,
+      "ancla": "Claude Opus 5.5 (Max): 57,6 puntos.",
+      "criterio": "Son los 12 primeros que no son de Anthropic, sin recortes (cifras del informe L10, comprobadas). Ninguno es gratis para ti hoy: 11 son de pago en OpenRouter y Muse Wonder Full no tiene vía conocida. El mejor gratis que puedes usar con tus claves es Beam 1.0 (30,3 puntos), y dentro de opencode GLM-5.3-Flash (41,8 puntos): ver la lista 'conocimiento-general'.",
+      "filas": [
+        {
+          "puesto": 1,
+          "modelo": "Muse Wonder Full",
+          "laboratorio": "Meta",
+          "puntuacion": "55,8 puntos",
+          "abierto": false,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Para ti hoy: no lo puedes usar (no está en OpenRouter y no se encontró otra vía). En OpenRouter solo está 'Muse Wonder' (sin Full), de pago. AA lo midió con esfuerzo Max."
+        },
+        {
+          "puesto": 2,
+          "modelo": "GPT-6 Astra",
+          "laboratorio": "OpenAI",
+          "puntuacion": "52,7 puntos",
+          "abierto": false,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Para ti hoy: solo de pago (tu clave de OpenRouter sirve si cargas saldo). Precio en OpenRouter: 10 / 50 USD por millón de tokens (entrada / salida). Es de la familia GPT (ChatGPT), que nombraste. La vía gratis de Codex que se encontró es para GPT-6 Luna, no para este. AA lo midió con esfuerzo Max."
+        },
+        {
+          "puesto": 3,
+          "modelo": "Gemini 4 Argon",
+          "laboratorio": "Google",
+          "puntuacion": "52,6 puntos",
+          "abierto": false,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Para ti hoy: solo de pago (tu clave de OpenRouter sirve si cargas saldo). Precio en OpenRouter: 2 / 10 USD por millón de tokens (entrada / salida). Es de la familia Gemini, que nombraste. La cuota gratis de Antigravity CLI no está verificada y no tienes clave de Google. AA lo midió con esfuerzo High."
+        },
+        {
+          "puesto": 4,
+          "modelo": "Muse Wonder",
+          "laboratorio": "Meta",
+          "puntuacion": "52,4 puntos",
+          "abierto": false,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Para ti hoy: solo de pago (tu clave de OpenRouter sirve si cargas saldo). Precio en OpenRouter: 4 / 20 USD por millón de tokens (entrada / salida). AA lo midió con esfuerzo Max."
+        },
+        {
+          "puesto": 5,
+          "modelo": "GPT-6.1 Sol",
+          "laboratorio": "OpenAI",
+          "puntuacion": "51,8 puntos",
+          "abierto": false,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Para ti hoy: solo de pago (tu clave de OpenRouter sirve si cargas saldo). Precio en OpenRouter: 2 / 10 USD por millón de tokens (entrada / salida). Es de la familia GPT (ChatGPT), que nombraste. AA lo midió con esfuerzo Max."
+        },
+        {
+          "puesto": 6,
+          "modelo": "Muse Spark 1.3",
+          "laboratorio": "Meta",
+          "puntuacion": "48,1 puntos",
+          "abierto": false,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Para ti hoy: solo de pago (tu clave de OpenRouter sirve si cargas saldo). Precio en OpenRouter: 1,25 / 4,25 USD por millón de tokens (entrada / salida). AA lo midió con esfuerzo Max."
+        },
+        {
+          "puesto": 7,
+          "modelo": "Grok 4.7",
+          "laboratorio": "xAI",
+          "puntuacion": "46,4 puntos",
+          "abierto": false,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Para ti hoy: solo de pago (tu clave de OpenRouter sirve si cargas saldo). Precio en OpenRouter: 2 / 6 USD por millón de tokens (entrada / salida). Es de la familia Grok, que nombraste. AA lo midió con esfuerzo Xhigh."
+        },
+        {
+          "puesto": 8,
+          "modelo": "MiMo-V2.6-Pro",
+          "laboratorio": "Xiaomi",
+          "puntuacion": "46,3 puntos",
+          "abierto": true,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Para ti hoy: solo de pago (tu clave de OpenRouter sirve si cargas saldo). Precio en OpenRouter: 0,435 / 0,87 USD por millón de tokens (entrada / salida). Pesos abiertos; licencia no confirmada."
+        },
+        {
+          "puesto": 9,
+          "modelo": "Qwen3.8 Max",
+          "laboratorio": "Alibaba",
+          "puntuacion": "45,4 puntos",
+          "abierto": false,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Para ti hoy: solo de pago (tu clave de OpenRouter sirve si cargas saldo). Precio en OpenRouter: 2 / 6 USD por millón de tokens (entrada / salida). Es de la familia Qwen, que nombraste."
+        },
+        {
+          "puesto": 10,
+          "modelo": "GLM-5.3",
+          "laboratorio": "Z.ai",
+          "puntuacion": "44,8 puntos",
+          "abierto": true,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Para ti hoy: solo de pago (tu clave de OpenRouter sirve si cargas saldo). Precio en OpenRouter: 0,079 / 1,4 USD por millón de tokens (entrada / salida). Es de la familia GLM, que nombraste. En Ollama Cloud gratis da 402. Su hermano GLM-5.3-Flash es gratis dentro de opencode. AA lo midió con esfuerzo Max."
+        },
+        {
+          "puesto": 11,
+          "modelo": "Step 5 Preview",
+          "laboratorio": "StepFun",
+          "puntuacion": "43,7 puntos",
+          "abierto": true,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Para ti hoy: solo de pago (tu clave de OpenRouter sirve si cargas saldo). Precio en OpenRouter: 1 / 2,7 USD por millón de tokens (entrada / salida)."
+        },
+        {
+          "puesto": 12,
+          "modelo": "Kimi K3",
+          "laboratorio": "Moonshot AI",
+          "puntuacion": "43,6 puntos",
+          "abierto": true,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Para ti hoy: solo de pago (tu clave de OpenRouter sirve si cargas saldo). Precio en OpenRouter: 0,249 / 11,936 USD por millón de tokens (entrada / salida). Es de la familia Kimi, que nombraste. En Ollama Cloud gratis da 402. Licencia propia con límites comerciales. AA lo midió con esfuerzo Max."
+        }
+      ]
+    },
+    {
+      "id": "espanol",
+      "titulo": "Español y otros idiomas",
+      "para_que_sirve": "Para elegir qué modelo escribe y entiende mejor el español, según los votos de personas que comparan dos respuestas sin saber de quién son.",
+      "metrica": "LMArena (texto), categoría «spanish»: puntuación Elo (Bradley-Terry) sin control de estilo, archivo oficial text/latest publicado el 2026-10-15",
+      "fuente_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/tree/main/text",
+      "fecha_dato": "2026-10-15",
+      "independiente": true,
+      "ancla": "Claude Fable 5.1 (Max) 1520,5 es el 1.º de toda la tabla; Claude Opus 5.5 (High) 1519,0 es el 3.º.",
+      "notas": "Selección, no la tabla entera: los 3 mejores que no son de Anthropic, los mejores de pesos abiertos de las familias que pediste y los mejores gratis que ya puedes usar. Entre una fila y otra puede haber modelos que no salen aquí; cada fila dice su puesto real en la tabla completa (contando a Anthropic). Las cifras de Nemotron 3 Ultra, Inkling, Gemma 4 31B, Inkling Small, Gemma 4 26B, Nemotron 3 Super y gpt-oss-120b se leyeron el 18-10 del mismo archivo oficial (no venían en el informe L11). Con control de estilo (la vista por defecto de la web) el orden cambia algo: GLM-5.2 Max y Kimi K3 empatan a 1478,4 (verificación L11). Otras familias que nombraste, ninguna gratis para ti hoy: GPT-5.6 Terra xhigh 1449,9 (puesto 60) y GPT-6 Astra max 1422,6 (puesto 108); Grok 4.5 1451,3 (puesto 57); Mistral Large 4 1443,1 (puesto 76); Llama 4 Maverick 1293,1 (puesto 217). Gemini 3.8 Flash (1485,7, puesto 14) es gratis en Google AI Studio si sacas una clave de Google. Lo gratis de OpenRouter y de Ollama Cloud puede guardar o usar para entrenar lo que escribes: no pegues claves, contraseñas ni código con secretos.",
+      "filas": [
+        {
+          "puesto": 1,
+          "modelo": "Gemini 4 Argon (High)",
+          "laboratorio": "Google",
+          "puntuacion": "1504,4 puntos Elo",
+          "abierto": false,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Familia Gemini. Solo de pago por API: no hay vía gratis en tu mapa. Puesto real 6. Ojo: solo 225 votos (margen 1466-1543), su puesto es poco seguro."
+        },
+        {
+          "puesto": 2,
+          "modelo": "Muse Spark 1.3 (Max)",
+          "laboratorio": "Meta",
+          "puntuacion": "1495,5 puntos Elo",
+          "abierto": false,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "De Meta, la empresa de Llama, pero no es Llama. De pago. Puesto real 9; 554 votos."
+        },
+        {
+          "puesto": 3,
+          "modelo": "Qwen3.8 Max",
+          "laboratorio": "Alibaba",
+          "puntuacion": "1491,7 puntos Elo",
+          "abierto": false,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Familia Qwen. Cerrado y de pago. Puesto real 11. Los Qwen gratis que existen (Qwen 3.8 27B en Groq o Cerebras, Qwen 3.8 Flash en Alibaba) piden claves que no tienes."
+        },
+        {
+          "puesto": 4,
+          "modelo": "GLM-5.2 Max",
+          "laboratorio": "Z.ai",
+          "puntuacion": "1477,7 puntos Elo",
+          "abierto": true,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Familia GLM, pesos abiertos (MIT). De pago: en Ollama Cloud glm-5.2 da 402 con tu plan gratis. Puesto real 17. Con control de estilo sube a 1478,4."
+        },
+        {
+          "puesto": 5,
+          "modelo": "GLM-5.3 Flash",
+          "laboratorio": "Z.ai",
+          "puntuacion": "1476,3 puntos Elo",
+          "abierto": true,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Familia GLM, abierto (MIT). Gratis solo dentro de la app opencode (glm-5.3-flash-free), el enrutador no puede usarlo; por API es muy barato (0,048 / 0,20 USD por millón en OpenRouter). Puesto real 18."
+        },
+        {
+          "puesto": 6,
+          "modelo": "Kimi K3 (Max)",
+          "laboratorio": "Moonshot",
+          "puntuacion": "1470,8 puntos Elo",
+          "abierto": true,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Familia Kimi. Pesos publicados con licencia propia (Kimi K3 license, con límites comerciales). Solo de pago: en Ollama Cloud kimi-k3 da 402 con tu plan gratis y en OpenRouter cuesta 0,249 / 11,94 USD por millón. Puesto real 25. Con control de estilo empata 1.º entre los abiertos (1478,4)."
+        },
+        {
+          "puesto": 7,
+          "modelo": "DeepSeek V4.1 Flash (Max)",
+          "laboratorio": "DeepSeek",
+          "puntuacion": "1458,6 puntos Elo",
+          "abierto": true,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Familia DeepSeek, abierto (MIT). Gratis solo dentro de opencode (deepseek-v4.1-flash-free); por API de pago y barato; en Ollama Cloud da 402 con tu plan gratis. Puesto real 40; 435 votos."
+        },
+        {
+          "puesto": 8,
+          "modelo": "Nemotron 3 Ultra",
+          "laboratorio": "NVIDIA",
+          "puntuacion": "1454,1 puntos Elo",
+          "abierto": true,
+          "gratis_ahora": [
+            {
+              "via": "openrouter",
+              "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+              "limites": "20 peticiones/min y 50/día (1000/día si has comprado 10 créditos o más; el tope sube ya desde 9). Los modelos gratis pueden registrar o usar tus prompts (política de datos de OpenRouter no confirmada): no envíes claves ni secretos.",
+              "verificado": "probado-18-10"
+            },
+            {
+              "via": "ollama-cloud",
+              "id": "nemotron-3-ultra",
+              "limites": "Plan gratis de Ollama Cloud: cantidad inicial de uso que se reinicia cada mes, 1 petición a la vez, sin cifra publicada. Contexto y herramientas según https://ollama.com/api/show (18-10). Puede registrar tus prompts: no envíes secretos.",
+              "verificado": "probado-18-10"
+            }
+          ],
+          "en_catalogo": "nemotron-ultra-ollama",
+          "notas": "El mejor en español de lo que ya puedes usar gratis. Medido como nvidia-nemotron-3-ultra-550b-a55b-nvfp4 (versión comprimida NVFP4). Puesto real 50; 453 votos. Cifra leída del archivo oficial el 18-10 (no venía en el informe)."
+        },
+        {
+          "puesto": 9,
+          "modelo": "Inkling",
+          "laboratorio": "Thinking Machines",
+          "puntuacion": "1447,0 puntos Elo",
+          "abierto": true,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Gratis en OpenRouter. No admite tool_choice (verificación L11): para agentes, mejor otro. Puesto real 65. Cifra leída del archivo oficial el 18-10. La vía gratis de OpenRouter no sirve para el router: OpenRouter solo la deja usar desde apps de su lista (403 «only available on agentic harnesses», medido el 18-10-2026)."
+        },
+        {
+          "puesto": 10,
+          "modelo": "Gemma 4 31B",
+          "laboratorio": "Google",
+          "puntuacion": "1443,4 puntos Elo",
+          "abierto": true,
+          "gratis_ahora": [
+            {
+              "via": "openrouter",
+              "id": "google/gemma-4-31b-it:free",
+              "limites": "20 peticiones/min y 50/día (1000/día si has comprado 10 créditos o más; el tope sube ya desde 9). Los modelos gratis pueden registrar o usar tus prompts (política de datos de OpenRouter no confirmada): no envíes claves ni secretos. Probado: devolvió 429 (límite temporal aguas arriba); suele ser pasajero, prueba otra vez o usa otro.",
+              "verificado": "429-18-10"
+            },
+            {
+              "via": "ollama-cloud",
+              "id": "gemma4:31b",
+              "limites": "Plan gratis de Ollama Cloud: cantidad inicial de uso que se reinicia cada mes, 1 petición a la vez, sin cifra publicada. Contexto y herramientas según https://ollama.com/api/show (18-10). Puede registrar tus prompts: no envíes secretos.",
+              "verificado": "probado-18-10"
+            }
+          ],
+          "en_catalogo": "gemma4-31b-ollama",
+          "notas": "Familia Gemma, la abierta de Google (hermana de Gemini, no es Gemini). Gratis. En la prueba del 18-10 OpenRouter dio 429 (límite pasajero). Puesto real 75; solo 253 votos. Cifra leída del archivo oficial el 18-10."
+        },
+        {
+          "puesto": 11,
+          "modelo": "Inkling Small",
+          "laboratorio": "Thinking Machines",
+          "puntuacion": "1421,5 puntos Elo",
+          "abierto": true,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Gratis en OpenRouter. Puesto real 109; 966 votos. Cifra leída del archivo oficial text/latest el 18-10 (auditoría). Faltaba: tiene más nota que Nemotron 3 Super. La vía gratis de OpenRouter no sirve para el router: OpenRouter solo la deja usar desde apps de su lista (403 «only available on agentic harnesses», medido el 18-10-2026)."
+        },
+        {
+          "puesto": 12,
+          "modelo": "Gemma 4 26B (A4B)",
+          "laboratorio": "Google",
+          "puntuacion": "1417,1 puntos Elo",
+          "abierto": true,
+          "gratis_ahora": [
+            {
+              "via": "openrouter",
+              "id": "google/gemma-4-26b-a4b-it:free",
+              "limites": "20 peticiones/min y 50/día (1000/día si has comprado 10 créditos o más; el tope sube ya desde 9). Los modelos gratis pueden registrar o usar tus prompts (política de datos de OpenRouter no confirmada): no envíes claves ni secretos.",
+              "verificado": "docs"
+            }
+          ],
+          "en_catalogo": "gemma-26b",
+          "notas": "Familia Gemma. Gratis en OpenRouter. Puesto real 120; solo 203 votos. Cifra leída del archivo oficial text/latest el 18-10 (auditoría). Faltaba: tiene más nota que Nemotron 3 Super."
+        },
+        {
+          "puesto": 13,
+          "modelo": "Nemotron 3 Super",
+          "laboratorio": "NVIDIA",
+          "puntuacion": "1416,7 puntos Elo",
+          "abierto": true,
+          "gratis_ahora": [
+            {
+              "via": "openrouter",
+              "id": "nvidia/nemotron-3-super-120b-a12b:free",
+              "limites": "20 peticiones/min y 50/día (1000/día si has comprado 10 créditos o más; el tope sube ya desde 9). Los modelos gratis pueden registrar o usar tus prompts (política de datos de OpenRouter no confirmada): no envíes claves ni secretos. Probado: responde bien y hace una llamada a herramienta correcta (tool_use) por el endpoint formato Anthropic.",
+              "verificado": "probado-18-10"
+            },
+            {
+              "via": "ollama-cloud",
+              "id": "nemotron-3-super",
+              "limites": "Plan gratis de Ollama Cloud: cantidad inicial de uso que se reinicia cada mes, 1 petición a la vez, sin cifra publicada. Contexto y herramientas según https://ollama.com/api/show (18-10). Puede registrar tus prompts: no envíes secretos.",
+              "verificado": "probado-18-10"
+            }
+          ],
+          "en_catalogo": "nemotron-super",
+          "notas": "Gratis; el 18-10 hizo bien una llamada a herramienta con tu clave por OpenRouter y por Ollama Cloud. Puesto real 121. Cifra leída del archivo oficial el 18-10."
+        },
+        {
+          "puesto": 14,
+          "modelo": "gpt-oss-120b",
+          "laboratorio": "OpenAI",
+          "puntuacion": "1388,7 puntos Elo",
+          "abierto": true,
+          "gratis_ahora": [
+            {
+              "via": "ollama-cloud",
+              "id": "gpt-oss:120b",
+              "limites": "Plan gratis de Ollama Cloud: cantidad inicial de uso que se reinicia cada mes, 1 petición a la vez, sin cifra publicada. Contexto y herramientas según https://ollama.com/api/show (18-10). Puede registrar tus prompts: no envíes secretos.",
+              "verificado": "probado-18-10"
+            }
+          ],
+          "en_catalogo": "gpt-oss-120b-ollama",
+          "notas": "Familia GPT de OpenAI (la de ChatGPT), versión de pesos abiertos. Gratis en Ollama Cloud. Puesto real 157. Cifra leída del archivo oficial el 18-10."
+        }
+      ]
+    },
+    {
+      "id": "escritura",
+      "titulo": "Escribir bien y conversar",
+      "para_que_sirve": "Para elegir el modelo que mejor redacta: cuentos, guiones, textos con estilo y respuestas agradables de leer, según votos de personas a ciegas.",
+      "metrica": "LMArena (texto), categoría «creative_writing»: puntuación Elo (Bradley-Terry) sin control de estilo, archivo oficial text/latest publicado el 2026-10-15",
+      "fuente_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/tree/main/text",
+      "fecha_dato": "2026-10-15",
+      "independiente": true,
+      "ancla": "Claude Opus 5.5 (High) 1533,7 es el 1.º de toda la tabla; Gemini 4 Argon queda 2.º.",
+      "notas": "Selección, no la tabla entera; cada fila dice su puesto real contando a Anthropic. Las cifras de GPT-5.5, Gemma 4 31B, Gemma 4 26B y Nemotron 3 Ultra se leyeron el 18-10 del mismo archivo oficial (no venían en el informe L11). Para conversar de todo (tabla general de texto, informe L10): Gemini 4 Argon 1532,3; Claude Opus 5.5 1515,8 es 2.º; el mejor abierto es MiMo-V2.6-Pro 1490,7. Con control de estilo el mejor abierto en escritura es Kimi K3 (1461,3, verificación L11). Otros gratis que ya puedes usar, más abajo: Inkling 1387,2 (puesto 121), Nemotron 3.5 Super VL 1383,1 (129), Inkling Small 1331,2 (190), Nemotron 3 Super 1317,2 (204), gpt-oss-120b 1274,8 (241). Otras familias: Grok 4.5 1441,9 (puesto 40), de pago; GLM-5.3 Flash 1441,2 (42) y DeepSeek V4.1 Flash Max 1436,5 (52), gratis solo dentro de opencode; GPT-6 Astra max 1421,1 (68), de pago; Mistral Medium (2508) 1390,7 (115), de pago. Lo gratis de OpenRouter y de Ollama Cloud puede guardar o usar para entrenar lo que escribes: no pegues claves, contraseñas ni código con secretos.",
+      "filas": [
+        {
+          "puesto": 1,
+          "modelo": "Gemini 4 Argon (High)",
+          "laboratorio": "Google",
+          "puntuacion": "1526,9 puntos Elo",
+          "abierto": false,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Familia Gemini. De pago. Puesto real 2: solo lo supera Claude Opus 5.5."
+        },
+        {
+          "puesto": 2,
+          "modelo": "Gemini 3.8 Flash (High)",
+          "laboratorio": "Google",
+          "puntuacion": "1491,5 puntos Elo",
+          "abierto": false,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Familia Gemini. Gratis en Google AI Studio con una clave de Google que no tienes (unas 20 peticiones al día según un usuario, sin confirmar); si no, de pago. Puesto real 7."
+        },
+        {
+          "puesto": 3,
+          "modelo": "Muse Wonder (Max)",
+          "laboratorio": "Meta",
+          "puntuacion": "1487,0 puntos Elo",
+          "abierto": false,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "De Meta, la empresa de Llama, pero no es Llama. De pago. Puesto real 9; solo 710 votos."
+        },
+        {
+          "puesto": 4,
+          "modelo": "Qwen3.8 Max",
+          "laboratorio": "Alibaba",
+          "puntuacion": "1478,6 puntos Elo",
+          "abierto": false,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Familia Qwen. Cerrado y de pago. Puesto real 16."
+        },
+        {
+          "puesto": 5,
+          "modelo": "MiMo-V2.6-Pro",
+          "laboratorio": "Xiaomi",
+          "puntuacion": "1465,0 puntos Elo",
+          "abierto": true,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Abierto (MIT). De pago y barato (0,435 / 0,87 USD por millón en OpenRouter). Puesto real 21; 793 votos."
+        },
+        {
+          "puesto": 6,
+          "modelo": "GLM-5.2 Max",
+          "laboratorio": "Z.ai",
+          "puntuacion": "1463,4 puntos Elo",
+          "abierto": true,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Familia GLM, abierto (MIT). De pago: en Ollama Cloud glm-5.2 da 402 con tu plan gratis. Puesto real 23."
+        },
+        {
+          "puesto": 7,
+          "modelo": "Kimi K3 (Max)",
+          "laboratorio": "Moonshot",
+          "puntuacion": "1455,6 puntos Elo",
+          "abierto": true,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Familia Kimi, licencia propia con límites comerciales. De pago (en Ollama Cloud da 402 con tu plan gratis). Con control de estilo es el mejor abierto en escritura: 1461,3. Puesto real 28."
+        },
+        {
+          "puesto": 8,
+          "modelo": "GPT-5.5 (High)",
+          "laboratorio": "OpenAI",
+          "puntuacion": "1455,0 puntos Elo",
+          "abierto": false,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Familia GPT (la de ChatGPT). De pago por API; tu ChatGPT Free no da clave de API. Puesto real 29. Cifra leída del archivo oficial el 18-10."
+        },
+        {
+          "puesto": 9,
+          "modelo": "DeepSeek V4 Pro",
+          "laboratorio": "DeepSeek",
+          "puntuacion": "1445,9 puntos Elo",
+          "abierto": true,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Familia DeepSeek, abierto (MIT). De pago: en Ollama Cloud deepseek-v4-pro:0813 da 402 con tu plan gratis. Puesto real 37."
+        },
+        {
+          "puesto": 10,
+          "modelo": "Gemma 4 31B",
+          "laboratorio": "Google",
+          "puntuacion": "1415,4 puntos Elo",
+          "abierto": true,
+          "gratis_ahora": [
+            {
+              "via": "openrouter",
+              "id": "google/gemma-4-31b-it:free",
+              "limites": "20 peticiones/min y 50/día (1000/día si has comprado 10 créditos o más; el tope sube ya desde 9). Los modelos gratis pueden registrar o usar tus prompts (política de datos de OpenRouter no confirmada): no envíes claves ni secretos. Probado: devolvió 429 (límite temporal aguas arriba); suele ser pasajero, prueba otra vez o usa otro.",
+              "verificado": "429-18-10"
+            },
+            {
+              "via": "ollama-cloud",
+              "id": "gemma4:31b",
+              "limites": "Plan gratis de Ollama Cloud: cantidad inicial de uso que se reinicia cada mes, 1 petición a la vez, sin cifra publicada. Contexto y herramientas según https://ollama.com/api/show (18-10). Puede registrar tus prompts: no envíes secretos.",
+              "verificado": "probado-18-10"
+            }
+          ],
+          "en_catalogo": "gemma4-31b-ollama",
+          "notas": "Familia Gemma (la abierta de Google, no es Gemini). El mejor en escritura de lo que ya puedes usar gratis. Puesto real 75. Cifra leída del archivo oficial el 18-10."
+        },
+        {
+          "puesto": 11,
+          "modelo": "Gemma 4 26B (A4B)",
+          "laboratorio": "Google",
+          "puntuacion": "1401,5 puntos Elo",
+          "abierto": true,
+          "gratis_ahora": [
+            {
+              "via": "openrouter",
+              "id": "google/gemma-4-26b-a4b-it:free",
+              "limites": "20 peticiones/min y 50/día (1000/día si has comprado 10 créditos o más; el tope sube ya desde 9). Los modelos gratis pueden registrar o usar tus prompts (política de datos de OpenRouter no confirmada): no envíes claves ni secretos.",
+              "verificado": "docs"
+            }
+          ],
+          "en_catalogo": "gemma-26b",
+          "notas": "Familia Gemma. Gratis en OpenRouter. Puesto real 96. Cifra leída del archivo oficial el 18-10."
+        },
+        {
+          "puesto": 12,
+          "modelo": "Nemotron 3 Ultra",
+          "laboratorio": "NVIDIA",
+          "puntuacion": "1397,9 puntos Elo",
+          "abierto": true,
+          "gratis_ahora": [
+            {
+              "via": "openrouter",
+              "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+              "limites": "20 peticiones/min y 50/día (1000/día si has comprado 10 créditos o más; el tope sube ya desde 9). Los modelos gratis pueden registrar o usar tus prompts (política de datos de OpenRouter no confirmada): no envíes claves ni secretos.",
+              "verificado": "probado-18-10"
+            },
+            {
+              "via": "ollama-cloud",
+              "id": "nemotron-3-ultra",
+              "limites": "Plan gratis de Ollama Cloud: cantidad inicial de uso que se reinicia cada mes, 1 petición a la vez, sin cifra publicada. Contexto y herramientas según https://ollama.com/api/show (18-10). Puede registrar tus prompts: no envíes secretos.",
+              "verificado": "probado-18-10"
+            }
+          ],
+          "en_catalogo": "nemotron-ultra-ollama",
+          "notas": "Gratis. Medido como versión comprimida NVFP4. Puesto real 105. Cifra leída del archivo oficial el 18-10."
+        }
+      ]
+    },
+    {
+      "id": "vision",
+      "titulo": "Entender imágenes",
+      "para_que_sirve": "Para elegir el modelo que mejor entiende fotos, capturas de pantalla, gráficos y documentos escaneados, según votos de personas a ciegas.",
+      "metrica": "LMArena Vision, categoría «overall»: puntuación Elo (Bradley-Terry), archivo oficial vision/latest con datos del 2026-10-09",
+      "fuente_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/tree/main/vision",
+      "fecha_dato": "2026-10-09",
+      "independiente": true,
+      "ancla": "Claude Fable 5 (High) 1324,0 es el 1.º de toda la tabla; Claude Opus 5.5 (High) 1320,5 es el 2.º.",
+      "notas": "Selección, no la tabla entera; cada fila dice su puesto real contando a Anthropic. Las cifras de Grok 4.5, Gemma 4 26B e Inkling Small se leyeron el 18-10 del mismo archivo oficial (no venían en el informe L11). Nemotron 3.5 Super VL (gratis en OpenRouter y hecho para imagen) no tiene puntuación en esta arena, por eso no entra. La categoría «captioning» del informe (K5) es dato viejo con pocos votos: no se usa. Otras familias: Mistral Medium 3.5 1223,1 (puesto 82) y Llama 4 Maverick 1141,6 (puesto 120), ambos lejos. Lo gratis de OpenRouter y de Ollama Cloud puede guardar o usar para entrenar lo que escribes: no pegues claves, contraseñas ni código con secretos.",
+      "filas": [
+        {
+          "puesto": 1,
+          "modelo": "Gemini 3.7 Flash (High)",
+          "laboratorio": "Google",
+          "puntuacion": "1316,0 puntos Elo",
+          "abierto": false,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Familia Gemini. De pago (0,75 / 3,75 USD por millón en OpenRouter). Puesto real 6."
+        },
+        {
+          "puesto": 2,
+          "modelo": "Gemini 3.8 Flash (High)",
+          "laboratorio": "Google",
+          "puntuacion": "1314,1 puntos Elo",
+          "abierto": false,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Familia Gemini. Gratis en Google AI Studio con una clave de Google que no tienes; si no, de pago. Puesto real 8."
+        },
+        {
+          "puesto": 3,
+          "modelo": "Qwen3.8 Max",
+          "laboratorio": "Alibaba",
+          "puntuacion": "1313,6 puntos Elo",
+          "abierto": false,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Familia Qwen. Cerrado y de pago. Puesto real 9."
+        },
+        {
+          "puesto": 4,
+          "modelo": "Muse Spark 1.3 (Max)",
+          "laboratorio": "Meta",
+          "puntuacion": "1309,3 puntos Elo",
+          "abierto": false,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "De Meta, la empresa de Llama, pero no es Llama. De pago. Puesto real 13."
+        },
+        {
+          "puesto": 5,
+          "modelo": "GPT-5.4 (High)",
+          "laboratorio": "OpenAI",
+          "puntuacion": "1303,2 puntos Elo",
+          "abierto": false,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Familia GPT (la de ChatGPT). De pago por API. Puesto real 18."
+        },
+        {
+          "puesto": 6,
+          "modelo": "GLM-5.3 Flash",
+          "laboratorio": "Z.ai",
+          "puntuacion": "1296,0 puntos Elo",
+          "abierto": true,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Familia GLM. El mejor de pesos abiertos en imágenes. Gratis solo dentro de opencode (glm-5.3-flash-free); por API muy barato. Puesto real 23."
+        },
+        {
+          "puesto": 7,
+          "modelo": "Grok 4.5",
+          "laboratorio": "xAI",
+          "puntuacion": "1288,2 puntos Elo",
+          "abierto": false,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Familia Grok. De pago. Puesto real 31. Cifra leída del archivo oficial el 18-10."
+        },
+        {
+          "puesto": 8,
+          "modelo": "Kimi K2.6",
+          "laboratorio": "Moonshot",
+          "puntuacion": "1282,8 puntos Elo",
+          "abierto": true,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Familia Kimi (licencia Modified MIT). De pago: en Ollama Cloud kimi-k2.6 da 402 con tu plan gratis. Puesto real 33."
+        },
+        {
+          "puesto": 9,
+          "modelo": "Gemma 4 31B",
+          "laboratorio": "Google",
+          "puntuacion": "1276,8 puntos Elo",
+          "abierto": true,
+          "gratis_ahora": [
+            {
+              "via": "openrouter",
+              "id": "google/gemma-4-31b-it:free",
+              "limites": "20 peticiones/min y 50/día (1000/día si has comprado 10 créditos o más; el tope sube ya desde 9). Los modelos gratis pueden registrar o usar tus prompts (política de datos de OpenRouter no confirmada): no envíes claves ni secretos. Probado: devolvió 429 (límite temporal aguas arriba); suele ser pasajero, prueba otra vez o usa otro.",
+              "verificado": "429-18-10"
+            },
+            {
+              "via": "ollama-cloud",
+              "id": "gemma4:31b",
+              "limites": "Plan gratis de Ollama Cloud: cantidad inicial de uso que se reinicia cada mes, 1 petición a la vez, sin cifra publicada. Contexto y herramientas según https://ollama.com/api/show (18-10). Puede registrar tus prompts: no envíes secretos.",
+              "verificado": "probado-18-10"
+            }
+          ],
+          "en_catalogo": "gemma4-31b-ollama",
+          "notas": "Familia Gemma (la abierta de Google, no es Gemini). El mejor en imágenes de lo que ya puedes usar gratis, y con 39.669 votos: cifra sólida. Puesto real 38."
+        },
+        {
+          "puesto": 10,
+          "modelo": "DeepSeek V4.1 Flash (Max)",
+          "laboratorio": "DeepSeek",
+          "puntuacion": "1276,6 puntos Elo",
+          "abierto": true,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Familia DeepSeek. Gratis solo dentro de opencode; por API de pago y barato. Puesto real 39."
+        },
+        {
+          "puesto": 11,
+          "modelo": "Gemma 4 26B (A4B)",
+          "laboratorio": "Google",
+          "puntuacion": "1259,7 puntos Elo",
+          "abierto": true,
+          "gratis_ahora": [
+            {
+              "via": "openrouter",
+              "id": "google/gemma-4-26b-a4b-it:free",
+              "limites": "20 peticiones/min y 50/día (1000/día si has comprado 10 créditos o más; el tope sube ya desde 9). Los modelos gratis pueden registrar o usar tus prompts (política de datos de OpenRouter no confirmada): no envíes claves ni secretos.",
+              "verificado": "docs"
+            }
+          ],
+          "en_catalogo": "gemma-26b",
+          "notas": "Familia Gemma. Gratis en OpenRouter. Puesto real 55. Cifra leída del archivo oficial el 18-10."
+        },
+        {
+          "puesto": 12,
+          "modelo": "Inkling Small",
+          "laboratorio": "Thinking Machines",
+          "puntuacion": "1235,3 puntos Elo",
+          "abierto": true,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Gratis en OpenRouter; acepta imagen y audio. Puesto real 75. Cifra leída del archivo oficial el 18-10. La vía gratis de OpenRouter no sirve para el router: OpenRouter solo la deja usar desde apps de su lista (403 «only available on agentic harnesses», medido el 18-10-2026)."
+        }
+      ]
+    },
+    {
+      "id": "velocidad",
+      "titulo": "Rapidez al contestar",
+      "para_que_sirve": "Para elegir un modelo que escriba la respuesta rápido: tareas sencillas, mucho volumen o agentes que dan muchas vueltas.",
+      "metrica": "Artificial Analysis, velocidad de salida: mediana de tokens por segundo después del primer token (carga de 10.000 tokens de entrada, mediana de las últimas 72 h, metodología de rendimiento v2.2.0). Solo entran modelos con Intelligence Index de AA de 20 o más.",
+      "fuente_url": "https://artificialanalysis.ai/leaderboards/models",
+      "fecha_dato": "2026-10-18",
+      "independiente": true,
+      "ancla": "Claude Haiku 5.5 (Max) 234,9 tokens/s, pero tarda 313,6 s en dar el primer token; Claude Opus 5.5 (Max) 97,3 tokens/s.",
+      "notas": "Proveedor de cada medida: la tabla de AA no lo indica. Su metodología (https://artificialanalysis.ai/methodology/performance-benchmarking y https://artificialanalysis.ai/methodology) dice que la velocidad se mide en el mismo punto de acceso que el precio que muestra, y que ese precio es el de la API del propio fabricante o la mediana entre proveedores. Nunca es la ruta gratis de OpenRouter ni la de Ollama Cloud: por ahí puede ir más lento (supuesto, no medido). El corte de índice 20 deja fuera modelos rapidísimos que casi no sirven: Celeris-1 1442,8 t/s (índice 6,3), Mercury 2.5 776,4 (12,3), Nemotron 3.5 Lightning 298,9 (12,9, gratis en OpenRouter), gpt-oss-20b 296,1 (10,0, gratis en Ollama Cloud), gpt-oss-120b 249,5 (10,2, gratis en Ollama Cloud). AA cuenta cada nivel de razonamiento como una fila. Todas las cifras se leyeron de la tabla de AA el 18-10; las de K2 Horizon, Gemini 3.5 Flash-Lite, Nemotron 3.5 Super VL, DeepSeek V4.1 Flash, Muse Spark 1.3, Ling 3.1 Flash y DeepSeek V4 Flash Vision coinciden con el informe L11 y su verificación. Solo mide rapidez, no calidad: mira el índice de cada fila. Lo gratis de OpenRouter y de Ollama Cloud puede guardar o usar para entrenar lo que escribes: no pegues claves, contraseñas ni código con secretos.",
+      "filas": [
+        {
+          "puesto": 1,
+          "modelo": "K2 Horizon 375B A23B",
+          "laboratorio": "Institute of Foundation Models",
+          "puntuacion": "1009,4 tokens/s",
+          "abierto": true,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Índice 30,5; primer token en 2,3 s. AA le pone precio 0, pero no tienes ninguna vía para usarlo (no está en OpenRouter ni en tu mapa de vías gratis). Proveedor de la medida: AA no lo dice por fila; es la API del fabricante o la mediana de proveedores de pago, no la ruta gratis."
+        },
+        {
+          "puesto": 2,
+          "modelo": "Gemini 3.5 Flash-Lite",
+          "laboratorio": "Google",
+          "puntuacion": "437,0 tokens/s",
+          "abierto": false,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Familia Gemini. Índice 22,2; primer token 7,4 s. Gratis en Google AI Studio con una clave de Google que no tienes (unas 500 peticiones al día según un usuario, sin confirmar); si no, de pago. Proveedor de la medida: AA no lo dice por fila; es la API del fabricante o la mediana de proveedores de pago, no la ruta gratis."
+        },
+        {
+          "puesto": 3,
+          "modelo": "Nemotron 3.5 Super VL",
+          "laboratorio": "NVIDIA",
+          "puntuacion": "409,4 tokens/s",
+          "abierto": true,
+          "gratis_ahora": [
+            {
+              "via": "openrouter",
+              "id": "nvidia/nemotron-3.5-super-vl:free",
+              "limites": "20 peticiones/min y 50/día (1000/día si has comprado 10 créditos o más; el tope sube ya desde 9). Los modelos gratis pueden registrar o usar tus prompts (política de datos de OpenRouter no confirmada): no envíes claves ni secretos.",
+              "verificado": "probado-18-10"
+            }
+          ],
+          "en_catalogo": "nemotron-super-vl",
+          "notas": "El más rápido de lo que ya puedes usar gratis. Índice 26,5; primer token 0,7 s. Proveedor de la medida: AA no lo dice por fila; es la API del fabricante o la mediana de proveedores de pago, no la ruta gratis."
+        },
+        {
+          "puesto": 4,
+          "modelo": "DeepSeek V4.1 Flash (sin razonar)",
+          "laboratorio": "DeepSeek",
+          "puntuacion": "365,6 tokens/s",
+          "abierto": true,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Familia DeepSeek. Índice 24,7; primer token 0,9 s. Gratis solo dentro de opencode (deepseek-v4.1-flash-free); por API de pago y barato. Proveedor de la medida: AA no lo dice por fila; es la API del fabricante o la mediana de proveedores de pago, no la ruta gratis."
+        },
+        {
+          "puesto": 5,
+          "modelo": "Ling-3.0-flash-Fin",
+          "laboratorio": "InclusionAI",
+          "puntuacion": "305,9 tokens/s",
+          "abierto": true,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Índice 22,6; primer token 1,8 s. De pago; no tienes vía gratis. Cifra leída de AA el 18-10 (no venía en el informe). Proveedor de la medida: AA no lo dice por fila; es la API del fabricante o la mediana de proveedores de pago, no la ruta gratis."
+        },
+        {
+          "puesto": 6,
+          "modelo": "Beam 1.0",
+          "laboratorio": "Reflection",
+          "puntuacion": "302,6 tokens/s",
+          "abierto": true,
+          "gratis_ahora": [
+            {
+              "via": "ollama-cloud",
+              "id": "beam",
+              "limites": "Plan gratis de Ollama Cloud: cantidad inicial de uso que se reinicia cada mes, 1 petición a la vez, sin cifra publicada. Contexto y herramientas según https://ollama.com/api/show (18-10). Puede registrar tus prompts: no envíes secretos.",
+              "verificado": "probado-18-10"
+            }
+          ],
+          "en_catalogo": "beam-ollama",
+          "notas": "Índice 30,3; primer token 0,9 s. Gratis en Ollama Cloud (probado el 18-10). Cifra leída de AA el 18-10 (no venía en el informe). Proveedor de la medida: AA no lo dice por fila; es la API del fabricante o la mediana de proveedores de pago, no la ruta gratis."
+        },
+        {
+          "puesto": 7,
+          "modelo": "Muse Spark 1.3 (Xhigh)",
+          "laboratorio": "Meta",
+          "puntuacion": "287,9 tokens/s",
+          "abierto": false,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "De Meta (no es Llama). Índice 45,1, pero tarda 22,9 s en dar el primer token: malo para agentes que hablan mucho. De pago. Proveedor de la medida: AA no lo dice por fila; es la API del fabricante o la mediana de proveedores de pago, no la ruta gratis."
+        },
+        {
+          "puesto": 8,
+          "modelo": "DeepSeek V4.1 Flash (Max)",
+          "laboratorio": "DeepSeek",
+          "puntuacion": "226,7 tokens/s",
+          "abierto": true,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Familia DeepSeek, modo con razonamiento. Índice 39,5; primer token 0,9 s. Gratis solo dentro de opencode; por API de pago. Proveedor de la medida: AA no lo dice por fila; es la API del fabricante o la mediana de proveedores de pago, no la ruta gratis."
+        },
+        {
+          "puesto": 9,
+          "modelo": "Ling 3.1 Flash",
+          "laboratorio": "InclusionAI",
+          "puntuacion": "209,6 tokens/s",
+          "abierto": true,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Índice 41,1; primer token 1,8 s. De pago (0,075 / 0,225 USD por millón en OpenRouter); gratis en Requesty, donde no tienes clave. Proveedor de la medida: AA no lo dice por fila; es la API del fabricante o la mediana de proveedores de pago, no la ruta gratis."
+        },
+        {
+          "puesto": 10,
+          "modelo": "Inkling (Xhigh)",
+          "laboratorio": "Thinking Machines",
+          "puntuacion": "205,9 tokens/s",
+          "abierto": true,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Índice 25,0; primer token 1,8 s. Gratis en OpenRouter; no admite tool_choice. Cifra leída de AA el 18-10 (no venía en el informe). Proveedor de la medida: AA no lo dice por fila; es la API del fabricante o la mediana de proveedores de pago, no la ruta gratis. La vía gratis de OpenRouter no sirve para el router: OpenRouter solo la deja usar desde apps de su lista (403 «only available on agentic harnesses», medido el 18-10-2026)."
+        },
+        {
+          "puesto": 11,
+          "modelo": "Inkling Small",
+          "laboratorio": "Thinking Machines",
+          "puntuacion": "199,4 tokens/s",
+          "abierto": true,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Índice 25,7; primer token 1,8 s. Gratis en OpenRouter; no admite tool_choice. Cifra leída de AA el 18-10 (no venía en el informe). Proveedor de la medida: AA no lo dice por fila; es la API del fabricante o la mediana de proveedores de pago, no la ruta gratis. La vía gratis de OpenRouter no sirve para el router: OpenRouter solo la deja usar desde apps de su lista (403 «only available on agentic harnesses», medido el 18-10-2026)."
+        },
+        {
+          "puesto": 12,
+          "modelo": "DeepSeek V4 Flash Vision (Max)",
+          "laboratorio": "DeepSeek",
+          "puntuacion": "188,7 tokens/s",
+          "abierto": false,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Familia DeepSeek, variante con visión (AA no la marca de pesos abiertos). Índice 34,8; primer token 1,6 s. De pago. Proveedor de la medida: AA no lo dice por fila; es la API del fabricante o la mediana de proveedores de pago, no la ruta gratis."
+        }
+      ]
+    },
+    {
+      "id": "precio-valor",
+      "titulo": "Más barato por calidad",
+      "para_que_sirve": "Para gastar lo menos posible: primero lo gratis que ya puedes usar y después los de pago más baratos que todavía son listos.",
+      "metrica": "Precio en USD por millón de tokens, mezcla 3:1 (3 partes de entrada por 1 de salida), según la API pública de OpenRouter el 2026-10-18, junto al Artificial Analysis Intelligence Index (0-100) que publica la misma API. Manda el precio, de menor a mayor; lo gratis que el usuario ya puede usar vale 0 y, entre lo gratis, manda el índice. De pago solo entran los de índice 35 o más (lista K7 del informe L11).",
+      "fuente_url": "https://openrouter.ai/api/v1/models",
+      "fecha_dato": "2026-10-18",
+      "independiente": true,
+      "ancla": "Claude Opus 5.5: 4 USD entrada y 20 USD salida por millón en OpenRouter (unos 8 USD/M en la misma mezcla 3:1, cuenta nuestra); índice 57,6.",
+      "notas": "Los gratis tienen índice 22,9-30,3 frente a 37,9-46,3 de los de pago baratos: gratis no es igual de listo. Límites de OpenRouter gratis: 20 peticiones por minuto y 50 al día si no has comprado créditos (1.000 al día si compras 10 o más); 50 al día no da para una sesión larga de Claude Code. Otros gratis con índice más bajo: Gemma 4 26B 16,7 (OpenRouter), Gemma 4 31B 14,7 (OpenRouter y Ollama Cloud), Nemotron 3.5 Lightning 12,9, Nemotron 3 Super 12,8 (OpenRouter y Ollama Cloud; hizo bien una llamada a herramienta el 18-10), gpt-oss-120b 11,6 (Ollama Cloud; índice de la API de OpenRouter), Nemotron 3 Nano Omni 10,3, North Mini Code 9,9, LFM 2.5 8,4. Laguna S/XS 2.1, Xing 4.0 y dots 3 Note no tienen índice. Kimi K3 (índice 43,6) no entra: barato de entrada (0,249) pero caro de salida (11,94). Los precios de OpenRouter cambian y a veces son más bajos que los oficiales. Lo gratis de OpenRouter y de Ollama Cloud puede guardar o usar para entrenar lo que escribes: no pegues claves, contraseñas ni código con secretos.",
+      "filas": [
+        {
+          "puesto": 1,
+          "modelo": "Beam 1.0",
+          "laboratorio": "Reflection",
+          "puntuacion": "0 USD/M · índice 30,3",
+          "abierto": true,
+          "gratis_ahora": [
+            {
+              "via": "ollama-cloud",
+              "id": "beam",
+              "limites": "Plan gratis de Ollama Cloud: cantidad inicial de uso que se reinicia cada mes, 1 petición a la vez, sin cifra publicada. Contexto y herramientas según https://ollama.com/api/show (18-10). Puede registrar tus prompts: no envíes secretos.",
+              "verificado": "probado-18-10"
+            }
+          ],
+          "en_catalogo": "beam-ollama",
+          "notas": "Gratis para ti en Ollama Cloud (probado el 18-10); en OpenRouter es de pago. OpenRouter no publica su índice: el 30,3 sale de la tabla de Artificial Analysis del 18-10. Según https://ollama.com/api/show, en Ollama Cloud admite herramientas y 1.048.576 tokens de contexto."
+        },
+        {
+          "puesto": 2,
+          "modelo": "Nemotron 3.5 Super VL",
+          "laboratorio": "NVIDIA",
+          "puntuacion": "0 USD/M · índice 26,5",
+          "abierto": true,
+          "gratis_ahora": [
+            {
+              "via": "openrouter",
+              "id": "nvidia/nemotron-3.5-super-vl:free",
+              "limites": "20 peticiones/min y 50/día (1000/día si has comprado 10 créditos o más; el tope sube ya desde 9). Los modelos gratis pueden registrar o usar tus prompts (política de datos de OpenRouter no confirmada): no envíes claves ni secretos.",
+              "verificado": "probado-18-10"
+            }
+          ],
+          "en_catalogo": "nemotron-super-vl",
+          "notas": "Gratis en OpenRouter; acepta imagen y vídeo; 1.000.000 de contexto. El más rápido de los gratis (409 tokens/s según AA)."
+        },
+        {
+          "puesto": 3,
+          "modelo": "Inkling Small",
+          "laboratorio": "Thinking Machines",
+          "puntuacion": "0 USD/M · índice 25,7",
+          "abierto": true,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Gratis en OpenRouter. No admite tool_choice (verificación L11). La vía gratis de OpenRouter no sirve para el router: OpenRouter solo la deja usar desde apps de su lista (403 «only available on agentic harnesses», medido el 18-10-2026)."
+        },
+        {
+          "puesto": 4,
+          "modelo": "Inkling",
+          "laboratorio": "Thinking Machines",
+          "puntuacion": "0 USD/M · índice 25,0",
+          "abierto": true,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Gratis en OpenRouter. No admite tool_choice (verificación L11). La vía gratis de OpenRouter no sirve para el router: OpenRouter solo la deja usar desde apps de su lista (403 «only available on agentic harnesses», medido el 18-10-2026)."
+        },
+        {
+          "puesto": 5,
+          "modelo": "Nemotron 3 Ultra",
+          "laboratorio": "NVIDIA",
+          "puntuacion": "0 USD/M · índice 22,9",
+          "abierto": true,
+          "gratis_ahora": [
+            {
+              "via": "openrouter",
+              "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+              "limites": "20 peticiones/min y 50/día (1000/día si has comprado 10 créditos o más; el tope sube ya desde 9). Los modelos gratis pueden registrar o usar tus prompts (política de datos de OpenRouter no confirmada): no envíes claves ni secretos.",
+              "verificado": "probado-18-10"
+            },
+            {
+              "via": "ollama-cloud",
+              "id": "nemotron-3-ultra",
+              "limites": "Plan gratis de Ollama Cloud: cantidad inicial de uso que se reinicia cada mes, 1 petición a la vez, sin cifra publicada. Contexto y herramientas según https://ollama.com/api/show (18-10). Puede registrar tus prompts: no envíes secretos.",
+              "verificado": "probado-18-10"
+            }
+          ],
+          "en_catalogo": "nemotron-ultra-ollama",
+          "notas": "Gratis en OpenRouter (1.000.000 de contexto) y en Ollama Cloud. El mejor gratis en español."
+        },
+        {
+          "puesto": 6,
+          "modelo": "GLM-5.3 Flash",
+          "laboratorio": "Z.ai",
+          "puntuacion": "0,086 USD/M · índice 41,8",
+          "abierto": true,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Familia GLM. El de pago más barato que todavía es listo (entrada 0,048, salida 0,20). Gratis solo dentro de opencode (glm-5.3-flash-free). La tabla de AA lo pone más caro (0,15 / 0,50)."
+        },
+        {
+          "puesto": 7,
+          "modelo": "Ling 3.1 Flash",
+          "laboratorio": "InclusionAI",
+          "puntuacion": "0,112 USD/M · índice 41,1",
+          "abierto": true,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Solo texto, 262.144 de contexto. Gratis en Requesty, donde no tienes clave."
+        },
+        {
+          "puesto": 8,
+          "modelo": "MiMo-V2.6-Flash",
+          "laboratorio": "Xiaomi",
+          "puntuacion": "0,175 USD/M · índice 37,9",
+          "abierto": true,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Gratis solo dentro de opencode (mimo-v2.6-flash-free). Lento según AA (49,4 tokens/s)."
+        },
+        {
+          "puesto": 9,
+          "modelo": "GPT-6 Luna",
+          "laboratorio": "OpenAI",
+          "puntuacion": "0,200 USD/M · índice 38,1",
+          "abierto": false,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Familia GPT (la de ChatGPT). Con tu ChatGPT Free solo se usa dentro de Codex, sin clave de API, así que el enrutador no puede usarlo; por API es de pago."
+        },
+        {
+          "puesto": 10,
+          "modelo": "DeepSeek V4.1 Flash (1017)",
+          "laboratorio": "DeepSeek",
+          "puntuacion": "0,262 USD/M · índice 39,5",
+          "abierto": true,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Familia DeepSeek. Precio en horas valle (0,15 / 0,60); en horas punta el doble (0,30 / 1,20). Gratis solo dentro de opencode. Existe otra versión, deepseek-v4.1-flash, a 0,075 USD/M pero con índice 24,7."
+        },
+        {
+          "puesto": 11,
+          "modelo": "GLM-5.3",
+          "laboratorio": "Z.ai",
+          "puntuacion": "0,409 USD/M · índice 44,8",
+          "abierto": true,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "Familia GLM. Hoy en OpenRouter 0,079 / 1,40; en la API de Z.ai y en AA figura 1,40 / 4,40. En Ollama Cloud da 402 con tu plan gratis."
+        },
+        {
+          "puesto": 12,
+          "modelo": "MiMo-V2.6-Pro",
+          "laboratorio": "Xiaomi",
+          "puntuacion": "0,544 USD/M · índice 46,3",
+          "abierto": true,
+          "gratis_ahora": [],
+          "en_catalogo": null,
+          "notas": "El de pesos abiertos más listo según AA (46,3). De pago (0,435 / 0,87)."
+        }
+      ]
+    },
+    {
+      "id": "gratis-hoy",
+      "titulo": "Los mejores modelos GRATIS que puedes usar HOY para trabajar como agente de código",
+      "para_que_sirve": "Para saber qué modelo gratis poner cuando se te acaben los créditos de Claude: solo entran los que funcionan hoy con tus claves (OpenRouter u Ollama Cloud) y aceptan herramientas, como necesita Claude Code.",
+      "metrica": "Terminal-Bench 4.0 medido por Artificial Analysis (la misma prueba que la lista codigo-agentes: 66 tareas de terminal, % de intentos resueltos, mejor nivel de esfuerzo de cada modelo). En empate decide el Artificial Analysis Intelligence Index (la métrica de conocimiento-general).",
+      "fuente_url": "https://artificialanalysis.ai/leaderboards/models",
+      "fecha_dato": "2026-10-18",
+      "independiente": true,
+      "ancla": "Claude Opus 5.5 (Max): 59,6 % en la misma prueba. El mejor gratis de esta lista (Beam 1.0) saca 3,0 %.",
+      "criterio": "Entran solo modelos con una vía usable_ahora=true en mapa_gratis.json y con herramientas (OpenRouter: su lista pública de modelos; Ollama: https://ollama.com/api/tags, consultado el 18-10). Los 11 tienen cifra en Terminal-Bench 4.0, así que no hizo falta rellenar con otra métrica. Fuera por no tener cifra en esa prueba: Nemotron 3 Super (OpenRouter y Ollama; el 18-10 hizo bien una llamada a herramienta con tu clave), Gemma 4 26B, Nemotron 3 Nano Omni, Laguna S 2.1 y Laguna XS 2.1 (Poolside; el fabricante dice 70,2 % en Terminal-Bench 2.1 para Laguna S, cifra propia y de otra versión de la prueba), Xing 4.0, dots 3 Note y el router openrouter/free. Fuera a propósito: Nemotron 3.5 Content Safety (no acepta herramientas) y LFM 2.5 de 2,6B (demasiado pequeño).",
+      "notas": "Todas las notas van de 0 a 3 %. Los decimales encajan con 198 intentos por modelo (66 tareas por 3 intentos, cuenta nuestra): 0,5 % es 1 intento resuelto, 1,0 % son 2 y 3,0 % son 6. Por eso el orden entre ellos es casi un empate y lo desempata el índice de inteligencia. Opus 5.5 saca 59,6 %. En la práctica, los gratis sirven para tareas cortas y guiadas; no los dejes solos con la terminal en algo largo. 'Probado el 18-10' con sondeo = el router les pidió una llamada a herramienta ese día con tu clave de Ollama.",
+      "filas": [
+        {
+          "puesto": 1,
+          "modelo": "Beam 1.0",
+          "laboratorio": "Reflection AI",
+          "puntuacion": "3,0 %",
+          "abierto": true,
+          "gratis_ahora": [
+            {
+              "via": "ollama-cloud",
+              "id": "beam",
+              "limites": "Plan gratis: cupo mensual sin cifra publicada, 1 petición a la vez. Puede registrar tus prompts: no envíes secretos. Probado el 18-10: responde y llamó bien a la herramienta en el sondeo del router.",
+              "verificado": "probado-18-10"
+            }
+          ],
+          "en_catalogo": "beam-ollama",
+          "notas": "Unos 6 intentos resueltos de 198 (cuenta nuestra). Índice de inteligencia 30,3, el más alto de los gratis. Se da por hecho que el 'beam' de Ollama Cloud es Beam 1.0 (SUPUESTO: Ollama no publica la versión; lo apoya que declare el mismo contexto, 1.048.576 tokens)."
+        },
+        {
+          "puesto": 2,
+          "modelo": "Nemotron 3 Ultra 550B",
+          "laboratorio": "NVIDIA",
+          "puntuacion": "0,5 %",
+          "abierto": true,
+          "gratis_ahora": [
+            {
+              "via": "openrouter",
+              "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+              "limites": "20 peticiones/min y 50/día (1.000/día si has comprado 10 créditos o más). Puede registrar o usar tus prompts: no envíes claves ni secretos. Probado el 18-10 a las 19:41 (sondeo del router): respondió y llamó bien a la herramienta.",
+              "verificado": "probado-18-10"
+            },
+            {
+              "via": "ollama-cloud",
+              "id": "nemotron-3-ultra",
+              "limites": "Plan gratis: cupo mensual sin cifra publicada, 1 petición a la vez. Puede registrar tus prompts: no envíes secretos. Probado el 18-10: responde y llamó bien a la herramienta en el sondeo, pero tardó 11 s.",
+              "verificado": "probado-18-10"
+            }
+          ],
+          "en_catalogo": "nemotron-ultra-ollama",
+          "notas": "1 intento de 198. Índice 22,9. Tiene dos vías: si OpenRouter te limita, Ollama Cloud sirve el mismo modelo. En MCP-Atlas (herramientas) saca 63,1 % (Scale, alta del 17-09-2026)."
+        },
+        {
+          "puesto": 3,
+          "modelo": "Nemotron 3.5 Lightning",
+          "laboratorio": "NVIDIA",
+          "puntuacion": "0,5 %",
+          "abierto": true,
+          "gratis_ahora": [
+            {
+              "via": "openrouter",
+              "id": "nvidia/nemotron-3.5-lightning:free",
+              "limites": "20 peticiones/min y 50/día (1.000/día si has comprado 10 créditos o más). Puede registrar o usar tus prompts: no envíes claves ni secretos. Sale hoy en la lista pública de OpenRouter con herramientas; no consta llamada de prueba con tu clave.",
+              "verificado": "docs"
+            }
+          ],
+          "en_catalogo": "nemotron-lightning",
+          "notas": "1 intento de 198. Índice 12,9. Pequeño (30B en total, 3B activos según OpenRouter) y rápido: 298,9 tokens/s en Artificial Analysis. Para tareas cortas."
+        },
+        {
+          "puesto": 4,
+          "modelo": "North Mini Code",
+          "laboratorio": "Cohere",
+          "puntuacion": "0,5 %",
+          "abierto": true,
+          "gratis_ahora": [
+            {
+              "via": "openrouter",
+              "id": "cohere/north-mini-code:free",
+              "limites": "20 peticiones/min y 50/día (1.000/día si has comprado 10 créditos o más). Puede registrar o usar tus prompts: no envíes claves ni secretos. Probado el 18-10 a las 19:41 (sondeo del router): respondió y llamó bien a la herramienta.",
+              "verificado": "probado-18-10"
+            }
+          ],
+          "en_catalogo": "north-mini-code",
+          "notas": "1 intento de 198. Índice 9,9. Está hecho para programar (30B en total, 3B activos según OpenRouter), pero en esta prueba no destaca."
+        },
+        {
+          "puesto": 5,
+          "modelo": "Nemotron 3.5 Super VL",
+          "laboratorio": "NVIDIA",
+          "puntuacion": "0,0 %",
+          "abierto": true,
+          "gratis_ahora": [
+            {
+              "via": "openrouter",
+              "id": "nvidia/nemotron-3.5-super-vl:free",
+              "limites": "20 peticiones/min y 50/día (1.000/día si has comprado 10 créditos o más). Puede registrar o usar tus prompts: no envíes claves ni secretos. Probado el 18-10 a las 19:41 (sondeo del router): respondió y llamó bien a la herramienta.",
+              "verificado": "probado-18-10"
+            }
+          ],
+          "en_catalogo": "nemotron-super-vl",
+          "notas": "No resolvió ninguna tarea de terminal, pero tiene índice 26,5 (2.º de los gratis) y es el gratis más rápido medido: 409,4 tokens/s (lista velocidad, puesto 3). Entiende imágenes."
+        },
+        {
+          "puesto": 6,
+          "modelo": "Gemma 4 31B",
+          "laboratorio": "Google",
+          "puntuacion": "0,0 %",
+          "abierto": true,
+          "gratis_ahora": [
+            {
+              "via": "openrouter",
+              "id": "google/gemma-4-31b-it:free",
+              "limites": "20 peticiones/min y 50/día (1.000/día si has comprado 10 créditos o más). Puede registrar o usar tus prompts: no envíes claves ni secretos. Probado el 18-10: dio 429 (límite temporal de quien lo sirve).",
+              "verificado": "429-18-10"
+            },
+            {
+              "via": "ollama-cloud",
+              "id": "gemma4:31b",
+              "limites": "Plan gratis: cupo mensual sin cifra publicada, 1 petición a la vez. Puede registrar tus prompts: no envíes secretos. Probado el 18-10: responde y llamó bien a la herramienta en el sondeo.",
+              "verificado": "probado-18-10"
+            }
+          ],
+          "en_catalogo": "gemma4-31b-ollama",
+          "notas": "Índice 14,7. Por OpenRouter dio 429 el 18-10; por Ollama Cloud respondió. Entiende imágenes."
+        },
+        {
+          "puesto": 7,
+          "modelo": "gpt-oss 120B",
+          "laboratorio": "OpenAI",
+          "puntuacion": "0,0 %",
+          "abierto": true,
+          "gratis_ahora": [
+            {
+              "via": "ollama-cloud",
+              "id": "gpt-oss:120b",
+              "limites": "Plan gratis: cupo mensual sin cifra publicada, 1 petición a la vez. Puede registrar tus prompts: no envíes secretos. Probado el 18-10: responde y llamó bien a la herramienta en el sondeo (0,65 s).",
+              "verificado": "probado-18-10"
+            }
+          ],
+          "en_catalogo": "gpt-oss-120b-ollama",
+          "notas": "Índice 11,6. Rápido: 228,6 tokens/s en Artificial Analysis."
+        },
+        {
+          "puesto": 8,
+          "modelo": "gpt-oss 20B",
+          "laboratorio": "OpenAI",
+          "puntuacion": "0,0 %",
+          "abierto": true,
+          "gratis_ahora": [
+            {
+              "via": "ollama-cloud",
+              "id": "gpt-oss:20b",
+              "limites": "Plan gratis: cupo mensual sin cifra publicada, 1 petición a la vez. Puede registrar tus prompts: no envíes secretos. Probado el 18-10: responde, pero en el sondeo contestó sin llamar a la herramienta.",
+              "verificado": "probado-18-10"
+            }
+          ],
+          "en_catalogo": "gpt-oss-20b-ollama",
+          "notas": "Índice 9,0. Pequeño y rápido (224,5 tokens/s), pero en el sondeo del 18-10 no usó la herramienta: no lo dejes solo como agente."
+        },
+        {
+          "puesto": 9,
+          "modelo": "Nemotron 3 Nano 30B",
+          "laboratorio": "NVIDIA",
+          "puntuacion": "0,0 %",
+          "abierto": true,
+          "gratis_ahora": [
+            {
+              "via": "ollama-cloud",
+              "id": "nemotron-3-nano:30b",
+              "limites": "Plan gratis: cupo mensual sin cifra publicada, 1 petición a la vez. Puede registrar tus prompts: no envíes secretos. Probado el 18-10: responde y llamó bien a la herramienta en el sondeo.",
+              "verificado": "probado-18-10"
+            }
+          ],
+          "en_catalogo": "nemotron-nano-ollama",
+          "notas": "Índice 8,9 (versión con razonamiento). Pequeño y rápido: 251,6 tokens/s en Artificial Analysis. Se da por hecho que el nemotron-3-nano:30b de Ollama es este modelo (SUPUESTO por el nombre)."
+        }
+      ]
+    }
+  ],
+  "ancla_anthropic": {
+    "codigo-agentes": "Claude Opus 5.5 (Max): 59,6 %. El mejor de toda la tabla es Claude Sonnet 5.5 (Max): 63,6 %.",
+    "herramientas": "Claude Fable 5.1: 87,2 %; Claude Opus 5 (xhigh): 85,8 %. Opus 5.5 no aparece en esta tabla.",
+    "razonamiento": "Claude Opus 5.5 (Max): 61,4 %, el mejor de toda la tabla.",
+    "conocimiento-general": "Claude Opus 5.5 (Max): 57,6 puntos, el mejor de toda la tabla.",
+    "contexto-largo": "Claude Fable 5.1 (Max): 85,3 %; Claude Opus 5.5 (Max): 84,7 %.",
+    "clase-opus": "Claude Opus 5.5 (Max): 57,6 puntos.",
+    "espanol": "Claude Fable 5.1 (Max) 1520,5 es el 1.º de toda la tabla; Claude Opus 5.5 (High) 1519,0 es el 3.º.",
+    "escritura": "Claude Opus 5.5 (High) 1533,7 es el 1.º de toda la tabla; Gemini 4 Argon queda 2.º.",
+    "vision": "Claude Fable 5 (High) 1324,0 es el 1.º de toda la tabla; Claude Opus 5.5 (High) 1320,5 es el 2.º.",
+    "velocidad": "Claude Haiku 5.5 (Max) 234,9 tokens/s, pero tarda 313,6 s en dar el primer token; Claude Opus 5.5 (Max) 97,3 tokens/s.",
+    "precio-valor": "Claude Opus 5.5: 4 USD entrada y 20 USD salida por millón en OpenRouter (unos 8 USD/M en la misma mezcla 3:1, cuenta nuestra); índice 57,6.",
+    "gratis-hoy": "Claude Opus 5.5 (Max): 59,6 % en la misma prueba. El mejor gratis de esta lista (Beam 1.0) saca 3,0 %."
+  }
+}

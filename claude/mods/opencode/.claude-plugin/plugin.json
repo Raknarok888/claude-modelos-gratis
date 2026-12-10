@@ -1,0 +1,9 @@
+{
+  "name": "opencode",
+  "version": "0.1.0",
+  "description": "Opción opencode: con /opencode on, los agentes de código (constructor) los hace el agente opencode por el router gratis (libre/rapido), con modelos de 0 $. /opencode on [modelo]|off|auto|estado|probar.",
+  "author": {
+    "name": "claude-modelos-gratis"
+  },
+  "types": "./types/index.d.ts"
+}
