@@ -85,7 +85,7 @@ balance») y Kimi K2.6 de NVIDIA (404).
 - **OVH sin clave:** «Data is not stored or shared», según OVH.
 - **OpenRouter:** los `:free` pueden entrenar con los datos.
 
-Por eso, en modo free, nada privado: ni claves, ni `.env`, ni datos de brokers, ni correo.
+Por eso, en modo free, nada privado: ni claves, ni `.env`, ni datos de cuentas, ni correo.
 
 ## Cómo cambiar el orden o devolver un modelo
 

@@ -40,7 +40,7 @@ y un abogado del nivel razonar no verificó fuentes. Regla: lo gratis escribe c�
 | Investigar con contexto largo | Nemotron 3 Ultra (1M) | Gemini 3.5 Flash-Lite (1M) → GLM-5.3 | Contexto y cuota |
 | Leer y resumir (Explore, medio) | Gemini 3.5 Flash-Lite | Nemotron 3 Ultra → GLM-4.7-Flash | Rápido |
 | Mecánico (rapido) | Gemini 3.5 Flash-Lite | GLM-4.7-Flash → Nemotron 3 Ultra | Rápido |
-| Dinero, credenciales, datos de brokers, LSE en bruto | Claude (modo free apagado) | — | Nada privado a los gratis |
+| Dinero, credenciales, datos de cuentas | Claude (modo free apagado) | — | Nada privado a los gratis |
 | Lógica de medición (medidor, sesgos, sin mirar el futuro) | Claude en el hilo | — | Los gratis aciertan el código y fallan el criterio |
 
 Re-medir: `python bench/banco.py --solo <alias>` (o `--reintentar`) cuando GLM-5.3, Gemini 3.8 Flash u Ollama vuelvan.
